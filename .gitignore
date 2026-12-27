@@ -1,0 +1,11 @@
+# Built programs and local test output
+*.exe
+*.zip
+*.tar.gz
+*.apk
+*.keystore
+SonaTypingTeacher/
+result
+__pycache__/
+*.log
+tests/shots/

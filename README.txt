@@ -1,0 +1,91 @@
+Sona Typing Teacher
+===================
+
+A talking typing teacher with 1100 lessons in typing, spelling and writing
+sentences. Cristy and Marshall, the voices from Words with Cristy & Marshall,
+read everything to you: the menus, the lessons, every key you type, and the
+punctuation in every sentence. You do not need to see the screen.
+
+Made by Carol and Josh (jhdrummer3).
+
+The lessons
+-----------
+- Keyboard lessons: 100. Every key, one pair at a time, then capital letters,
+  numbers, punctuation, common words and phrases.
+- Spelling lessons: 100, with 10 words each. Every word is read, used in a
+  sentence, and spelled.
+- Sentence lessons: 150 for each of 6 kinds, 900 in all:
+  1. Simple sentences
+  2. Compound sentences
+  3. Complex sentences
+  4. Compound-complex sentences
+  5. Questions, commands and exclamations
+  6. Quotations, lists and special punctuation
+
+In a sentence lesson, Marshall reads the sentence. Then he tells every
+punctuation mark: what it is, where it is, and why it is there. Then you type
+the sentence.
+
+Every lesson ends with a quiz of 5 questions. You can take the lessons in any
+order, and your best scores are saved.
+
+Keys in a lesson
+----------------
+Type what you hear. A right key moves on. A wrong key buzzes, and you hear the
+right key.
+F1: say the line again.
+F2: where the next key is, and which finger to use.
+F3: explain the punctuation.
+F4: say what you have typed so far.
+F5: spell the word.
+Escape: pause, skip the line, or leave the lesson.
+Any key stops the talking.
+
+In the menus
+------------
+Up and down arrows move, Enter chooses, Escape goes back, F1 says it again.
+Home, End, Page Up and Page Down move faster in long lists.
+
+More ways to practice
+---------------------
+Key Explorer: press any key to hear its name, its place and its finger.
+One-minute speed test.
+Word Catch: type each word before it lands.
+
+Settings
+--------
+Who reads to you (Cristy and Marshall, or your screen reader), who reads the
+menus, how fast they talk, and what is said while you type. If your screen
+reader also says each key, turn off its key echo while you use the program, or
+turn off "Say each key as I type".
+
+The voices
+----------
+On Sona and other Linux systems with Nix, Cristy and Marshall are Piper voices
+that run on your computer, with no internet (Cristy: Kristin, public domain;
+Marshall: Joe, CC0). On other Linux systems they use eSpeak NG. On Windows
+they use the computer's own voices, a woman's and a man's when there are two.
+The names of the keys are recordings of the Piper voices on every system.
+
+Install
+-------
+Sona or Nix: run sona/install-local.sh, or nix-build.
+Windows: unpack SonaTypingTeacher-Windows.zip and open SonaTypingTeacher.exe.
+It has not been tried on a real Windows computer yet.
+
+Your lessons are saved in ~/.local/share/SonaGroop/TypingTeacher on Linux, and
+in your AppData folder on Windows.
+
+For people who work on the program
+----------------------------------
+The lessons are plain text in the folder lessons. After a change, run
+python3 tools/build_lessons.py. It explains each punctuation mark, and it stops
+if it is not sure; then add a line to lessons/commas.txt.
+Build: nvgt -c -plinux typing_teacher.nvgt (or -pwindows).
+Tests: see tests/check.sh.
+
+License
+-------
+Copyright (C) 2026 Carol and Josh (jhdrummer3).
+Free software under the GNU Affero General Public License, version 3 or later.
+See LICENSE.
