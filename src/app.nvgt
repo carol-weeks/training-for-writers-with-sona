@@ -1,7 +1,7 @@
 // Training for Writers with Sona: lessons, menus and games.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
 
-const string VERSION = "1.4.0";
+const string VERSION = "1.4.1";
 const string APP_NAME = "Training for Writers with Sona";
 
 #include "lesson_data.nvgt"
@@ -434,8 +434,8 @@ void settings_menu() {
 	string at = "";
 	while (true) {
 		Menu m("Settings", "Settings. Press Enter to change one.");
-		m.add("Who reads to you: " + (g_voices_on ? "Cristy and Marshall" : "my screen reader"), "reader");
-		m.add("Who reads the menus and the keys: " + (g_reader == CRISTY ? "Cristy" : "Marshall"), "voice");
+		m.add("Who reads to you: " + (g_voices_on ? "Charlotte and James" : "my screen reader"), "reader");
+		m.add("Who reads the menus and the keys: " + (g_reader == CRISTY ? "Charlotte" : "James"), "voice");
 		m.add("How fast they talk: " + (g_voice_speed < 100 ? "slow" : (g_voice_speed == 100 ? "normal" : (g_voice_speed < 140 ? "fast" : "very fast"))), "speed");
 		m.add("Say each key as I type: " + on_off(g_echo_keys), "echo");
 		m.add("Say the next word after a space: " + on_off(g_next_word), "next");
@@ -466,11 +466,11 @@ void settings_menu() {
 void help_menu() {
 	Menu m("Help", "Help. Use the up and down arrows to read, and Escape to go back.");
 	string[] lines = {
-		APP_NAME + " teaches typing, spelling, and writing sentences. Cristy and Marshall read everything to you.",
+		APP_NAME + " teaches typing, spelling, and writing sentences. Charlotte and James read everything to you.",
 		"There are 1100 lessons: 100 keyboard lessons, 100 spelling lessons, and 150 lessons for each of 6 kinds of sentences.",
 		"In a lesson, type what you hear. A right key moves on. A wrong key buzzes, and you hear the right key.",
 		typing_keys_help(),
-		"In a sentence lesson, Marshall reads the sentence. Then he tells every punctuation mark: what it is, where it is, and why it is there. Press Enter to stop listening and start typing.",
+		"In a sentence lesson, James reads the sentence. Then he tells every punctuation mark: what it is, where it is, and why it is there. Press Enter to stop listening and start typing.",
 		"Each lesson ends with a quiz of 5 questions. For some, choose an answer with the arrows and Enter, or with its number. For others, type the answer and press Enter. F1 says the question again.",
 		"You can take the lessons in any order. Your best quiz scores are saved.",
 		"Story Time has 100 little stories in 5 levels: very easy, easy, medium, hard and extremely hard. The questions are as hard as the story. Listen to one, and then answer 5 questions about it. " + STORY_KEYS,

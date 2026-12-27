@@ -2,7 +2,7 @@ Training for Writers with Sona
 ==============================
 
 A talking typing teacher with 1100 lessons in typing, spelling and writing
-sentences. Cristy and Marshall, the voices from Words with Cristy & Marshall,
+sentences. Charlotte and James, the voices from Words with Cristy & Marshall,
 read everything to you: the menus, the lessons, every key you type, and the
 punctuation in every sentence. You do not need to see the screen.
 
@@ -22,7 +22,7 @@ The lessons
   5. Questions, commands and exclamations
   6. Quotations, lists and special punctuation
 
-In a sentence lesson, Marshall reads the sentence. Then he tells every
+In a sentence lesson, James reads the sentence. Then he tells every
 punctuation mark: what it is, where it is, and why it is there. Then you type
 the sentence.
 
@@ -48,7 +48,7 @@ Home, End, Page Up and Page Down move faster in long lists.
 
 Story Time
 ----------
-100 little stories, read by Cristy and Marshall, in five levels with 20 stories
+100 little stories, read by Charlotte and James, in five levels with 20 stories
 each: very easy, easy, medium, hard and extremely hard. After each one there are
 5 questions, as hard as the story: four to choose, and one to type.
 While you listen: Space pauses, the left arrow goes back one sentence, the
@@ -82,16 +82,16 @@ Word Catch: type each word before it lands.
 
 Settings
 --------
-Who reads to you (Cristy and Marshall, or your screen reader), who reads the
+Who reads to you (Charlotte and James, or your screen reader), who reads the
 menus, how fast they talk, and what is said while you type. If your screen
 reader also says each key, turn off its key echo while you use the program, or
 turn off "Say each key as I type".
 
 The voices
 ----------
-On Sona and other Linux systems with Nix, Cristy and Marshall are Piper voices
-that run on your computer, with no internet (Cristy: Kristin, public domain;
-Marshall: Joe, CC0). On other Linux systems they use eSpeak NG. On Windows
+On Sona and other Linux systems with Nix, Charlotte and James are Piper voices
+that run on your computer, with no internet (Charlotte: Kristin, public domain;
+James: Joe, CC0). On other Linux systems they use eSpeak NG. On Windows
 they use the computer's own voices, a woman's and a man's when there are two.
 The names of the keys are recordings of the Piper voices on every system.
 

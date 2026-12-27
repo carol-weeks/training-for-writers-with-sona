@@ -1,4 +1,4 @@
-# Training for Writers with Sona: the natural voices of Cristy and Marshall on Linux.
+# Training for Writers with Sona: the natural voices of Charlotte and James on Linux.
 # Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
 #
 # From Words with Cristy & Marshall. The program starts this helper once. It
@@ -39,7 +39,7 @@ def gentle_options():
 
 onnxruntime.SessionOptions = gentle_options
 
-# Cristy speaks a little quicker and brighter, Marshall a little slower.
+# Charlotte speaks a little quicker and brighter, James a little slower.
 LENGTH = {"cristy": 0.95, "marshall": 1.02}
 LOCK = threading.Lock()
 KEEP = 60           # finished lines kept in memory

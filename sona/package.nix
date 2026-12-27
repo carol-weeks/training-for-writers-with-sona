@@ -1,9 +1,9 @@
 # Training for Writers with Sona for Sona and other Linux systems, packaged with Nix.
 # Uses the ready-built Linux version (TrainingForWritersWithSona-Linux.tar.gz, made with
 # "nvgt -c -plinux training_for_writers_with_sona.nvgt"), and gives it the libraries it needs.
-# Cristy and Marshall talk with Piper, natural voices that run on this computer
-# (tools/voice_helper.py, from rhasspy/piper-voices). Cristy: the Kristin voice
-# (LibriVox recordings, public domain). Marshall: the Joe voice (CC0). If Piper
+# Charlotte and James talk with Piper, natural voices that run on this computer
+# (tools/voice_helper.py, from rhasspy/piper-voices). Charlotte: the Kristin voice
+# (LibriVox recordings, public domain). James: the Joe voice (CC0). If Piper
 # cannot start, eSpeak NG talks instead.
 { lib, stdenv, fetchurl, makeWrapper, bundle ? null
 , dbus, libarchive, libx11, libxext, libxcursor, libxi, libxrandr, libxfixes
@@ -12,7 +12,7 @@
 , piper-tts }:
 
 let
-  version = "1.4.0";
+  version = "1.4.1";
   voices = "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US";
   cristyModel = fetchurl { url = "${voices}/kristin/medium/en_US-kristin-medium.onnx"; hash = "sha256-WEmVf5Kcv3IMJY+EWGktYQP/8vDj07GcgllHS7BqGNQ="; };
   cristyConfig = fetchurl { url = "${voices}/kristin/medium/en_US-kristin-medium.onnx.json"; hash = "sha256-VoFCbUrq0iGV3nBTHu7t20ZJPPr/xXZLLqPbc0KLZRw="; };
@@ -26,7 +26,7 @@ in stdenv.mkDerivation {
   inherit version;
   src = if bundle != null then bundle else fetchurl {
     url = "https://github.com/sona-groop/training-for-writers-with-sona/releases/download/v${version}/TrainingForWritersWithSona-Linux.tar.gz";
-    hash = "sha256-+9ypF7wWOjn9qgJWgtoEenuVnP99dPrmggHjRz60gx4=";
+    hash = "sha256-7I058+/z5GengPuBr1+sxrgR8MTnf44tKsy+dHhiD40=";
   };
   sourceRoot = ".";
   nativeBuildInputs = [ makeWrapper ];
@@ -62,7 +62,7 @@ in stdenv.mkDerivation {
     $out/libexec/training-for-writers-with-sona-voices --check $out/share/training-for-writers-with-sona/voices/cristy.onnx $out/share/training-for-writers-with-sona/voices/marshall.onnx
   '';
   meta = {
-    description = "1100 talking lessons in typing, spelling and writing sentences, read by Cristy and Marshall";
+    description = "1100 talking lessons in typing, spelling and writing sentences, read by Charlotte and James";
     homepage = "https://github.com/carol-weeks/training-for-writers-with-sona";
     license = lib.licenses.agpl3Plus;
     platforms = [ "x86_64-linux" ];

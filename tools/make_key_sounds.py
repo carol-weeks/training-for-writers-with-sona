@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Records Cristy and Marshall saying the name of every key, for quick typing.
+"""Records Charlotte and James saying the name of every key, for quick typing.
 
 Makes sounds/keys_cristy/k97.wav and so on (97 is the code of the letter a):
 24-bit, 48,000 Hz, stereo WAV. The voices are the Piper voices Kristin (public
@@ -19,7 +19,7 @@ import numpy as np
 
 from piper import PiperVoice, SynthesisConfig
 
-LEAD = "Oh, "  # Cristy says a clear K only after another word, so this is said first and cut off
+LEAD = "Oh, "  # Charlotte says a clear K only after another word, so this is said first and cut off
 MARKS = {" ": "Space.", ".": "Period.", ",": "Comma.", "?": "Question mark.", "!": "Exclamation point.",
          ";": "Semicolon.", ":": "Colon.", "'": "Apostrophe.", '"': "Quotation mark.", "-": "Hyphen.",
          "(": "Left parenthesis.", ")": "Right parenthesis.", "/": "Slash."}

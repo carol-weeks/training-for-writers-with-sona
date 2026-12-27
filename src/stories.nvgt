@@ -92,7 +92,7 @@ class Shelf {
 		if (t.length() > 1) p.by = t[1];
 		p.key = key(n);
 		p.say = full_name(n) + (p.by.empty() ? "" : " " + p.by + ".");
-		// Cristy and Marshall take turns: Cristy reads the odd ones.
+		// Charlotte and James take turns: Charlotte reads the odd ones.
 		p.who = n % 2 == 1 ? CRISTY : MARSHALL;
 		p.lines = f[1].split("^");
 		for (uint i = 2; i < f.length(); i++) p.questions.insert_last(f[i]);

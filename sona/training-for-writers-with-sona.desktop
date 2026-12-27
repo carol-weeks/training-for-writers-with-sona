@@ -2,7 +2,7 @@
 Type=Application
 Name=Training for Writers with Sona
 GenericName=Typing and Writing Lessons
-Comment=Talking lessons in typing, spelling and writing, with stories, poems, songs and short novels, read by Cristy and Marshall
+Comment=Talking lessons in typing, spelling and writing, with stories, poems, songs and short novels, read by Charlotte and James
 Exec=training-for-writers-with-sona
 Icon=input-keyboard
 Terminal=false

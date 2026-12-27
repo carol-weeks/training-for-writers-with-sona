@@ -192,7 +192,7 @@ void draw_keyboard(float y, const string&in next) {
 	if (!next.empty() && next != " " && needs_shift(next)) put("Shift", left - 20, y + 6, 0xFFD54F, g_normal);
 }
 
-// Cristy and Marshall; the one who is talking has a bright face.
+// Charlotte and James; the one who is talking has a bright face.
 void draw_teacher(float x, uint body, const string&in name, bool talking) {
 	float y = float(g_h) - 112 - (talking ? 8 : 0);
 	box(x, y, 46, 36, body);
@@ -205,6 +205,6 @@ void draw_teacher(float x, uint body, const string&in name, bool talking) {
 }
 
 void draw_teachers() {
-	draw_teacher(24, 0xEC407A, "Cristy", g_talking_who == CRISTY);
-	draw_teacher(g_w - 74, 0x42A5F5, "Marshall", g_talking_who == MARSHALL);
+	draw_teacher(24, 0xEC407A, "Charlotte", g_talking_who == CRISTY);
+	draw_teacher(g_w - 74, 0x42A5F5, "James", g_talking_who == MARSHALL);
 }

@@ -91,7 +91,7 @@ string lesson_title(Course@ c, int n) {
 	return w[0] + " " + w[1] + " " + w[2] + " " + w[3] + " " + w[4];
 }
 
-// ---- What Cristy teaches at the start of each sentence lesson, in turn. ----
+// ---- What Charlotte teaches at the start of each sentence lesson, in turn. ----
 
 string[] TIPS_SIMPLE = {
 	"A simple sentence has one complete thought. It tells who or what, and what happened. Birds sing is a whole sentence.",

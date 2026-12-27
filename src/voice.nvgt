@@ -1,4 +1,5 @@
-// Training for Writers with Sona: the voices of Cristy and Marshall.
+// Training for Writers with Sona: the voices of Charlotte and James.
+// In the code they are still CRISTY and MARSHALL, whose voices they have.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
 //
 // From Words with Cristy & Marshall. They read everything in this program:
@@ -9,7 +10,7 @@
 // - Windows: the computer's own voices.
 // - If no voice works, or the learner chooses it in Settings, everything goes
 //   to the screen reader, so the program is never silent.
-// The names of the keys are recordings of Cristy and Marshall (sounds/keys_*),
+// The names of the keys are recordings of Charlotte and James (sounds/keys_*),
 // so they are quick enough for fast typing.
 // The words also go to a braille display, if there is one.
 
@@ -88,13 +89,13 @@ void talk_now(const string&in text, int who, bool interrupt) {
 		string wav = make_speech(text, who);
 		sound s;
 		if (wav.length() > 100 && s.load_memory(wav)) {
-			// With only one voice on Windows, Cristy is a little higher and Marshall lower.
+			// With only one voice on Windows, Charlotte is a little higher and James lower.
 			if (system_is_windows && (who == CRISTY ? g_tts_cristy : g_tts_marshall) < 0) s.pitch = who == CRISTY ? 112 : 88;
 			s.play();
 			@g_voice_sound = s;
 			g_talking_who = who;
 			screen_reader_braille(text);
-			test_log((who == CRISTY ? "Cristy: " : "Marshall: ") + text);
+			test_log((who == CRISTY ? "Charlotte: " : "James: ") + text);
 			return;
 		}
 		g_voice_working = false;  // Settings tries the voices again

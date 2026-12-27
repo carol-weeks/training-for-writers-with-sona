@@ -1,5 +1,5 @@
 // Training for Writers with Sona: 1100 talking lessons in typing, spelling and writing
-// sentences, read by Cristy and Marshall. For Linux, Sona and Windows.
+// sentences, read by Charlotte and James. For Linux, Sona and Windows.
 // Made with NVGT.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
 
@@ -20,8 +20,8 @@ void main() {
 	g_title = APP_NAME;
 	draw_typing(APP_NAME, "Getting the voices ready.", "", 0, false);
 	sfx("menu_open");
-	cristy("Welcome to " + APP_NAME + "! I am Cristy.");
-	marshall("And I am Marshall. We will read everything to you.", false);
+	cristy("Welcome to " + APP_NAME + "! I am Charlotte.");
+	marshall("And I am James. We will read everything to you.", false);
 	while (sign_in()) if (main_menu()) break;
 	if (@g_learner != null) save_progress();
 	cristy("Goodbye! Come back soon.");
