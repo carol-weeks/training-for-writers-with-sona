@@ -1,8 +1,8 @@
-// Typing with Sona: lessons, menus and games.
+// Training for Writers with Sona: lessons, menus and games.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
 
 const string VERSION = "1.2.0";
-const string APP_NAME = "Typing with Sona";
+const string APP_NAME = "Training for Writers with Sona";
 
 #include "lesson_data.nvgt"
 #include "voice.nvgt"

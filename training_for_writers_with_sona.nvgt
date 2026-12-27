@@ -1,4 +1,4 @@
-// Typing with Sona: 1100 talking lessons in typing, spelling and writing
+// Training for Writers with Sona: 1100 talking lessons in typing, spelling and writing
 // sentences, read by Cristy and Marshall. For Linux, Sona and Windows.
 // Made with NVGT.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
@@ -11,7 +11,7 @@
 #include "src/app.nvgt"
 
 void main() {
-	g_root = get_preferences_path("SonaGroop", "TypingWithSona");
+	g_root = get_preferences_path("SonaGroop", "TrainingForWritersWithSona");
 	if (!directory_exists(g_root)) directory_create(g_root);
 	screen_setup();
 	voice_start();

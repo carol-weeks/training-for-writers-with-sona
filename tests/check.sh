@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tries Typing with Sona like a learner would, in a private setup: its own
+# Tries Training for Writers with Sona like a learner would, in a private setup: its own
 # runtime folder, home, D-Bus session, hidden display, silent sound server and
 # stand-ins for the screen reader and speech-dispatcher. Nothing reaches your
 # screen, your speakers, or the screen reader you are using.
@@ -10,7 +10,7 @@
 # One part only: tests/check.sh sentence   (keyboard spelling sentence quiz story levels hardest more)
 set -u
 HERE=$(cd "$(dirname "$0")/.." && pwd)
-export APP=${APP:-$HERE/result/bin/typing-with-sona} HERE
+export APP=${APP:-$HERE/result/bin/training-for-writers-with-sona} HERE
 SHOTS=$HERE/tests/shots; mkdir -p "$SHOTS"
 if [ $# = 0 ]; then
   pids=(); parts=(keyboard spelling sentence quiz story levels hardest more)
@@ -47,7 +47,7 @@ Xvfb -displayfd 3 -screen 0 1100x820x24 -nolisten tcp 3> "$T/display" >/dev/null
 for i in $(seq 50); do [ -s "$T/display" ] && break; sleep 0.1; done
 export DISPLAY=:$(cat "$T/display")
 [ "$DISPLAY" != ":0" ] && [ "$DISPLAY" != ":" ] || { echo "Wrong display, stopping."; exit 1; }
-D=$XDG_DATA_HOME/SonaGroop/TypingWithSona; mkdir -p "$D"; : > "$D/test_log"
+D=$XDG_DATA_HOME/SonaGroop/TrainingForWritersWithSona; mkdir -p "$D"; : > "$D/test_log"
 SAID=$D/spoken.txt; : > "$SAID"
 sleep 0.5
 if [ "$PART" = sentence ]; then parec -d null.monitor --file-format=wav "$T/heard.wav" & REC=$!; fi

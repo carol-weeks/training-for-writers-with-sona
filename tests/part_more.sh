@@ -10,7 +10,7 @@ heard "Main menu"; pick "Settings"; heard "Press Enter to change"; pick "reads t
 heard "Main menu"; pick "Help"; heard "Help. Use"; sleep 0.3; k Down; heard "1100 lessons"; k Escape
 heard "Main menu"; pick "Learner: Tester"; heard "0 lessons finished"; pick "Sign out"; heard "Who is typing today"; pick "Tester"; heard "Hello, Tester"
 grep -q "set.voice=1" "$D"/learners/Tester/progress.txt || { echo "settings not saved"; fail=1; }
-heard "Main menu"; sleep 0.3; k Escape; heard "Quit Typing with Sona"; pick "Yes"; heard "Goodbye"
+heard "Main menu"; sleep 0.3; k Escape; heard "Quit Training for Writers with Sona"; pick "Yes"; heard "Goodbye"
 for i in $(seq 60); do kill -0 $G 2>/dev/null || break; sleep 0.1; done
 kill -0 $G 2>/dev/null && { echo "it did not quit"; fail=1; }
 sleep 1.2; ps -eo args | grep -v grep | grep -q "with-sona-voices $D" && { echo "the voice helper is still running"; fail=1; }

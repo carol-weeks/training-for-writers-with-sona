@@ -1,6 +1,6 @@
-# Typing with Sona for Sona and other Linux systems, packaged with Nix.
-# Uses the ready-built Linux version (TypingWithSona-Linux.tar.gz, made with
-# "nvgt -c -plinux typing_with_sona.nvgt"), and gives it the libraries it needs.
+# Training for Writers with Sona for Sona and other Linux systems, packaged with Nix.
+# Uses the ready-built Linux version (TrainingForWritersWithSona-Linux.tar.gz, made with
+# "nvgt -c -plinux training_for_writers_with_sona.nvgt"), and gives it the libraries it needs.
 # Cristy and Marshall talk with Piper, natural voices that run on this computer
 # (tools/voice_helper.py, from rhasspy/piper-voices). Cristy: the Kristin voice
 # (LibriVox recordings, public domain). Marshall: the Joe voice (CC0). If Piper
@@ -22,11 +22,11 @@ let
     libxfixes libxscrnsaver libxrender libxinerama libxkbcommon wayland libGL
     libpulseaudio alsa-lib pipewire speechd-minimal udev.out libdecor ];
 in stdenv.mkDerivation {
-  pname = "typing-with-sona";
+  pname = "training-for-writers-with-sona";
   inherit version;
   src = if bundle != null then bundle else fetchurl {
-    url = "https://github.com/sona-groop/typing-with-sona/releases/download/v${version}/TypingWithSona-Linux.tar.gz";
-    hash = "sha256-K1jgYF1j2vb0vlH/eq6KKQZsap3wUMmydZjUMT58fWU=";
+    url = "https://github.com/sona-groop/training-for-writers-with-sona/releases/download/v${version}/TrainingForWritersWithSona-Linux.tar.gz";
+    hash = "sha256-nQF75jc9EESe+bF7vVMqhPwNSmbyx0m8xHV3S7eGjFU=";
   };
   sourceRoot = ".";
   nativeBuildInputs = [ makeWrapper ];
@@ -35,37 +35,37 @@ in stdenv.mkDerivation {
   dontPatchELF = true;
   installPhase = ''
     runHook preInstall
-    mkdir -p $out/share/typing-with-sona $out/bin $out/share/applications
-    cp -r TypingWithSona sounds fonts README.txt LICENSE $out/share/typing-with-sona/
-    chmod +x $out/share/typing-with-sona/TypingWithSona
-    makeWrapper $out/share/typing-with-sona/TypingWithSona $out/bin/typing-with-sona \
-      --chdir $out/share/typing-with-sona \
+    mkdir -p $out/share/training-for-writers-with-sona $out/bin $out/share/applications
+    cp -r TrainingForWritersWithSona sounds fonts README.txt LICENSE $out/share/training-for-writers-with-sona/
+    chmod +x $out/share/training-for-writers-with-sona/TrainingForWritersWithSona
+    makeWrapper $out/share/training-for-writers-with-sona/TrainingForWritersWithSona $out/bin/training-for-writers-with-sona \
+      --chdir $out/share/training-for-writers-with-sona \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath libs} \
       --suffix PATH : ${lib.makeBinPath [ espeak-ng ]}
-    install -m644 ${./typing-with-sona.desktop} $out/share/applications/typing-with-sona.desktop
+    install -m644 ${./training-for-writers-with-sona.desktop} $out/share/applications/training-for-writers-with-sona.desktop
     # Natural voices: the helper runs with Piper's own Python and libraries
     # (the first three lines of Piper's program set them up).
-    v=$out/share/typing-with-sona/voices
+    v=$out/share/training-for-writers-with-sona/voices
     mkdir -p $out/libexec $v
-    head -n 3 ${piper-tts}/bin/.piper-wrapped > $out/libexec/typing-with-sona-voices
-    grep -q site.addsitedir $out/libexec/typing-with-sona-voices || { echo "Piper's program changed: update sona/package.nix"; exit 1; }
-    cat ${../tools/voice_helper.py} >> $out/libexec/typing-with-sona-voices
-    chmod +x $out/libexec/typing-with-sona-voices
+    head -n 3 ${piper-tts}/bin/.piper-wrapped > $out/libexec/training-for-writers-with-sona-voices
+    grep -q site.addsitedir $out/libexec/training-for-writers-with-sona-voices || { echo "Piper's program changed: update sona/package.nix"; exit 1; }
+    cat ${../tools/voice_helper.py} >> $out/libexec/training-for-writers-with-sona-voices
+    chmod +x $out/libexec/training-for-writers-with-sona-voices
     ln -s ${cristyModel} $v/cristy.onnx; ln -s ${cristyConfig} $v/cristy.onnx.json
     ln -s ${marshallModel} $v/marshall.onnx; ln -s ${marshallConfig} $v/marshall.onnx.json
-    printf 'helper=%s\ncristy=%s\nmarshall=%s\n' $out/libexec/typing-with-sona-voices $v/cristy.onnx $v/marshall.onnx > $out/share/typing-with-sona/natural_voices.cfg
+    printf 'helper=%s\ncristy=%s\nmarshall=%s\n' $out/libexec/training-for-writers-with-sona-voices $v/cristy.onnx $v/marshall.onnx > $out/share/training-for-writers-with-sona/natural_voices.cfg
     runHook postInstall
   '';
   # Both voices really speak.
   doInstallCheck = true;
   installCheckPhase = ''
-    $out/libexec/typing-with-sona-voices --check $out/share/typing-with-sona/voices/cristy.onnx $out/share/typing-with-sona/voices/marshall.onnx
+    $out/libexec/training-for-writers-with-sona-voices --check $out/share/training-for-writers-with-sona/voices/cristy.onnx $out/share/training-for-writers-with-sona/voices/marshall.onnx
   '';
   meta = {
     description = "1100 talking lessons in typing, spelling and writing sentences, read by Cristy and Marshall";
-    homepage = "https://github.com/carol-weeks/typing-with-sona";
+    homepage = "https://github.com/carol-weeks/training-for-writers-with-sona";
     license = lib.licenses.agpl3Plus;
     platforms = [ "x86_64-linux" ];
-    mainProgram = "typing-with-sona";
+    mainProgram = "training-for-writers-with-sona";
   };
 }
