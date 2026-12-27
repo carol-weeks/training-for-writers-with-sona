@@ -136,8 +136,22 @@ void say_piece_line(Piece@ p, int at) {
 }
 
 // Reads it aloud. Returns false when the learner pressed Escape.
+// When the learner leaves in the middle, the place is saved for the next time.
 bool read_piece(Piece@ p) {
-	int at = 0;
+	bool whole = read_lines(p);
+	if (whole) keep("place." + p.key, 0);
+	save_progress();
+	return whole;
+}
+
+bool read_lines(Piece@ p) {
+	string mark = "place." + p.key;
+	int at = saved(mark);
+	if (at >= int(p.lines.length())) at = 0;
+	if (at > 0) {
+		cristy("Going on where you stopped, at part " + (at + 1) + " of " + p.lines.length() + ". F1 starts again.");
+		if (!wait_talk()) return false;
+	}
 	bool paused = false;
 	g_title = p.title;
 	clear_keys();
@@ -147,6 +161,7 @@ bool read_piece(Piece@ p) {
 		step();
 		get_characters();
 		int count = p.lines.length();
+		if (saved(mark) != at) keep(mark, at);
 		if (escape_key()) {
 			hush();
 			return false;
@@ -248,6 +263,7 @@ void type_piece(Piece@ p) {
 	marshall("Type " + p.title + ", line by line. " + (from == 0 ? "There " + (lines.length() == 1 ? "is " : "are ") + plural(lines.length(), "line") + "." : "You stopped at line " + (from + 1) + " of " + lines.length() + ", so we go on from there.") + " Escape pauses. If you leave, your place is saved.");
 	if (!wait_talk()) return;
 	for (int i = from; i < int(lines.length()); i++) {
+		keep(key, i);
 		g_under = "Line " + (i + 1) + " of " + lines.length();
 		if (i + 1 < int(lines.length())) prepare(spoken(lines[i + 1]), MARSHALL);
 		marshall(spoken(lines[i]));

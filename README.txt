@@ -41,6 +41,24 @@ F5: spell the word.
 Escape: pause, skip the line, or leave the lesson.
 Any key stops the talking.
 
+Sign in and save progress
+-------------------------
+When the program opens, sign in with your name. A password is up to you. You
+can also play as a guest, and take a name later without losing anything.
+Your progress is saved by itself after every lesson, story and setting, and
+your place is saved when you stop in the middle of a story or of typing one.
+"Sign in and save progress" in the main menu has more:
+- Save my progress now.
+- Sign out, or switch to someone else. Up to 50 people can share a computer.
+- Stay signed in when the program opens.
+- Add, change or remove a password. It is never written down, only a scrambled
+  number made from it, so nobody can send you a forgotten one. It keeps others
+  from opening your progress by mistake; it does not lock the files on the disk.
+- Copy a backup code: all your progress as one long line. Paste it into a note
+  or an e-mail to yourself, and use it on another computer. Bringing back a code
+  adds it to what you have and keeps the best scores.
+Your sign-in stays on this computer. It is not an account on the internet.
+
 In the menus
 ------------
 Up and down arrows move, Enter chooses, Escape goes back, F1 says it again.

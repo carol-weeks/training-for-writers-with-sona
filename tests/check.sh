@@ -7,13 +7,13 @@
 # Run nix-build first, then:
 #   nix-shell -p 'python3.withPackages(p:[p.pygobject3])' dbus xvfb pulseaudio xdotool imagemagick --run 'tests/check.sh'
 # The parts do not depend on each other, so they run side by side.
-# One part only: tests/check.sh sentence   (keyboard spelling sentence quiz story levels hardest poems novel shorts ending shelf works more)
+# One part only: tests/check.sh sentence   (keyboard spelling sentence quiz story levels hardest poems novel shorts ending shelf works signin guest place backup restore leave more)
 set -u
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 export APP=${APP:-$HERE/result/bin/training-for-writers-with-sona} HERE
 SHOTS=$HERE/tests/shots; mkdir -p "$SHOTS"
 if [ $# = 0 ]; then
-  pids=(); parts=(keyboard spelling sentence quiz story levels hardest poems novel shorts ending shelf works more)
+  pids=(); parts=(keyboard spelling sentence quiz story levels hardest poems novel shorts ending shelf works signin guest place backup restore leave more)
   for p in "${parts[@]}"; do "$0" "$p" > "$SHOTS/$p.log" 2>&1 & pids+=($!); done
   bad=0; SECONDS=0
   for i in "${!parts[@]}"; do
@@ -87,8 +87,8 @@ pick() {
   echo "NO ITEM: $1"; exit 1
 }
 FROM=0; SECONDS=0
-heard "make a learner" 25
-sleep 0.5; k Return; heard "Type your name"; type_it "Tester"; k Return; heard "Would you like a PIN"; k Return
+heard "Sign in. When you sign in" 25; heard "Make a new sign-in"
+sleep 0.5; k Return; heard "Type your name"; type_it "Tester"; k Return; heard "Would you like a password"; k Return
 [ ${#OPEN[@]} -gt 0 ] || { heard "Main menu" 15; heard "Start: Keyboard"; }
 # Answers the questions of a quiz. $1: a function that prints what to type or press.
 . "$HERE/tests/part_$PART.sh"

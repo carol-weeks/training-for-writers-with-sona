@@ -19,6 +19,7 @@ void sfx(const string&in name) {
 void step() {
 	wait(5);
 	voice_step();
+	autosave();
 }
 
 bool enter_key() { return key_pressed(KEY_RETURN) || key_pressed(KEY_NUMPAD_ENTER); }

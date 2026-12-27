@@ -22,7 +22,11 @@ void main() {
 	sfx("menu_open");
 	cristy("Welcome to " + APP_NAME + "! I am Charlotte.");
 	marshall("And I am James. We will read everything to you.", false);
-	while (sign_in()) if (main_menu()) break;
+	bool first = true;
+	while (sign_in(first)) {
+		first = false;
+		if (main_menu()) break;
+	}
 	if (@g_learner != null) save_progress();
 	cristy("Goodbye! Come back soon.");
 	uint64 until = ticks() + 4000;
