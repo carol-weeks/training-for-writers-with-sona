@@ -72,7 +72,7 @@ bool read_story(int n) {
 		}
 		// With the screen reader, nobody knows when it has finished, so the
 		// right arrow goes on.
-		draw_typing(g_title, paused ? "Paused. Space goes on." : "Sentence " + (at + 1) + " of " + count, lines[at], 0, true);
+		draw_typing(g_title, paused ? "Paused. Space goes on." : "Sentence " + (at + 1) + " of " + count, lines[at], lines[at].length(), true);
 	}
 	return false;
 }

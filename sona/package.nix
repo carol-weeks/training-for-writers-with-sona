@@ -26,7 +26,7 @@ in stdenv.mkDerivation {
   inherit version;
   src = if bundle != null then bundle else fetchurl {
     url = "https://github.com/sona-groop/typing-with-sona/releases/download/v${version}/TypingWithSona-Linux.tar.gz";
-    hash = "sha256-Z87fM+xPIIJjrEwCULemx5OEgJTDGJDndQ1xlHvYuEI=";
+    hash = "sha256-Hses5BA2JtNI1jqv5kiJxhjRoK/cKq2MhzgEPN3mndg=";
   };
   sourceRoot = ".";
   nativeBuildInputs = [ makeWrapper ];
