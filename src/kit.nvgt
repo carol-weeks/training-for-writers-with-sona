@@ -5,12 +5,12 @@ int g_volume = 0;
 bool g_sounds_on = true;
 sound@[] g_sfx;
 
-void sfx(const string&in name) {
+void sfx(const string&in name, float volume = -8) {
 	if (!g_sounds_on) return;
 	for (int i = int(g_sfx.length()) - 1; i >= 0; i--) if (!g_sfx[i].playing) g_sfx.remove_at(i);
 	sound s;
 	if (!s.load("sounds/" + name + ".wav")) return;
-	s.volume = -8;
+	s.volume = volume;
 	s.play();
 	g_sfx.insert_last(s);
 }
@@ -48,6 +48,23 @@ bool wait_talk(const string&in show = "", int pos = 0) {
 	}
 	get_characters();
 	return true;
+}
+
+// The sounds for answers play before the voice, so both are heard. Enter goes on.
+void answer_sound(const string&in name) {
+	if (!g_sounds_on) return;
+	hush();
+	if (@g_key_sound != null) {  // the name of the last key would cover it
+		g_key_sound.close();
+		@g_key_sound = null;
+	}
+	sfx("answer_" + name, 0);
+	timer t;
+	while (t.elapsed < (name == "right" ? 700 : (name == "wrong" ? 650 : 420))) {
+		step();
+		if (enter_key()) break;
+		draw_typing(g_title, g_under, "", 0, false);
+	}
 }
 
 class Menu {

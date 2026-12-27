@@ -17,10 +17,10 @@ class Quiz {
 	void answer(bool ok, const string&in truth) {
 		if (ok) {
 			right++;
-			sfx("right");
+			answer_sound("right");
 			cristy(CHEERS[random(0, CHEERS.length() - 1)]);
 		} else {
-			sfx("wrong");
+			answer_sound("wrong");
 			marshall("Not quite. " + truth);
 		}
 		if (!wait_talk()) left = true;
@@ -72,7 +72,7 @@ class Quiz {
 				return;
 			}
 			if (turn == 1) {
-				sfx("miss");
+				answer_sound("again");
 				again = loose ? "Not quite. Try once more. " + question : "Almost. " + difference(got, want) + " " + hint + " Try once more. " + question;
 			}
 		}

@@ -7,13 +7,13 @@
 # Run nix-build first, then:
 #   nix-shell -p 'python3.withPackages(p:[p.pygobject3])' dbus xvfb pulseaudio xdotool imagemagick --run 'tests/check.sh'
 # The parts do not depend on each other, so they run side by side.
-# One part only: tests/check.sh sentence   (keyboard spelling sentence quiz story levels hardest poems novel shorts ending shelf works signin guest place backup restore leave more)
+# One part only: tests/check.sh sentence   (keyboard spelling sentence quiz story levels hardest poems novel shorts ending shelf works signin guest place backup restore leave more welcome)
 set -u
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 export APP=${APP:-$HERE/result/bin/training-for-writers-with-sona} HERE
 SHOTS=$HERE/tests/shots; mkdir -p "$SHOTS"
 if [ $# = 0 ]; then
-  pids=(); parts=(keyboard spelling sentence quiz story levels hardest poems novel shorts ending shelf works signin guest place backup restore leave more)
+  pids=(); parts=(keyboard spelling sentence quiz story levels hardest poems novel shorts ending shelf works signin guest place backup restore leave more welcome)
   for p in "${parts[@]}"; do "$0" "$p" > "$SHOTS/$p.log" 2>&1 & pids+=($!); done
   bad=0; SECONDS=0
   for i in "${!parts[@]}"; do
@@ -50,7 +50,7 @@ export DISPLAY=:$(cat "$T/display")
 D=$XDG_DATA_HOME/SonaGroop/TrainingForWritersWithSona; mkdir -p "$D"; : > "$D/test_log"
 SAID=$D/spoken.txt; : > "$SAID"
 sleep 0.5
-if [ "$PART" = sentence ]; then parec -d null.monitor --file-format=wav "$T/heard.wav" & REC=$!; fi
+if [ "$PART" = sentence ] || [ -n "${KEEP_SOUND:-}" ]; then parec -d null.monitor --file-format=wav "$T/heard.wav" & REC=$!; fi
 OPEN=()
 if [ "$PART" = shelf ] || [ "$PART" = works ]; then
   # A made-up Story Shelf, and a stand-in for its program.
@@ -89,10 +89,12 @@ pick() {
 FROM=0; SECONDS=0
 heard "Sign in. When you sign in" 25; heard "Make a new sign-in"
 sleep 0.5; k Return; heard "Type your name"; type_it "Tester"; k Return; heard "Would you like a password"; k Return
-[ ${#OPEN[@]} -gt 0 ] || { heard "Main menu" 15; heard "Start: Keyboard"; }
+heard "Charlotte: Hello, Tester! Welcome to Training"; [ "$PART" = welcome ] || { sleep 0.4; k Return; }
+[ ${#OPEN[@]} -gt 0 ] || { heard "Main menu" 60; heard "Start: Keyboard"; }
 # Answers the questions of a quiz. $1: a function that prints what to type or press.
 . "$HERE/tests/part_$PART.sh"
 kill -0 $G 2>/dev/null || { echo "THE PROGRAM STOPPED"; tail -5 "$T/app.log"; fail=1; }
 grep -q "Reader: \|Note: " "$SAID" && { echo "NOT IN THE VOICES:"; grep "Reader: \|Note: " "$SAID"; fail=1; }
 cp "$SAID" "$SHOTS/said_$PART.txt"
+[ -z "${KEEP_SOUND:-}" ] || { kill $REC; wait $REC; cp "$T/heard.wav" "$KEEP_SOUND/heard_$PART.wav"; }   # to listen to what was played
 exit $fail

@@ -29,6 +29,22 @@ the sentence.
 Every lesson ends with a quiz of 5 questions. You can take the lessons in any
 order, and your best scores are saved.
 
+The welcome
+-----------
+The first time you sign in, Charlotte and James welcome you by name, tell you
+how the course works, and play the sounds for right and wrong answers. After
+that they say welcome back, and how many lessons you have finished. Each course
+also has its own short welcome the first time you open it. Enter skips a
+welcome. To hear the first one again, go to Help, near the end of the list.
+
+The answer sounds
+-----------------
+In a quiz, the sound comes first, and then the voice.
+- Right: a bright bell that climbs.
+- Not quite: two low notes that go down.
+- Try once more: two short notes, the same.
+"Sound effects" in Settings turns them off.
+
 Keys in a lesson
 ----------------
 Type what you hear. A right key moves on. A wrong key buzzes, and you hear the
