@@ -1,0 +1,282 @@
+// Sona Typing Teacher: the voices of Cristy and Marshall.
+// Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
+//
+// From Words with Cristy & Marshall. They read everything in this program:
+// menus, lessons, sentences, punctuation and answers.
+// - Linux and Sona: Piper, natural voices that run on this computer with no
+//   internet (tools/voice_helper.py, listed in natural_voices.cfg). If Piper
+//   is not there, eSpeak NG.
+// - Windows: the computer's own voices.
+// - If no voice works, or the learner chooses it in Settings, everything goes
+//   to the screen reader, so the program is never silent.
+// The names of the keys are recordings of Cristy and Marshall (sounds/keys_*),
+// so they are quick enough for fast typing.
+// The words also go to a braille display, if there is one.
+
+#include "speech.nvgt"
+
+const int CRISTY = 1;
+const int MARSHALL = 2;
+
+bool g_voices_on = true;     // false: the screen reader reads everything
+int g_reader = CRISTY;       // who reads the menus and the keys
+int g_voice_speed = 100;     // percent
+bool g_voice_working = true;
+int g_talking_who = 0;       // for the picture
+
+process@ g_piper = null;
+string g_piper_port_file;
+string g_piper_port;
+uint64 g_piper_started = 0;
+bool g_piper_failed = false;
+sound@ g_voice_sound = null;
+sound@ g_key_sound = null;
+tts_voice@ g_tts = null;
+int g_tts_cristy = -1;
+int g_tts_marshall = -1;
+int[] g_wait_who;            // lines waiting to be said
+string[] g_wait_text;
+string g_last_line;          // for tests and for repeating
+
+int other_voice(int who) { return who == CRISTY ? MARSHALL : CRISTY; }
+
+// ---- Tests: with the file test_log in the program's folder, every line is written down. ----
+
+void test_log(const string&in text) {
+	if (!file_exists(g_root + "/test_log")) return;
+	file f;
+	if (f.open(g_root + "/spoken.txt", "a")) {
+		f.write(text + "\n");
+		f.close();
+	}
+}
+
+// ---- Talking ----
+
+bool voice_talking() {
+	return @g_voice_sound != null && g_voice_sound.playing;
+}
+
+bool voice_busy() { return voice_talking() || g_wait_text.length() > 0; }
+
+void hush() {
+	if (@g_voice_sound != null) {
+		g_voice_sound.close();
+		@g_voice_sound = null;
+	}
+	g_wait_who.resize(0);
+	g_wait_text.resize(0);
+	g_talking_who = 0;
+}
+
+// Says a line. interrupt: stop what is being said; otherwise wait for it.
+void talk(const string&in text, int who, bool interrupt = true) {
+	if (text.empty()) return;
+	if (interrupt) hush();
+	else if (g_voices_on && voice_busy()) {
+		g_wait_who.insert_last(who);
+		g_wait_text.insert_last(text);
+		prepare(text, who);
+		return;
+	}
+	talk_now(text, who, interrupt);
+}
+
+void talk_now(const string&in text, int who, bool interrupt) {
+	g_last_line = text;
+	if (g_voices_on && g_voice_working) {
+		string wav = make_speech(text, who);
+		sound s;
+		if (wav.length() > 100 && s.load_memory(wav)) {
+			// With only one voice on Windows, Cristy is a little higher and Marshall lower.
+			if (system_is_windows && (who == CRISTY ? g_tts_cristy : g_tts_marshall) < 0) s.pitch = who == CRISTY ? 112 : 88;
+			s.play();
+			@g_voice_sound = s;
+			g_talking_who = who;
+			screen_reader_braille(text);
+			test_log((who == CRISTY ? "Cristy: " : "Marshall: ") + text);
+			return;
+		}
+		g_voice_working = false;  // Settings tries the voices again
+		test_log("Note: no voice, using the screen reader");
+	}
+	test_log("Reader: " + text);
+	speak(text, interrupt);
+}
+
+void cristy(const string&in text, bool interrupt = true) { talk(text, CRISTY, interrupt); }
+void marshall(const string&in text, bool interrupt = true) { talk(text, MARSHALL, interrupt); }
+void read_out(const string&in text, bool interrupt = true) { talk(text, g_reader, interrupt); }
+
+// Called on every step: says the next waiting line, and a new key stops the talking.
+int[] g_prev_down;
+
+bool is_modifier(int k) {
+	return k == KEY_LSHIFT || k == KEY_RSHIFT || k == KEY_LCTRL || k == KEY_RCTRL || k == KEY_LALT || k == KEY_RALT || k == KEY_CAPSLOCK;
+}
+
+bool new_key_down() {
+	int[]@ now = keys_down();
+	for (uint i = 0; i < now.length(); i++) if (!is_modifier(now[i]) && g_prev_down.find(now[i]) < 0) return true;
+	return false;
+}
+
+void voice_step() {
+	bool fresh = new_key_down();
+	g_prev_down = keys_down();
+	if (fresh && voice_busy()) {
+		hush();
+		return;
+	}
+	if (voice_talking()) return;
+	if (g_wait_text.length() == 0) {
+		g_talking_who = 0;
+		return;
+	}
+	int who = g_wait_who[0];
+	string text = g_wait_text[0];
+	g_wait_who.remove_at(0);
+	g_wait_text.remove_at(0);
+	talk_now(text, who, false);
+}
+
+// ---- The names of the keys ----
+
+string key_name(const string&in c) {
+	if (c == " ") return "space";
+	if (c == ".") return "period";
+	if (c == ",") return "comma";
+	if (c == "?") return "question mark";
+	if (c == "!") return "exclamation point";
+	if (c == ";") return "semicolon";
+	if (c == ":") return "colon";
+	if (c == "'") return "apostrophe";
+	if (c == "\"") return "quotation mark";
+	if (c == "-") return "hyphen";
+	if (c == "(") return "left parenthesis";
+	if (c == ")") return "right parenthesis";
+	if (c == "/") return "slash";
+	if (c >= "A" && c <= "Z") return "capital " + c;
+	if (c >= "a" && c <= "z") return c.upper();
+	return c;
+}
+
+// Says one key at once, from a recording.
+void say_key(const string&in c) {
+	test_log("Key: " + key_name(c));
+	if (g_voices_on && !c.empty()) {
+		string path = "sounds/keys_" + (g_reader == CRISTY ? "cristy" : "marshall") + "/k" + character_to_ascii(c) + ".wav";
+		sound s;
+		if (s.load(path)) {
+			if (@g_key_sound != null) g_key_sound.close();
+			s.play();
+			@g_key_sound = s;
+			return;
+		}
+	}
+	read_out(key_name(c));
+}
+
+// ---- Piper, the natural voices on Linux ----
+
+string piper_setting(const string&in key) {
+	if (!file_exists("natural_voices.cfg")) return "";
+	string[]@ lines = file_get_contents("natural_voices.cfg").split("\n");
+	for (uint i = 0; i < lines.length(); i++) {
+		string l = lines[i].trim_whitespace();
+		if (l.find(key + "=") == 0) return l.substr(key.length() + 1);
+	}
+	return "";
+}
+
+void voice_start() {
+	if (system_is_windows || system_is_mobile || @g_piper != null || g_piper_failed) return;
+	string helper = piper_setting("helper"), c = piper_setting("cristy"), m = piper_setting("marshall");
+	if (helper.empty() || !file_exists(helper) || !file_exists(c) || !file_exists(m)) {
+		g_piper_failed = true;
+		return;
+	}
+	g_piper_port_file = g_root + "/voice_port";
+	if (file_exists(g_piper_port_file)) file_delete(g_piper_port_file);
+	string[] args = {helper, g_piper_port_file, c, m};
+	@g_piper = run(args, 0);
+	if (@g_piper == null || !g_piper.valid) {
+		@g_piper = null;
+		g_piper_failed = true;
+		return;
+	}
+	g_piper_started = ticks();
+}
+
+string piper_port() {
+	if (!g_piper_port.empty()) return g_piper_port;
+	if (@g_piper == null || g_piper_failed) return "";
+	while (!file_exists(g_piper_port_file)) {
+		if (ticks() - g_piper_started > 15000) {
+			g_piper_failed = true;
+			test_log("Note: natural voices did not start; using eSpeak");
+			return "";
+		}
+		wait(20);
+	}
+	g_piper_port = file_get_contents(g_piper_port_file).trim_whitespace();
+	return g_piper_port;
+}
+
+string piper_address(int who, const string&in what) {
+	return "http://127.0.0.1:" + g_piper_port + "/" + what + "/" + (who == CRISTY ? "cristy" : "marshall") + "/" + g_voice_speed;
+}
+
+// Gets a line ready ahead of time, so it starts at once when it is needed.
+void prepare(const string&in text, int who) {
+	if (!g_voices_on || g_piper_failed || g_piper_port.empty() || text.empty()) return;
+	url_post(piper_address(who, "prepare"), text);
+}
+
+string make_speech(const string&in text, int who) {
+	if (!system_is_windows && !system_is_mobile) {
+		if (!piper_port().empty()) {
+			for (int turn = 0; turn < 2; turn++) {
+				string wav = url_post(piper_address(who, "say"), text);
+				if (wav.length() > 100 && wav.substr(0, 4) == "RIFF") return wav;
+				wait(100);
+			}
+			g_piper_failed = true;
+			test_log("Note: a natural voice failed; using eSpeak");
+		}
+		string prog = "espeak-ng";
+		if (file_exists("/run/current-system/sw/bin/espeak-ng")) prog = "/run/current-system/sw/bin/espeak-ng";
+		else if (file_exists("/usr/bin/espeak-ng")) prog = "/usr/bin/espeak-ng";
+		string[] args = {prog, "--stdout", "-v", who == CRISTY ? "en-us+f2" : "en-us+m3", "-s", "" + (150 * g_voice_speed / 100), " " + text};
+		process@ p = run(args, PROCESS_CAPTURE);
+		if (@p == null || !p.valid) return "";
+		string spoken = p.read();
+		p.wait();
+		return spoken;
+	}
+	if (@g_tts == null) {
+		tts_voice v;
+		@g_tts = v;
+		string[]@ names = v.list_voices();
+		if (@names != null) {
+			g_tts_cristy = find_voice(names, {"zira", "hazel", "susan", "aria", "jenny", "eva", "female"});
+			g_tts_marshall = find_voice(names, {"david", "mark", "george", "guy", "ryan", "male"});
+		}
+	}
+	int voice = who == CRISTY ? g_tts_cristy : g_tts_marshall;
+	if (voice >= 0 && g_tts.voice != voice) g_tts.set_voice(voice);
+	g_tts.set_rate(g_voice_speed < 100 ? -3 : (g_voice_speed > 100 ? 3 : 0));
+	return g_tts.speak_to_memory(text);
+}
+
+int find_voice(const string[]&in voices, const string[]&in words) {
+	for (uint w = 0; w < words.length(); w++)
+		for (uint i = 0; i < voices.length(); i++) if (voices[i].lower().find(words[w]) >= 0) return i;
+	return -1;
+}
+
+void voice_stop() {
+	hush();
+	if (@g_piper != null) g_piper.kill(true);
+	@g_piper = null;
+}

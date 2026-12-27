@@ -1,0 +1,325 @@
+// Sona Typing Teacher: the quiz at the end of every lesson. Five questions.
+// Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
+
+const int QUIZ_SIZE = 5;
+string[] CHEERS = {"Correct!", "That's right!", "Yes!", "Great work!", "You got it!", "Exactly right!", "Wonderful!"};
+
+class Quiz {
+	int asked = 0;
+	int right = 0;
+	bool left = false;     // the learner pressed Escape and left
+
+	string number() {
+		asked++;
+		return "Question " + asked + " of " + QUIZ_SIZE + ". ";
+	}
+
+	void answer(bool ok, const string&in truth) {
+		if (ok) {
+			right++;
+			sfx("right");
+			cristy(CHEERS[random(0, CHEERS.length() - 1)]);
+		} else {
+			sfx("wrong");
+			marshall("Not quite. " + truth);
+		}
+		if (!wait_talk()) left = true;
+	}
+
+	bool leaving() {
+		if (ask_yes("Leave the quiz? This lesson will not be marked as finished.")) left = true;
+		return left;
+	}
+
+	// choices[0] is the right one; they are mixed before they are read.
+	void choose(const string&in question, const string[]&in choices, const string&in truth) {
+		if (left) return;
+		string q = number() + question;
+		int[]@ order = mixed(choices.length());
+		while (true) {
+			Menu m("Quiz", q);
+			m.voice = CRISTY;
+			m.numbers = true;
+			for (uint i = 0; i < order.length(); i++) m.add((i + 1) + ". " + choices[order[i]], "" + order[i]);
+			string c = m.run();
+			if (c == "") {
+				if (leaving()) return;
+				continue;
+			}
+			answer(c == "0", truth);
+			return;
+		}
+	}
+
+	// The learner types it from memory. Two tries.
+	void typed(const string&in question, const string&in want, const string&in hint, const string&in truth) {
+		if (left) return;
+		string q = number() + question;
+		string again = question;
+		g_title = "Quiz";
+		for (int turn = 1; turn <= 2; turn++) {
+			string got;
+			while (true) {
+				got = ask_text(turn == 1 ? q : again, CRISTY, false, question);
+				if (!g_ask_cancelled) break;
+				if (leaving()) return;
+			}
+			if (got == want) {
+				answer(true, "");
+				return;
+			}
+			if (turn == 1) {
+				sfx("miss");
+				again = "Almost. " + difference(got, want) + " " + hint + " Try once more. " + question;
+			}
+		}
+		answer(false, truth);
+	}
+}
+
+// The letters and numbers only, to see whether just the marks are wrong.
+string bare(const string&in t) {
+	string s = "";
+	string l = t.lower();
+	for (uint i = 0; i < l.length(); i++) {
+		string c = l.substr(i, 1);
+		if (is_letter(c) || is_digit(c)) s += c;
+	}
+	return s;
+}
+
+// Says the first place where the answer is different.
+string difference(const string&in got, const string&in want) {
+	if (got.empty()) return "You did not type anything.";
+	uint i = 0;
+	while (i < got.length() && i < want.length() && got.substr(i, 1) == want.substr(i, 1)) i++;
+	string where = "";
+	int start = i;
+	while (start > 0 && want.substr(start - 1, 1) != " ") start--;
+	string w = word_at(want, start);
+	if (want.find(" ") >= 0) where = " in or near the word " + w;
+	string lead = bare(got) == bare(want) ? "The letters are right, but check the capital letters, spaces and punctuation. " : "";
+	if (i >= want.length()) return lead + "There is something extra at the end.";
+	if (i >= got.length()) return lead + "Something is missing at the end.";
+	return lead + "The first mistake is at character " + (i + 1) + where + ".";
+}
+
+// ---- Keyboard lessons ----
+
+string[] QUIZ_KEYS = {"f", "j", "d", "k", "s", "l", "a", ";", "g", "h", "e", "i", "r", "u", "t", "y", "w", "o", "q", "p", "v", "m", "b", "n", "c", ",", "x", ".", "z", "/"};
+
+// Press the named key. One try, no hint.
+void ask_key(Quiz& q, const string&in c) {
+	if (q.left) return;
+	string line = q.number() + "Press " + key_name(c) + ".";
+	clear_keys();
+	cristy(line);
+	while (true) {
+		step();
+		string ch = get_characters();
+		if (!ch.empty() && ch.substr(0, 1) >= " ") {
+			q.answer(ch.substr(0, 1) == c, "That was " + key_name(ch.substr(0, 1)) + ". " + key_help(c));
+			return;
+		}
+		if (key_pressed(KEY_F1)) cristy(line);
+		if (escape_key()) {
+			if (q.leaving()) return;
+			clear_keys();
+			cristy(line);
+		}
+		draw_typing("Quiz", line, "", 0, false);
+	}
+}
+
+void ask_finger(Quiz& q, const string&in c) {
+	string f = finger_for(c);
+	string[] choices = {"The " + f};
+	int[]@ order = mixed(FINGERS.length());
+	for (uint i = 0; i < order.length() && choices.length() < 4; i++) if (FINGERS[order[i]] != f) choices.insert_last("The " + FINGERS[order[i]]);
+	q.choose("Which finger presses " + key_name(c) + "?", choices, "Use your " + f + " for " + key_name(c) + ".");
+}
+
+void keyboard_quiz(Quiz& q, int lesson, const string&in keys, const string[]&in drills) {
+	string pool = keys;
+	if (pool.empty()) {
+		// Word and phrase lessons: two lines from memory, then keys from the letters used.
+		int[]@ order = mixed(drills.length());
+		for (int i = 0; i < 3; i++) {
+			string d = drills[order[i]];
+			q.typed("Type this: " + d + ".", d, "", "It was: " + d + ".");
+		}
+		for (uint i = 0; i < drills.length(); i++) pool += drills[i].replace(" ", "", true);
+		ask_finger(q, pool.substr(random(0, pool.length() - 1), 1));
+		ask_key(q, pool.substr(random(0, pool.length() - 1), 1));
+		return;
+	}
+	int[]@ order = mixed(pool.length());
+	string a = pool.substr(order[0], 1);
+	string b = pool.length() > 1 ? pool.substr(order[1], 1) : a;
+	// Keys from the lessons before this one, for review.
+	int known = lesson < 46 ? ((lesson - 1) / 3) * 2 : int(QUIZ_KEYS.length());
+	string c = known > 0 ? QUIZ_KEYS[random(0, known - 1)] : b;
+	string d = known > 0 ? QUIZ_KEYS[random(0, known - 1)] : a;
+	ask_key(q, a);
+	ask_finger(q, b);
+	ask_key(q, c);
+	ask_key(q, b);
+	if (lesson <= 45) ask_finger(q, d == b ? a : d);
+	else {
+		string t = drills[drills.length() - 1];
+		q.typed("Type this: " + say_line(t), t, "", "It was: " + say_line(t));
+	}
+}
+
+// A short line with every mark named, so it can be typed from hearing alone.
+string say_line(const string&in t) {
+	string[]@ w = t.split(" ");
+	string s = "";
+	for (uint i = 0; i < w.length(); i++) s += (i > 0 ? "; " : "") + say_word(w[i]);
+	return s + ".";
+}
+
+// ---- Spelling lessons ----
+
+// A wrong spelling that looks possible: two letters change places, one is
+// doubled, or one is left out.
+string misspell(const string&in w, int way) {
+	int n = w.length();
+	for (int tries = 0; tries < 30; tries++) {
+		int i = random(1, n - 1);
+		string bad;
+		if (way == 0) bad = w.substr(0, i - 1) + w.substr(i, 1) + w.substr(i - 1, 1) + w.substr(i + 1);
+		else if (way == 1) bad = w.substr(0, i) + w.substr(i, 1) + w.substr(i);
+		else bad = w.substr(0, i) + w.substr(i + 1);
+		if (bad != w && bad.length() > 1 && !is_lesson_word(bad)) return bad;
+	}
+	return w + w.substr(n - 1);
+}
+
+// "bee" is not a wrong spelling to offer if it is a word in the lessons.
+bool is_lesson_word(const string&in w) {
+	for (uint i = 0; i < SPELLING_DATA.length(); i++) if (SPELLING_DATA[i].find("\t" + w + "|") >= 0) return true;
+	return false;
+}
+
+void spelling_quiz(Quiz& q, const string[]&in words, const string[]&in uses) {
+	int[]@ order = mixed(words.length());
+	for (int i = 0; i < 4; i++) {
+		string w = words[order[i]];
+		q.typed("Spell the word " + w + ". " + uses[order[i]] + " Spell " + w + ".", w, "", "The word " + w + " is spelled " + spell_out(w));
+	}
+	string w = words[order[4]];
+	string[] choices = {spell_out(w), spell_out(misspell(w, 0)), spell_out(misspell(w, 1))};
+	if (choices[1] == choices[2]) choices.remove_at(2);
+	q.choose("Which one spells " + w + "? " + uses[order[4]], choices, "The word " + w + " is spelled " + spell_out(w));
+}
+
+// ---- Sentence lessons ----
+
+string[] STRUCTURES = {"simple", "compound", "complex", "compcomplex"};
+string[] STRUCTURE_NAMES = {"A simple sentence, with one complete thought", "A compound sentence, with two or more complete thoughts joined together", "A complex sentence, with one complete thought and a part that cannot stand alone", "A compound-complex sentence, with two or more complete thoughts and a part that cannot stand alone"};
+
+// The kind of a sentence. Half of the time it is a sentence from another
+// course, so the answer is not always the lesson you are in.
+void ask_kind(Quiz& q, Sentence@ s) {
+	int k = STRUCTURES.find(s.kind);
+	string text = s.text;
+	if (random(0, 1) == 1) {
+		k = random(0, 3);
+		string[]@ rows = sentence_rows(STRUCTURES[k]);
+		text = rows[random(0, 199)].split("\t")[0];
+	}
+	string[] choices = {STRUCTURE_NAMES[k]};
+	for (uint i = 0; i < STRUCTURES.length(); i++) if (int(i) != k) choices.insert_last(STRUCTURE_NAMES[i]);
+	q.choose("What kind of sentence is this? " + text, choices, "It is " + STRUCTURE_NAMES[k].substr(0, 1).lower() + STRUCTURE_NAMES[k].substr(1) + ".");
+}
+
+void ask_end(Quiz& q, Sentence@ s) {
+	string e = "";
+	for (uint i = 0; i < s.marks.length(); i++) if (s.marks[i].name == "period" || s.marks[i].name == "question mark" || s.marks[i].name == "exclamation point") e = s.marks[i].name;
+	string[] choices = {"A question mark", "A period", "An exclamation point"};
+	if (e == "period") choices = {"A period", "A question mark", "An exclamation point"};
+	else if (e == "exclamation point") choices = {"An exclamation point", "A period", "A question mark"};
+	q.choose("Which mark ends this sentence? " + s.text, choices, "It ends with " + an(e) + ".");
+}
+
+void ask_count(Quiz& q, Sentence@ s) {
+	string name = s.count("comma") > 0 || s.marks.length() < 2 ? "comma" : "";
+	int n = name.empty() ? int(s.marks.length()) : s.count(name);
+	string what = name.empty() ? "punctuation marks" : "commas";
+	string[] choices = {"" + n};
+	for (int d = 1; choices.length() < 4; d++) {
+		choices.insert_last("" + (n + d));
+		if (n - d >= 0 && choices.length() < 4) choices.insert_last("" + (n - d));
+	}
+	q.choose("How many " + what + " are in this sentence? " + s.text, choices, "There " + (n == 1 ? "is 1." : "are " + n + "."));
+}
+
+string[] MARK_NAMES = {"comma", "period", "question mark", "exclamation point", "semicolon", "colon", "hyphen", "apostrophe"};
+
+// A mark of the sentence to ask about. Inner marks first; the end is easy.
+Mark@ pick_mark(Sentence@ s) {
+	int[]@ order = mixed(s.marks.length());
+	for (uint i = 0; i < order.length(); i++) {
+		string c = s.marks[order[i]].code;
+		if (c != "end" && c != "quest" && c != "excl") return s.marks[order[i]];
+	}
+	return s.marks[order[0]];
+}
+
+void ask_which(Quiz& q, Sentence@ s) {
+	Mark@ m = pick_mark(s);
+	string name = m.name;
+	if (name.find("quotation") >= 0) name = "quotation mark";
+	if (name.find("parenthesis") >= 0) name = "parenthesis";
+	string[] choices = {an(name)};
+	int[]@ order = mixed(MARK_NAMES.length());
+	for (uint i = 0; i < order.length() && choices.length() < 4; i++) if (MARK_NAMES[order[i]] != name) choices.insert_last(an(MARK_NAMES[order[i]]));
+	q.choose("Listen. " + s.text + " Which mark is " + m.where + "?", choices, "It is " + an(name) + " " + m.where + ". " + m.why);
+}
+
+// Reasons to choose from. They come from other marks of the same course.
+void ask_why(Quiz& q, Sentence@ s) {
+	Mark@ m = pick_mark(s);
+	string[] choices = {m.why};
+	string[] codes = {m.code};
+	string[] others = {"join|It joins two complete thoughts, together with a joining word.", "intro|It comes after an opening group of words, before the main part of the sentence.", "list|It separates things in a list.", "extra|It sets off extra information from the rest of the sentence.", "end|It ends the sentence.", "short|It takes the place of missing letters.", "own|It shows that something belongs to someone or something.", "quest|It shows that the sentence asks something.", "hyph|It joins words that work together as one."};
+	int[]@ order = mixed(others.length());
+	for (uint i = 0; i < order.length() && choices.length() < 3; i++) {
+		string[]@ o = others[order[i]].split("|");
+		if (o[0] == m.code || too_close(o[0], m.code)) continue;
+		choices.insert_last(o[1]);
+	}
+	q.choose("Listen. " + s.text + " Why is there " + an(m.name) + " " + m.where + "?", choices, m.why);
+}
+
+// Reasons that could both be called right are never offered together.
+bool too_close(const string&in a, const string&in b) {
+	string[] groups = {"join clauses title semi", "intro trans open after", "extra transin name please after place date letter popen pclose adj", "list semilist clauses adj repeat date place", "end quest excl"};
+	for (uint i = 0; i < groups.length(); i++) {
+		string[]@ g = groups[i].split(" ");
+		if (g.find(a) >= 0 && g.find(b) >= 0) return true;
+	}
+	return false;
+}
+
+void ask_purpose(Quiz& q, Sentence@ s) {
+	string e = s.text.substr(s.text.length() - 1);
+	string[] choices;
+	if (e == "?") choices = {"A question. It asks something.", "A command. It tells someone what to do.", "An exclamation. It shows strong feeling."};
+	else if (e == ".") choices = {"A command. It tells someone what to do.", "A question. It asks something.", "An exclamation. It shows strong feeling."};
+	else choices = {"An exclamation. It shows strong feeling.", "A question. It asks something.", "A quiet statement. It tells a fact calmly."};
+	q.choose("What kind of sentence is this? " + s.text, choices, "It is " + choices[0].substr(0, 1).lower() + choices[0].substr(1));
+}
+
+void sentence_quiz(Quiz& q, Sentence@ a, Sentence@ b) {
+	Sentence@ small = a.text.length() <= b.text.length() ? a : b;
+	Sentence@ big = small is a ? b : a;
+	if (a.kind == "purpose") ask_purpose(q, random(0, 1) == 0 ? a : b);
+	else if (a.kind == "special") ask_end(q, big);
+	else ask_kind(q, a);
+	ask_count(q, big);
+	ask_which(q, a);
+	ask_why(q, b);
+	q.typed("Type this sentence from memory, with its capital letters and punctuation. " + small.text, small.text, "", "It was: " + say_line(small.text));
+}

@@ -1,0 +1,29 @@
+// Sona Typing Teacher: 1100 talking lessons in typing, spelling and writing
+// sentences, read by Cristy and Marshall. For Linux, Sona and Windows.
+// Made with NVGT.
+// Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
+
+#pragma asset "sounds"
+#pragma asset "fonts"
+#pragma document "README.txt"
+#pragma document "LICENSE"
+
+#include "src/app.nvgt"
+
+void main() {
+	g_root = get_preferences_path("SonaGroop", "TypingTeacher");
+	if (!directory_exists(g_root)) directory_create(g_root);
+	screen_setup();
+	voice_start();
+	g_title = APP_NAME;
+	draw_typing(APP_NAME, "Getting the voices ready.", "", 0, false);
+	sfx("menu_open");
+	cristy("Welcome to " + APP_NAME + "! I am Cristy.");
+	marshall("And I am Marshall. We will read everything to you.", false);
+	while (sign_in()) if (main_menu()) break;
+	if (@g_learner != null) save_progress();
+	cristy("Goodbye! Come back soon.");
+	uint64 until = ticks() + 4000;
+	while (voice_busy() && ticks() < until) step();
+	voice_stop();
+}

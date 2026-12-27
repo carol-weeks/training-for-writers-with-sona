@@ -1,0 +1,154 @@
+// Sona Typing Teacher: typing a line, one right key after another.
+// Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
+
+bool g_echo_keys = true;     // say each key
+bool g_next_word = true;     // say the next word after a space
+bool g_explain = true;       // explain the punctuation before typing
+
+const string FINGER_KEYS = "qaz1 wsx2 edc3 rfvtgb45 yhnujm67 ik,8 ol.9 p;/0-'";
+string[] FINGERS = {"left little finger", "left ring finger", "left middle finger", "left first finger", "right first finger", "right middle finger", "right ring finger", "right little finger"};
+
+string finger_for(const string&in c) {
+	if (c == " ") return "thumb";
+	string[]@ sets = FINGER_KEYS.split(" ");
+	for (uint i = 0; i < sets.length(); i++) if (sets[i].find(base_key(c)) >= 0) return FINGERS[i];
+	return "right little finger";
+}
+
+string row_of(const string&in c) {
+	if (c == " ") return "at the bottom";
+	string[] names = {"on the number row", "on the row above the home row", "on the home row", "on the bottom row"};
+	for (uint i = 0; i < KEY_ROWS.length(); i++) if (KEY_ROWS[i].find(base_key(c)) >= 0) return names[i];
+	return "";
+}
+
+// Where a key is, and which finger to use.
+string key_help(const string&in c) {
+	string s = key_name(c) + ". ";
+	if (c == " ") return s + "Press the long bar at the bottom with your thumb.";
+	if (needs_shift(c)) {
+		string f = finger_for(c);
+		s += "Hold the " + (f.substr(0, 4) == "left" ? "right" : "left") + " shift key, and press " + (is_letter(c) ? "the letter" : key_name(base_key(c))) + ". ";
+	}
+	return s + "It is " + row_of(c) + ". Use your " + finger_for(c) + ".";
+}
+
+class Result {
+	int good = 0;
+	int wrong = 0;
+	uint64 time = 0;      // milliseconds of typing
+	int accuracy() { return good + wrong == 0 ? 100 : good * 100 / (good + wrong); }
+	int speed() {         // words a minute; five letters are one word
+		if (time < 1000) return 0;
+		return int(float(good) / 5.0 / (float(time) / 60000.0) + 0.5);
+	}
+}
+
+const int LINE_DONE = 0;
+const int LINE_SKIP = 1;
+const int LINE_LEAVE = 2;
+
+int pause_menu() {
+	Menu m("Paused", "Paused.");
+	m.add("Go on typing", "on");
+	m.add("Skip this line", "skip");
+	m.add("Leave the lesson", "leave");
+	string c = m.run();
+	if (c == "skip") return LINE_SKIP;
+	if (c == "leave") return LINE_LEAVE;
+	return LINE_DONE;
+}
+
+string typing_keys_help() {
+	return "F1 says the line again. F2 tells where the next key is. F3 explains the punctuation. F4 says what you have typed. F5 spells the word. Escape pauses.";
+}
+
+// The learner types the line. A wrong key buzzes and does not count; the right
+// key goes on. by_key: the voice names each next key, for new keys.
+int type_line(const string&in line, Result& r, bool by_key, const string&in say_again, Sentence@ s = null, uint64 stop_at = 0) {
+	int pos = 0;
+	int misses = 0;
+	uint64 began = 0;
+	int n = line.length();
+	get_characters();
+	while (pos < n) {
+		step();
+		string ch = get_characters();
+		for (uint i = 0; i < ch.length() && pos < n; i++) {
+			string c = ch.substr(i, 1);
+			if (c < " " || c > "~") continue;
+			if (began == 0) began = ticks();
+			string want = line.substr(pos, 1);
+			if (c == want) {
+				r.good++;
+				misses = 0;
+				pos++;
+				hush();
+				if (pos >= n) {
+					if (g_echo_keys && !by_key) say_key(c);
+					break;
+				}
+				if (by_key) {
+					sfx("menu_move");
+					say_key(line.substr(pos, 1));
+				} else if (c == " " && g_next_word) {
+					string w = word_at(line, pos);
+					read_out(say_word(w));
+					// Get the word after it ready.
+					int next = pos + int(w.length()) + 1;
+					if (next < n) prepare(say_word(word_at(line, next)), g_reader);
+				} else if (g_echo_keys) say_key(c);
+			} else {
+				r.wrong++;
+				misses++;
+				hush();
+				sfx("wrong");
+				if (misses >= 3) read_out("Try " + key_help(want), true);
+				else say_key(want);
+			}
+		}
+		if (key_pressed(KEY_F1)) marshall(say_again);
+		if (key_pressed(KEY_F2) && pos < n) read_out(key_help(line.substr(pos, 1)));
+		if (key_pressed(KEY_F3)) {
+			if (@s == null) read_out("This line has no punctuation lesson.");
+			else explain(s, true);
+		}
+		if (key_pressed(KEY_F4)) read_out(pos == 0 ? "You have not typed anything yet." : "So far: " + line.substr(0, pos) + ". Next is " + key_name(line.substr(pos, 1)) + ".");
+		if (key_pressed(KEY_F5)) {
+			int start = pos;
+			while (start > 0 && line.substr(start - 1, 1) != " ") start--;
+			string w = word_at(line, start);
+			read_out(w + ". " + spell_out(w));
+		}
+		if (escape_key()) {
+			uint64 t = ticks();
+			int p = pause_menu();
+			if (p != LINE_DONE) {
+				if (began > 0) r.time += t - began;
+				return p;
+			}
+			if (began > 0) began += ticks() - t;
+			clear_keys();
+			read_out("Next is " + key_name(line.substr(pos, 1)) + ".");
+		}
+		if (stop_at > 0 && ticks() >= stop_at) break;
+		draw_typing(g_title, g_under, line, pos, true);
+	}
+	if (began > 0) r.time += ticks() - began;
+	return LINE_DONE;
+}
+
+// Tells every punctuation mark of the sentence: what, where, and why.
+void explain(Sentence@ s, bool interrupt) {
+	int n = s.marks.length();
+	marshall("This sentence has " + plural(n, "punctuation mark") + ". It begins with " + (s.marks[0].at == 0 ? "a quotation mark" : "a capital letter") + ".", interrupt);
+	for (int i = 0; i < n; i++) {
+		Mark@ m = s.marks[i];
+		marshall((n == 1 ? "The mark is" : "Number " + (i + 1) + ":") + " " + an(m.name) + " " + m.where + ". " + m.why, false);
+	}
+}
+
+string an(const string&in w) {
+	string c = w.substr(0, 1);
+	return ((c == "a" || c == "e" || c == "i" || c == "o" || c == "u") ? "an " : "a ") + w;
+}

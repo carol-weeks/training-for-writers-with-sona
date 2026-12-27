@@ -1,0 +1,230 @@
+// Sona Typing Teacher: the courses, and what is in each lesson.
+// Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
+
+class Mark {
+	int at;          // where in the sentence
+	string code;     // why it is there, see tools/build_lessons.py
+	string name;
+	string where;
+	string why;
+}
+
+class Sentence {
+	string text;
+	string kind;
+	Mark@[] marks;
+
+	Sentence(const string&in row, const string&in k) {
+		string[]@ f = row.split("\t");
+		text = f[0];
+		kind = k;
+		for (uint i = 1; i < f.length(); i++) {
+			string[]@ p = f[i].split("|");
+			if (p.length() < 5) continue;
+			Mark m;
+			m.at = parse_int(p[0]);
+			m.code = p[1];
+			m.name = p[2];
+			m.where = p[3];
+			m.why = p[4];
+			marks.insert_last(m);
+		}
+	}
+
+	int count(const string&in name) {
+		int n = 0;
+		for (uint i = 0; i < marks.length(); i++) if (marks[i].name == name) n++;
+		return n;
+	}
+}
+
+class Course {
+	string id;
+	string name;
+	string about;
+	int lessons;
+	Course(const string&in i, const string&in n, int l, const string&in a) {
+		id = i;
+		name = n;
+		lessons = l;
+		about = a;
+	}
+	bool sentences() { return id != "keyboard" && id != "spelling"; }
+}
+
+Course@[] g_courses = {
+	Course("keyboard", "Keyboard lessons", 100, "Learn every key, one pair at a time, then words and phrases."),
+	Course("spelling", "Spelling lessons", 100, "One thousand words, from short and easy to champion words."),
+	Course("simple", "Simple sentences", 150, "A simple sentence has one complete thought."),
+	Course("compound", "Compound sentences", 150, "A compound sentence joins two or more complete thoughts."),
+	Course("complex", "Complex sentences", 150, "A complex sentence has one complete thought and at least one part that cannot stand alone."),
+	Course("compcomplex", "Compound-complex sentences", 150, "A compound-complex sentence has two or more complete thoughts, and at least one part that cannot stand alone."),
+	Course("purpose", "Questions, commands and exclamations", 150, "Sentences that ask, tell someone what to do, or show strong feeling."),
+	Course("special", "Quotations, lists and special punctuation", 150, "Spoken words, lists, colons, semicolons, parentheses, hyphens and more.")
+};
+
+Course@ course(const string&in id) {
+	for (uint i = 0; i < g_courses.length(); i++) if (g_courses[i].id == id) return g_courses[i];
+	return null;
+}
+
+string[]@ sentence_rows(const string&in id) {
+	if (id == "simple") return SIMPLE_DATA;
+	if (id == "compound") return COMPOUND_DATA;
+	if (id == "complex") return COMPLEX_DATA;
+	if (id == "compcomplex") return COMPCOMPLEX_DATA;
+	if (id == "purpose") return PURPOSE_DATA;
+	return SPECIAL_DATA;
+}
+
+// Lessons count from 1. Each sentence lesson has two sentences.
+Sentence@ lesson_sentence(const string&in id, int lesson, int which) {
+	return Sentence(sentence_rows(id)[(lesson - 1) * 2 + which], id);
+}
+
+string lesson_title(Course@ c, int n) {
+	if (c.id == "keyboard") return KEYBOARD_DATA[n - 1].split("\t")[0];
+	if (c.id == "spelling") return SPELLING_DATA[n - 1].split("\t")[0];
+	string t = sentence_rows(c.id)[(n - 1) * 2].split("\t")[0];
+	string[]@ w = t.split(" ");
+	if (w.length() <= 5) return t;
+	return w[0] + " " + w[1] + " " + w[2] + " " + w[3] + " " + w[4];
+}
+
+// ---- What Cristy teaches at the start of each sentence lesson, in turn. ----
+
+string[] TIPS_SIMPLE = {
+	"A simple sentence has one complete thought. It tells who or what, and what happened. Birds sing is a whole sentence.",
+	"The who or what is called the subject. In the sentence, the dog barks, the dog is the subject.",
+	"The part that tells what happens is called the predicate. In the sentence, the dog barks, barks is the predicate.",
+	"Every sentence begins with a capital letter. Hold shift with one hand while the other hand types the letter.",
+	"A sentence that tells something ends with a period.",
+	"A simple sentence can have two subjects, as in, Rosa and I walked. It is still one complete thought.",
+	"A simple sentence can have two actions, as in, the children laughed and clapped. No comma is needed before and there.",
+	"A simple sentence can be long. Words that tell when, where or how do not make it a different kind of sentence.",
+	"In a list of three or more things, put a comma after each thing except the last one.",
+	"An apostrophe can show missing letters, as in don't, or show that something belongs to someone, as in the cat's bowl."
+};
+string[] TIPS_COMPOUND = {
+	"A compound sentence joins two complete thoughts. Each part could be a sentence by itself.",
+	"The joining words are for, and, nor, but, or, yet, and so. Their first letters spell the word fan boys.",
+	"Put a comma before the joining word when there is a complete thought on both sides of it.",
+	"The word but joins two thoughts that are different, as in, I like tea, but he likes coffee.",
+	"The word so tells what happened because of the first part, as in, it rained, so we stayed home.",
+	"The word or gives a choice, as in, we can walk, or we can ride.",
+	"A semicolon can join two complete thoughts without a joining word.",
+	"After a semicolon, a linking word such as however or therefore is followed by a comma.",
+	"The words yet and but mean nearly the same thing. The word for can mean because.",
+	"To check a compound sentence, cover one part. The other part should still make sense alone."
+};
+string[] TIPS_COMPLEX = {
+	"A complex sentence has one complete thought, and one part that cannot stand alone.",
+	"Words like when, because, if, although, and while begin a part that cannot stand alone.",
+	"When the part that cannot stand alone comes first, put a comma after it.",
+	"When the complete thought comes first, you usually do not need a comma, as in, I smile when I see you.",
+	"The part that can stand alone is called the independent clause. The part that cannot is called the dependent clause.",
+	"A part that begins with who, which, or that tells more about someone or something.",
+	"If you can take the who or which part out and the sentence still means the same thing, put commas around it.",
+	"If the that or who part is needed to know which one you mean, do not use commas.",
+	"The word because tells why. The word although tells about something surprising.",
+	"Words such as before, after, until and since tell when things happen."
+};
+string[] TIPS_COMPCOMPLEX = {
+	"A compound-complex sentence has at least two complete thoughts, and at least one part that cannot stand alone.",
+	"Look for a joining word, such as and or but, and also a word such as when, because, or if.",
+	"Put a comma after an opening part that begins with when, if, because, or although.",
+	"Put a comma before the word that joins the two complete thoughts.",
+	"Long sentences are easier when you listen for one part at a time.",
+	"A part that begins with who, which or that can be hidden in the middle of the sentence.",
+	"A semicolon can join the complete thoughts in place of a comma and a joining word.",
+	"Find the complete thoughts first. Each one has its own subject and its own action.",
+	"Not every sentence should be this long. Good writers mix long sentences with short ones.",
+	"Read your sentence aloud. The commas usually come where you take a small breath."
+};
+string[] TIPS_PURPOSE = {
+	"A question asks something, and it ends with a question mark.",
+	"A command tells someone to do something. It usually ends with a period.",
+	"An exclamation shows strong feeling, and it ends with an exclamation point.",
+	"In a command, the subject is you, even though you do not write it. Sit down means, you sit down.",
+	"Many questions begin with who, what, when, where, why, or how.",
+	"A question can also begin with a helping word, such as do, can, is, or will.",
+	"When you speak to someone by name, a comma separates the name from the rest of the sentence.",
+	"After an opening word such as yes, no, well, or oh, put a comma.",
+	"Do not use too many exclamation points. One is enough.",
+	"What a day is an exclamation, but what day is it is a question. Listen for the difference."
+};
+string[] TIPS_SPECIAL = {
+	"Quotation marks go around the exact words that someone says.",
+	"A comma usually separates the spoken words from the words that tell who is speaking.",
+	"In American writing, periods and commas go inside the closing quotation mark.",
+	"The first word that someone says begins with a capital letter.",
+	"A colon tells the reader that a list or an explanation is coming.",
+	"In the time of day, a colon separates the hour from the minutes.",
+	"Parentheses hold extra information. You could take it out, and the sentence would still work.",
+	"A hyphen joins words that work together to describe something, as in a two-door car.",
+	"To show that something belongs to one person, add an apostrophe and S. For most plural words, add only the apostrophe.",
+	"When the parts of a list already have commas, use semicolons between the parts."
+};
+
+string sentence_tip(const string&in id, int lesson) {
+	string[]@ t = TIPS_SIMPLE;
+	if (id == "compound") @t = TIPS_COMPOUND;
+	else if (id == "complex") @t = TIPS_COMPLEX;
+	else if (id == "compcomplex") @t = TIPS_COMPCOMPLEX;
+	else if (id == "purpose") @t = TIPS_PURPOSE;
+	else if (id == "special") @t = TIPS_SPECIAL;
+	return t[(lesson - 1) % t.length()];
+}
+
+// ---- Saying things clearly ----
+
+bool is_letter(const string&in c) { return (c >= "a" && c <= "z") || (c >= "A" && c <= "Z"); }
+bool is_digit(const string&in c) { return c >= "0" && c <= "9"; }
+
+// c, a, t. Capital letters and marks are named.
+string spell_out(const string&in w) {
+	string s = "";
+	for (uint i = 0; i < w.length(); i++) {
+		if (i > 0) s += ", ";
+		string c = w.substr(i, 1);
+		s += (c >= "A" && c <= "Z") ? "capital " + c : key_name(c);
+	}
+	return s + ".";
+}
+
+// One word of a line, with its capital letter and the marks around it named.
+string say_word(const string&in w) {
+	uint a = 0;
+	uint b = w.length();
+	string first = "", last = "";
+	while (a < b && !is_letter(w.substr(a, 1)) && !is_digit(w.substr(a, 1))) {
+		first += key_name(w.substr(a, 1)) + ", ";
+		a++;
+	}
+	if (a == b) return first;
+	while (b > a && !is_letter(w.substr(b - 1, 1)) && !is_digit(w.substr(b - 1, 1))) {
+		last = ", " + key_name(w.substr(b - 1, 1)) + last;
+		b--;
+	}
+	string core = w.substr(a, b - a);
+	string said = core;
+	if (core == "Mr") said = "Mister, spelled capital M, R";
+	else if (core == "Mrs") said = "Missus, spelled capital M, R, S";
+	else if (core == "Ms") said = "Miz, spelled capital M, S";
+	else if (core == "Dr") said = "Doctor, spelled capital D, R";
+	else if (core == "U.S") return first + "U S, with a capital U, period, capital S" + last;
+	else {
+		string c = core.substr(0, 1);
+		if (c >= "A" && c <= "Z") said = core + ", with a capital" + (core.length() > 1 ? " " + c : " letter");
+		if (core.find("'") >= 0) said += ", with an apostrophe";
+		if (core.find("-") >= 0) said += ", with a hyphen";
+		if (core.find(":") >= 0) said += ", with a colon";
+	}
+	return first + said + last;
+}
+
+// The word that begins at this place in the line.
+string word_at(const string&in line, int at) {
+	int end = line.find(" ", at);
+	return end < 0 ? line.substr(at) : line.substr(at, end - at);
+}

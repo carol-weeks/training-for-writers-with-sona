@@ -1,0 +1,74 @@
+# Commas judged by hand: the start of the sentence, then one code for each comma, in order.
+# The codes are explained in tools/build_lessons.py (WHY).
+My friend Alma,|extra extra
+Mr. Lopez,|extra extra
+The winner,|extra extra
+My oldest brother,|extra extra
+Our guide, a park|extra extra
+The cake, a lemon|extra extra
+Mrs. Chen,|extra extra
+My favorite book, a|extra extra
+The town's oldest building,|extra extra
+Dr. Patel,|extra extra
+Her first car,|extra extra
+The youngest player,|extra extra
+Our cat, a gray|extra extra
+Ruth, my|extra extra
+My patient piano teacher,|extra extra
+On Monday, the store|intro join intro
+Our teacher, Ms. Price,|extra extra join
+The storm had passed,|clauses clauses
+The bread was baking,|clauses clauses
+The doors opened, the lights|clauses clauses
+The bell rang, the students|clauses clauses
+Since we had flour,|list list intro
+Because we had apples,|list list intro join
+Since the pantry was|list list intro join
+Although he speaks French,|list list intro join
+If the red, white,|list list intro join
+Once we had boards,|list list intro join
+Because she plays piano,|list list intro join
+The river that runs through our town|trans intro
+When the doors opened, the crowd|intro clauses clauses
+Because the night was clear, we|intro clauses clauses
+If you bring the bread,|intro clauses clauses
+As the clock struck twelve,|intro clauses clauses
+After the last student left,|intro clauses clauses
+Do you need a ride,|name
+Take your time,|name
+What do you think,|name
+Tell the truth,|after
+Congratulations, you|open
+The winners were Ann,|extra extra extra
+He met Rosa,|extra extra extra
+They sent cards to|extra extra extra
+It was a hard-fought,|adj
+The whale,|transin transin
+The answer, of|transin transin
+His plan,|transin transin
+My sister, by|transin transin
+The old road, in|transin transin
+The soup, to|transin transin
+This song, however|transin transin
+Our dog, on|transin transin
+The second test,|transin transin
+The best part, in|transin transin
+Dear Grandma,|letter
+I live at 12|place place
+Send the box to|place place
+"We've met before,|please
+My grandmother always said,|say clauses
+I packed everything|list list
+Our neighbor's dog, a|extra extra
+Mr. Stone,|extra extra say
+Before the race,|intro say open
+"Knock, knock|repeat say
+"I can't do it,|say open say
+The last-minute guests|extra extra extra
+Our great-grandmother's|say trans
+"Ms. Parks,|name
+My sister's note|letter
+Our dog, Biscuit,|extra extra
+Mr. Hill, the mayor,|extra extra join
+A long, loud whistle|adj join
+"Hurry, Ben,|name name

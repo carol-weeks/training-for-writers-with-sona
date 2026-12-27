@@ -1,0 +1,517 @@
+# Words with GH|The letters G H can be silent, or they can say F, as in laugh.
+laugh|His jokes make me laugh.
+cough|I have a bad cough.
+rough|The bark is rough.
+tough|The meat was tough.
+caught|She caught the ball.
+taught|He taught me to swim.
+bought|I bought a new coat.
+brought|She brought flowers.
+weigh|How much does it weigh?
+neighbor|Our neighbor has a parrot.
+# Words with PH|The letters P H make the F sound.
+photo|I took a photo.
+graph|The graph shows our growth.
+microphone|Speak into the microphone.
+alphabet|Sing the alphabet.
+trophy|The trophy is gold.
+orphan|The orphan found a home.
+nephew|My nephew is a pilot.
+pharmacy|The pharmacy closes at nine.
+paragraph|Write one paragraph.
+telephone|The telephone is ringing.
+# Double letters|These words have two of the same letter side by side.
+happy|I am happy to help.
+puppy|The puppy chewed my shoe.
+kitten|The kitten is tiny.
+letter|I mailed a letter.
+butter|Spread the butter.
+little|A little rain is fine.
+middle|Stand in the middle.
+hammer|Use a hammer and a nail.
+funny|That is a funny movie.
+common|That is a common mistake.
+# Words that end in LE|The ending L E sounds like ul.
+candle|Light the candle.
+pickle|I want a pickle on my burger.
+bottle|The bottle is empty.
+simple|The answer is simple.
+puzzle|The puzzle has many pieces.
+jungle|Monkeys live in the jungle.
+gentle|Be gentle with the kitten.
+whistle|I can hear a whistle.
+castle|The castle has a tower.
+trouble|I had trouble sleeping.
+# Adding ING|When a word ends in silent E, drop the E before you add I N G.
+making|I am making soup.
+riding|We went riding in the hills.
+writing|She is writing a poem.
+hoping|I am hoping for snow.
+running|He is running late.
+swimming|We went swimming.
+sitting|The cat is sitting on my hat.
+shopping|I went shopping for shoes.
+beginning|This is only the beginning.
+typing|I am typing faster now.
+# Adding ED|If a short word ends in one vowel and one consonant, double the last letter before E D.
+stopped|The rain stopped.
+planned|We planned a picnic.
+hopped|The rabbit hopped off.
+dropped|I dropped my spoon.
+hoped|I hoped you would come.
+baked|She baked a pie.
+carried|He carried the box.
+tried|I tried my best.
+worried|I was worried about you.
+hurried|We hurried to the train.
+# Plural words with ES|Add E S to words that end in S, X, C H or S H.
+boxes|The boxes are heavy.
+dishes|Please dry the dishes.
+buses|Two buses drove by.
+foxes|The foxes hunt at night.
+classes|My classes start at nine.
+glasses|I cleaned my glasses.
+lunches|I packed the lunches.
+wishes|She made three wishes.
+branches|The branches are bare.
+peaches|The peaches are ripe.
+# Plural words with IES|When a word ends in a consonant and Y, change the Y to I and add E S.
+babies|The babies are asleep.
+cities|We toured three cities.
+stories|He tells good stories.
+berries|We picked berries.
+parties|I like small parties.
+ladies|The ladies sang together.
+puppies|The puppies are playing.
+families|Many families came.
+countries|She has visited ten countries.
+libraries|Our town has two libraries.
+# Unusual plurals|Some words change completely when there is more than one.
+children|The children are singing.
+women|The women formed a choir.
+men|Three men fixed the roof.
+geese|The geese flew south.
+mice|The mice ate the cheese.
+leaves|Rake the leaves.
+knives|The knives are in the drawer.
+wolves|The wolves howled.
+shelves|Dust the shelves.
+loaves|She baked two loaves.
+# Contractions, part one|An apostrophe takes the place of the letters that are left out.
+don't|I don't like onions.
+can't|I can't find my hat.
+won't|It won't take long.
+isn't|This isn't my coat.
+didn't|He didn't call.
+doesn't|She doesn't eat meat.
+wasn't|It wasn't my fault.
+couldn't|I couldn't sleep.
+wouldn't|He wouldn't listen.
+shouldn't|You shouldn't worry.
+# Contractions, part two|Think of the two words that were joined. I am becomes I'm.
+I'm|I'm ready to go.
+you're|You're a good friend.
+we're|We're almost there.
+they're|They're coming for dinner.
+I've|I've read that book.
+we've|We've been here before.
+I'll|I'll be right back.
+she'll|She'll love this gift.
+let's|Let's go for a walk.
+that's|That's a great idea.
+# Sound-alikes, part one|These words sound the same but are spelled differently. Listen to the sentence.
+their|Their dog is friendly.
+there|Put it over there.
+two|I have two sisters.
+too|The soup is too hot.
+here|Come over here.
+hear|I hear a train.
+one|I have one question.
+won|We won the contest.
+by|The lamp is by the bed.
+buy|I will buy the milk.
+# Sound-alikes, part two|Listen to the sentence to know which spelling is needed.
+sale|The shoes are on sale.
+pale|He looked pale and tired.
+pair|I need a pair of socks.
+pear|This pear is sweet.
+bear|The bear slept all winter.
+bare|He walked in his bare feet.
+deer|A deer ran across the road.
+dear|She is a dear friend.
+meet|Let's meet at noon.
+meat|The meat is on the grill.
+# Sound-alikes, part three|Take your time and use the sentence as your clue.
+piece|I want a piece of pie.
+peace|We hope for peace.
+hole|There is a hole in my sock.
+whole|I ate the whole apple.
+knew|I knew you would win.
+new|I have a new job.
+wear|What will you wear?
+plain|The dress is plain but pretty.
+break|Be careful not to break the glass.
+brake|Step on the brake.
+# Sound-alikes, part four|The sentence tells you which word is meant.
+principal|The principal spoke to our class.
+principle|Honesty is a good principle.
+stationary|The bus was stationary at the stop.
+stationery|She wrote on pretty stationery.
+complement|The scarf is a complement to the coat.
+compliment|He paid me a nice compliment.
+council|The city council met last night.
+counsel|She gave me wise counsel.
+aisle|He walked down the aisle.
+isle|The ship reached a small isle.
+# I before E|I usually comes before E, except after C.
+believe|I believe you.
+field|The cows are in the field.
+chief|The fire chief gave a speech.
+thief|The thief ran away.
+niece|My niece is six.
+shield|The knight held a shield.
+receive|Did you receive my note?
+ceiling|The ceiling is high.
+receipt|Keep the receipt.
+deceive|Do not deceive a friend.
+# E before I|These words break the rule, so they must be learned by heart.
+weird|I heard a weird sound.
+either|You may have either one.
+neither|Neither shoe fits.
+seize|Seize the chance.
+height|Measure the height of the door.
+foreign|She speaks a foreign language.
+leisure|I read in my leisure time.
+protein|Beans have protein.
+caffeine|Tea has caffeine.
+eighth|I finished in eighth place.
+# The prefix UN|The prefix U N means not, or the opposite.
+unhappy|The baby is unhappy.
+unlock|Unlock the front door.
+unfair|That rule is unfair.
+unable|I was unable to attend.
+untie|Untie your shoes.
+unusual|That is an unusual bird.
+unknown|The author is unknown.
+unsafe|The bridge is unsafe.
+unpack|Unpack your suitcase.
+unnecessary|The extra trip was unnecessary.
+# The prefix RE|The prefix R E means again or back.
+return|Return the book on time.
+rewrite|I will rewrite the letter.
+rebuild|They will rebuild the barn.
+replace|Replace the old battery.
+refill|May I refill your glass?
+remember|I remember that song.
+repeat|Please repeat the question.
+review|Review your notes.
+recycle|We recycle paper and glass.
+recommend|I recommend the soup.
+# The prefixes DIS and MIS|D I S means not, and M I S means wrongly.
+dislike|I dislike loud noises.
+disagree|We disagree about the color.
+disappear|The magician made the coin disappear.
+disappoint|I hate to disappoint you.
+discover|What did you discover?
+mistake|Everyone makes a mistake.
+misplace|I often misplace my keys.
+misspell|Try not to misspell my name.
+misunderstand|Please don't misunderstand me.
+misbehave|The puppies misbehave at night.
+# The suffix FUL|The suffix that means full of has only one L.
+helpful|The clerk was helpful.
+careful|Be careful on the ice.
+thankful|I am thankful for you.
+beautiful|The sunset is beautiful.
+wonderful|We had a wonderful time.
+peaceful|The lake is peaceful.
+grateful|I am grateful for your help.
+cheerful|She has a cheerful voice.
+powerful|The engine is powerful.
+successful|The sale was successful.
+# The suffixes LESS and NESS|L E S S means without. N E S S names a state of being.
+careless|A careless driver hit the fence.
+fearless|The fearless climber went on.
+homeless|The shelter helps homeless families.
+endless|The road seemed endless.
+hopeless|The case was not hopeless.
+kindness|Thank you for your kindness.
+happiness|Her happiness was clear.
+darkness|The lamp lit the darkness.
+sickness|He missed work because of sickness.
+goodness|There is goodness in people.
+# The suffix LY|Add L Y to tell how something is done.
+quickly|He ran quickly.
+slowly|Walk slowly on the ice.
+quietly|She closed the door quietly.
+easily|She won easily.
+happily|They sang happily.
+carefully|Drive carefully.
+finally|We finally got home.
+really|I really like it.
+usually|I usually wake at seven.
+probably|It will probably rain.
+# The ending TION|The letters T I O N at the end sound like shun.
+nation|The nation voted.
+station|Meet me at the station.
+vacation|Our vacation was relaxing.
+question|May I ask a question?
+direction|Which direction is north?
+education|A good education matters.
+celebration|The celebration lasted all night.
+information|I need more information.
+conversation|We had a long conversation.
+imagination|Use your imagination.
+# The endings SION and CIAN|These endings can also sound like shun.
+television|The television is too loud.
+decision|It was a hard decision.
+permission|You have my permission.
+mission|The mission was a success.
+expression|He had a puzzled expression.
+discussion|The discussion was lively.
+musician|The musician played the harp.
+magician|The magician pulled out a scarf.
+electrician|The electrician fixed the light.
+physician|See your physician every year.
+# The endings ABLE and IBLE|Both endings mean can be done. Learn which one each word uses.
+comfortable|This chair is comfortable.
+valuable|The ring is valuable.
+reasonable|The price is reasonable.
+available|The room is available.
+dependable|My old car is dependable.
+possible|Anything is possible.
+terrible|The food was terrible.
+horrible|What a horrible smell.
+invisible|Air is invisible.
+responsible|She is a responsible worker.
+# The endings ANT and ENT|These endings sound alike, so say the word and picture the letters.
+important|This is important news.
+restaurant|The restaurant is crowded.
+elegant|She wore an elegant gown.
+distant|We heard distant thunder.
+pleasant|It was a pleasant evening.
+different|We have different opinions.
+excellent|You did excellent work.
+present|I wrapped the present.
+silent|The room was silent.
+independent|She is an independent person.
+# The endings ANCE and ENCE|These endings also sound alike.
+distance|The distance is ten miles.
+balance|Keep your balance.
+entrance|The entrance is on the left.
+appearance|His appearance has changed.
+attendance|The teacher took attendance.
+difference|What is the difference?
+sentence|Write a complete sentence.
+silence|The silence was peaceful.
+patience|Typing takes patience.
+experience|I have experience with horses.
+# The ending OUS|The letters O U S mean full of.
+famous|She is a famous singer.
+nervous|I was nervous before the test.
+dangerous|The road is dangerous.
+delicious|The pie was delicious.
+curious|The cat is curious.
+serious|He looked serious.
+enormous|The ship was enormous.
+generous|My aunt is generous.
+mysterious|We heard a mysterious noise.
+courageous|The courageous dog saved him.
+# School words|These words are used at school.
+teacher|My teacher is patient.
+student|Each student has a desk.
+library|The library is quiet.
+pencil|Sharpen your pencil.
+science|I like science class.
+history|We study history.
+grammar|Good grammar helps your writing.
+dictionary|Look it up in the dictionary.
+homework|My homework is done.
+knowledge|Reading builds knowledge.
+# Math words|These words are used in math.
+number|Pick a number.
+addition|Addition is easy for me.
+subtraction|We practiced subtraction.
+multiply|Multiply three by four.
+division|Division takes practice.
+fraction|One half is a fraction.
+decimal|Move the decimal point.
+triangle|A triangle has three sides.
+rectangle|The door is a rectangle.
+measurement|Check the measurement twice.
+# Science words|These words are used in science.
+planet|Earth is our planet.
+gravity|Gravity pulls things down.
+oxygen|We breathe oxygen.
+energy|The sun gives us energy.
+temperature|The temperature dropped.
+experiment|The experiment worked.
+electricity|The storm cut off our electricity.
+volcano|The volcano erupted.
+dinosaur|The dinosaur bones are huge.
+microscope|Look through the microscope.
+# Weather words|These words tell about the weather.
+thunder|Thunder shook the house.
+lightning|Lightning struck the tree.
+tornado|The tornado missed our town.
+hurricane|The hurricane moved out to sea.
+blizzard|The blizzard closed the roads.
+drizzle|A light drizzle fell.
+breeze|A cool breeze blew in.
+forecast|The forecast calls for sun.
+humid|The air is hot and humid.
+freezing|It is freezing outside.
+# Job words|These words name kinds of work.
+doctor|The doctor is running late.
+lawyer|The lawyer read the contract.
+farmer|The farmer planted beans.
+carpenter|The carpenter built shelves.
+plumber|The plumber fixed the leak.
+engineer|The engineer designed a bridge.
+secretary|The secretary answered the phone.
+scientist|The scientist studied stars.
+firefighter|The firefighter saved a cat.
+mechanic|The mechanic changed the oil.
+# Computer words|These words are used with computers.
+computer|My computer is new.
+keyboard|The keyboard has many keys.
+internet|The internet is slow today.
+password|Keep your password secret.
+website|The website is easy to use.
+document|Save your document.
+folder|The file is in this folder.
+download|The download is finished.
+software|The software needs an update.
+printer|The printer is out of ink.
+# Travel words|These words are about going places.
+suitcase|My suitcase is packed.
+ticket|Show your ticket at the gate.
+passport|I renewed my passport.
+hotel|The hotel has a pool.
+journey|It was a long journey.
+highway|The highway is busy.
+bicycle|My bicycle has a bell.
+passenger|One passenger was late.
+adventure|We went on an adventure.
+destination|We reached our destination.
+# Feeling words|These words name feelings.
+angry|He was angry about the mess.
+excited|I am excited about the trip.
+lonely|The house felt lonely.
+proud|I am proud of you.
+jealous|She was jealous of her sister.
+anxious|He felt anxious before the show.
+surprised|I was surprised by the gift.
+embarrassed|I was embarrassed by my mistake.
+confident|She is a confident speaker.
+frustrated|He grew frustrated with the lock.
+# Community words|These words are about a town and its people.
+hospital|The hospital is on Main Street.
+grocery|I went to the grocery store.
+bakery|The bakery sells fresh rolls.
+museum|The museum has old trains.
+church|The church bells rang.
+bridge|The bridge crosses the river.
+citizen|Every citizen may vote.
+government|The government passed a law.
+volunteer|I volunteer at the shelter.
+community|Our community is friendly.
+# Health words|These words are about staying well.
+medicine|Take your medicine.
+exercise|I exercise three times a week.
+healthy|Eat healthy meals.
+appointment|My appointment is at two.
+prescription|The prescription is ready.
+bandage|Put a bandage on the cut.
+allergy|He has an allergy to nuts.
+emergency|Call for help in an emergency.
+breathe|Breathe in slowly.
+vitamin|I take a vitamin each day.
+# Music words|These words are about music.
+piano|She plays the piano.
+guitar|He tuned his guitar.
+violin|The violin is delicate.
+trumpet|The trumpet was loud.
+melody|The melody is simple.
+rhythm|Clap to the rhythm.
+orchestra|The orchestra tuned up.
+concert|The concert was free.
+instrument|What instrument do you play?
+chorus|Everyone joined in on the chorus.
+# Often misspelled, part one|These words fool many good spellers.
+separate|Keep the two piles separate.
+definitely|I will definitely be there.
+surprise|What a nice surprise.
+necessary|A coat is necessary today.
+occasion|This is a special occasion.
+address|What is your address?
+favorite|Blue is my favorite color.
+interesting|The book is interesting.
+cemetery|The old cemetery is on the hill.
+argument|They settled the argument.
+# Often misspelled, part two|Go slowly, and say each part of the word.
+accommodate|The room can accommodate ten.
+occurred|The accident occurred at noon.
+committee|The committee voted yes.
+embarrass|I didn't mean to embarrass you.
+privilege|Voting is a privilege.
+conscience|My conscience is clear.
+maintenance|The car needs maintenance.
+guarantee|I guarantee it will work.
+questionnaire|Fill out the questionnaire.
+millennium|A millennium is a thousand years.
+# Often misspelled, part three|Look for the small words hiding inside the long ones.
+business|She runs a small business.
+sincerely|I sincerely thank you.
+immediately|Come home immediately.
+schedule|Check the bus schedule.
+license|I renewed my license.
+apparent|The reason was apparent.
+opportunity|This is a great opportunity.
+equipment|The camping equipment is dry.
+environment|Protect the environment.
+occasionally|I occasionally eat candy.
+# Words from other languages|English borrowed these words, so their spellings are unusual.
+ballet|She studies ballet.
+bouquet|He gave her a bouquet of roses.
+cafe|We met at a small cafe.
+chef|The chef made a special soup.
+plateau|The plateau was wide and flat.
+souvenir|I bought a souvenir.
+karate|My son takes karate.
+patio|We ate on the patio.
+mosquito|A mosquito bit my arm.
+kindergarten|She starts kindergarten soon.
+# Challenge words, part one|Break each long word into beats.
+accomplish|You can accomplish great things.
+determination|Her determination paid off.
+encouragement|Your encouragement helped me.
+extraordinary|It was an extraordinary day.
+enthusiasm|He sang with enthusiasm.
+opposite|She sat on the opposite side.
+particular|I have a particular one in mind.
+recognize|I didn't recognize you.
+significant|This is a significant change.
+temporary|The job is temporary.
+# Challenge words, part two|You are nearly at the end. Take one letter at a time.
+characteristic|Kindness is her best characteristic.
+communication|Good communication is important.
+congratulations|Congratulations on your new job.
+exaggerate|He likes to exaggerate.
+hypothesis|Test your hypothesis.
+negotiate|They will negotiate the price.
+perseverance|Success takes perseverance.
+pronunciation|Practice your pronunciation.
+rehearsal|The rehearsal ran late.
+sophisticated|The machine is sophisticated.
+# Champion words|If you can spell these, you are a spelling champion.
+bureaucracy|The bureaucracy moved slowly.
+conscientious|She is a conscientious worker.
+entrepreneur|The entrepreneur opened a shop.
+idiosyncrasy|Humming is his idiosyncrasy.
+miscellaneous|The drawer holds miscellaneous items.
+onomatopoeia|The word buzz is an example of onomatopoeia.
+pneumonia|He recovered from pneumonia.
+silhouette|I saw a silhouette in the window.
+surveillance|The store has surveillance cameras.
+unanimous|The vote was unanimous.

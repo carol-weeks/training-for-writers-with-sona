@@ -1,0 +1,523 @@
+// Sona Typing Teacher: lessons, menus and games.
+// Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
+
+const string VERSION = "1.0.0";
+const string APP_NAME = "Sona Typing Teacher";
+
+#include "lesson_data.nvgt"
+#include "voice.nvgt"
+#include "screen.nvgt"
+#include "kit.nvgt"
+#include "course.nvgt"
+#include "practice.nvgt"
+#include "quiz.nvgt"
+#include "learners.nvgt"
+
+// ---- Lessons ----
+
+// The typing part of each kind of lesson. Returns false when the learner left.
+
+bool do_keyboard(int n, Result& r, string&out keys, string[]&out drills) {
+	string[]@ f = KEYBOARD_DATA[n - 1].split("\t");
+	keys = f[2] == "*" ? "" : f[2];
+	bool by_key = f[3] == "k";
+	string[] lines;
+	for (uint i = 4; i < f.length(); i++) lines.insert_last(f[i]);
+	drills = lines;
+	cristy(f[1], false);
+	if (n == 1) cristy(typing_keys_help(), false);
+	if (!wait_talk()) return false;
+	for (uint i = 0; i < lines.length(); i++) {
+		string say = by_key ? "" : lines[i] + ". ";
+		string first = by_key ? "" : (lines[i].find(" ") >= 0 ? say_word(word_at(lines[i], 0)) : say_line(lines[i]));
+		g_under = "Line " + (i + 1) + " of " + lines.length();
+		if (by_key) {
+			if (i == 0) marshall("Line 1 of " + lines.length() + ". Type each key when I say it.");
+			else marshall("Line " + (i + 1) + ".");
+			if (!wait_talk(lines[i])) if (pause_menu() == LINE_LEAVE) return false;
+			say_key(lines[i].substr(0, 1));
+		} else marshall("Line " + (i + 1) + ". " + say + "Type: " + first);
+		int c = type_line(lines[i], r, by_key, by_key ? spell_out(lines[i]) : say_line(lines[i]));
+		if (c == LINE_LEAVE) return false;
+		if (c == LINE_DONE) sfx("right");
+	}
+	return true;
+}
+
+bool do_spelling(int n, Result& r, string[]&out words, string[]&out uses) {
+	string[]@ f = SPELLING_DATA[n - 1].split("\t");
+	string[] w, u;
+	for (uint i = 2; i < f.length(); i++) {
+		string[]@ p = f[i].split("|");
+		w.insert_last(p[0]);
+		u.insert_last(p[1]);
+	}
+	words = w;
+	uses = u;
+	cristy(f[1] + " There are 10 words. I will spell each word, and you type it.", false);
+	if (!wait_talk()) return false;
+	for (uint i = 0; i < w.length(); i++) {
+		string line = w[i] + ". " + u[i] + " " + w[i] + ". " + spell_out(w[i]);
+		if (i + 1 < w.length()) prepare("Word " + (i + 2) + ". " + w[i + 1] + ". " + u[i + 1] + " " + w[i + 1] + ". " + spell_out(w[i + 1]), CRISTY);
+		g_under = "Word " + (i + 1) + " of 10. " + u[i];
+		cristy("Word " + (i + 1) + ". " + line);
+		int c = type_line(w[i], r, false, line);
+		if (c == LINE_LEAVE) return false;
+		if (c == LINE_DONE) sfx("right");
+	}
+	return true;
+}
+
+bool do_sentences(Course@ c, int n, Result& r) {
+	cristy(sentence_tip(c.id, n), false);
+	if (!wait_talk()) return false;
+	for (int i = 0; i < 2; i++) {
+		Sentence@ s = lesson_sentence(c.id, n, i);
+		g_under = "Sentence " + (i + 1) + " of 2";
+		marshall("Sentence " + (i + 1) + ". " + s.text);
+		if (g_explain) {
+			explain(s, false);
+			if (!wait_talk(s.text)) {
+				int p = pause_menu();
+				if (p == LINE_LEAVE) return false;
+				if (p == LINE_SKIP) continue;
+			}
+		} else marshall("It has " + plural(s.marks.length(), "punctuation mark") + ". Press F3 to hear about " + (s.marks.length() == 1 ? "it." : "them."), false);
+		read_out("Now type it. " + say_word(word_at(s.text, 0)), !voice_busy());
+		int k = type_line(s.text, r, false, s.text, s);
+		if (k == LINE_LEAVE) return false;
+		if (k == LINE_DONE) sfx("right");
+	}
+	return true;
+}
+
+// One whole lesson. Returns true when it was finished.
+bool do_lesson(Course@ c, int n) {
+	Result r;
+	Quiz q;
+	string keys;
+	string[] a, b;
+	g_title = c.name + ", lesson " + n;
+	g_under = lesson_title(c, n);
+	sfx("game_start");
+	hush();
+	cristy("Lesson " + n + (c.sentences() ? ". " : ". " + lesson_title(c, n) + ". "));
+	bool ok = c.id == "keyboard" ? do_keyboard(n, r, keys, a) : (c.id == "spelling" ? do_spelling(n, r, a, b) : do_sentences(c, n, r));
+	if (!ok) {
+		read_out("You left the lesson.");
+		return false;
+	}
+	marshall("Well done! Your typing was " + r.accuracy() + " percent right" + (r.speed() > 0 ? ", at " + plural(r.speed(), "word") + " a minute" : "") + ". Now it is time for the quiz. There are 5 questions.");
+	g_under = "Quiz time";
+	if (!wait_talk()) if (ask_yes("Leave the lesson without the quiz?")) return false;
+	if (c.id == "keyboard") keyboard_quiz(q, n, keys, a);
+	else if (c.id == "spelling") spelling_quiz(q, a, b);
+	else sentence_quiz(q, lesson_sentence(c.id, n, 0), lesson_sentence(c.id, n, 1));
+	if (q.left && q.asked < QUIZ_SIZE) {
+		read_out("You left the quiz.");
+		return false;
+	}
+	string key = c.id + "." + n;
+	bool first = !lesson_done(c.id, n);
+	keep_best("quiz." + key, q.right + 1);
+	keep_best("accuracy." + key, r.accuracy());
+	keep_best("speed." + key, r.speed());
+	if (r.good >= 40 && r.speed() <= 200) keep_best("speed.best", r.speed());
+	save_progress();
+	sfx(q.right == QUIZ_SIZE ? "new_best" : "saved");
+	string praise = q.right == QUIZ_SIZE ? "A perfect quiz!" : (q.right >= 3 ? "Good job." : "Keep practicing. You can do this lesson again any time.");
+	cristy("You got " + q.right + " of 5 right. " + praise + " Lesson " + n + " is finished and saved.");
+	if (first && next_lesson(c) == 0) marshall("You finished every lesson in " + c.name + "! I am so proud of you!", false);
+	return true;
+}
+
+// Runs a lesson, and then asks what is next.
+void lesson_loop(Course@ c, int n) {
+	while (true) {
+		keep("last.course", course_number(c.id) + 1);
+		bool done = do_lesson(c, n);
+		Menu m(c.name, "What would you like to do next?");
+		if (done && n < c.lessons) m.add("Go on to lesson " + (n + 1) + ", " + lesson_title(c, n + 1), "next");
+		m.add("Do lesson " + n + " again", "again");
+		if (!done && n < c.lessons) m.add("Go on to lesson " + (n + 1) + ", " + lesson_title(c, n + 1), "next");
+		m.add("Go back", "");
+		string x = m.run();
+		if (x == "") return;
+		if (x == "next") n++;
+	}
+}
+
+int course_number(const string&in id) {
+	for (uint i = 0; i < g_courses.length(); i++) if (g_courses[i].id == id) return i;
+	return 0;
+}
+
+string lesson_line(Course@ c, int n) {
+	int s = saved("quiz." + c.id + "." + n);
+	return n + ". " + lesson_title(c, n) + (s == 0 ? "" : ". Finished, quiz " + (s - 1) + " of 5");
+}
+
+// The lessons come in groups of ten, so no list is too long.
+void course_menu(Course@ c) {
+	string at = "";
+	while (true) {
+		int next = next_lesson(c);
+		int d = lessons_done(c);
+		Menu m(c.name, c.name + ". " + c.about + " " + d + " of " + c.lessons + " lessons finished.");
+		if (next > 0) m.add((d == 0 ? "Start with" : "Go on with") + " lesson " + next + ", " + lesson_title(c, next), "next");
+		m.add("Type a lesson number", "number");
+		for (int g = 0; g < c.lessons / 10; g++) {
+			int k = 0;
+			for (int i = 1; i <= 10; i++) if (lesson_done(c.id, g * 10 + i)) k++;
+			m.add("Lessons " + (g * 10 + 1) + " to " + (g * 10 + 10) + (k == 0 ? "" : (k == 10 ? ", all finished" : ", " + k + " finished")), "" + g);
+		}
+		m.add("Go back", "");
+		if (!at.empty()) m.focus_id(at);
+		string x = m.run();
+		if (x == "") return;
+		at = x;
+		if (x == "next") lesson_loop(c, next);
+		else if (x == "number") {
+			string t = ask_text("Type a lesson number from 1 to " + c.lessons + ", and press Enter.");
+			if (t.empty()) continue;
+			int n = parse_int(t);
+			if (n >= 1 && n <= c.lessons) lesson_loop(c, n);
+			else read_out("There is no lesson " + t + ".");
+		} else {
+			int g = parse_int(x);
+			Menu l(c.name, "Lessons " + (g * 10 + 1) + " to " + (g * 10 + 10) + ".");
+			for (int i = 1; i <= 10; i++) l.add(lesson_line(c, g * 10 + i), "" + (g * 10 + i));
+			l.add("Go back", "");
+			string y = l.run();
+			if (y != "") lesson_loop(c, parse_int(y));
+		}
+	}
+}
+
+void sentences_menu() {
+	string at = "";
+	while (true) {
+		Menu m("Sentence lessons", "Sentence lessons. There are 6 kinds, with 150 lessons each.");
+		for (uint i = 2; i < g_courses.length(); i++) m.add(g_courses[i].name + ", " + lessons_done(g_courses[i]) + " of 150 finished", g_courses[i].id);
+		m.add("Go back", "");
+		m.focus_id(at);
+		string x = m.run();
+		if (x == "") return;
+		at = x;
+		course_menu(course(x));
+	}
+}
+
+// ---- More ways to practice ----
+
+void key_explorer() {
+	g_title = "Key Explorer";
+	clear_keys();
+	cristy("Key Explorer. Press any key to hear its name, where it is, and which finger to use. Press Escape twice to go back.");
+	string shown = "";
+	int escapes = 0;
+	int[] codes = {KEY_RETURN, KEY_BACK, KEY_TAB, KEY_CAPSLOCK, KEY_LSHIFT, KEY_RSHIFT, KEY_LCTRL, KEY_RCTRL, KEY_LALT, KEY_RALT, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_HOME, KEY_END, KEY_PAGEUP, KEY_PAGEDOWN, KEY_INSERT, KEY_DELETE};
+	string[] names = {"Enter. It starts a new line, or chooses. It is at the right end of the home row. Use your right little finger.", "Backspace. It deletes the last letter. It is at the right end of the number row.", "Tab. It is left of Q.", "Caps lock. It is left of A. It makes every letter a capital.", "Left shift. It is at the left end of the bottom row. Hold it for a capital letter typed with the right hand.", "Right shift. It is at the right end of the bottom row. Hold it for a capital letter typed with the left hand.", "Left control. It is in the bottom left corner.", "Right control. It is right of the space bar.", "Left alt. It is left of the space bar.", "Right alt. It is right of the space bar.", "Up arrow.", "Down arrow.", "Left arrow.", "Right arrow.", "Home. It goes to the start of a line.", "End. It goes to the end of a line.", "Page up.", "Page down.", "Insert.", "Delete. It deletes the letter after the cursor."};
+	while (true) {
+		step();
+		string ch = get_characters();
+		if (!ch.empty() && ch.substr(0, 1) >= " " && ch.substr(0, 1) <= "~") {
+			shown = ch.substr(0, 1);
+			escapes = 0;
+			string known = "abcdefghijklmnopqrstuvwxyz0123456789 .,?!;:'\"-()/";
+			read_out(known.find(shown.lower()) >= 0 ? key_help(shown) : shown);
+		}
+		for (uint i = 0; i < codes.length(); i++) if (key_pressed(codes[i])) {
+			escapes = 0;
+			read_out(names[i]);
+		}
+		for (int i = 0; i < 12; i++) if (key_pressed(KEY_F1 + i)) {
+			escapes = 0;
+			read_out("F" + (i + 1) + ". It is in the top row.");
+		}
+		if (escape_key()) {
+			escapes++;
+			if (escapes >= 2) return;
+			read_out("Escape. It is in the top left corner. It goes back. Press it once more to leave.");
+		}
+		draw_typing(g_title, "Press any key.", shown, 0, !shown.empty());
+	}
+}
+
+void speed_test() {
+	g_title = "One-minute speed test";
+	g_under = "";
+	cristy("One-minute speed test. I will read a sentence, and you type it. When you finish, there is another one. The minute starts with your first key. Your best speed is " + plural(saved("speed.test"), "word") + " a minute. Press Enter to begin, or Escape to go back.");
+	clear_keys();
+	while (true) {
+		step();
+		if (escape_key()) return;
+		if (enter_key()) break;
+		draw_typing(g_title, "Press Enter to begin.", "", 0, false);
+	}
+	Result r;
+	string[]@ pool = SIMPLE_DATA;
+	while (r.time < 60000) {
+		string line = pool[random(0, 199)].split("\t")[0];
+		marshall(line);
+		uint64 before = r.time;
+		// The clock runs only while you type, so listening does not cost time.
+		int c = type_timed(line, r, 60000 - before);
+		if (c == LINE_LEAVE) return;
+		if (r.time < 60000) sfx("right");
+	}
+	sfx("time_up");
+	int w = r.speed();
+	bool best = w > saved("speed.test") && r.accuracy() >= 80 && w <= 200;
+	if (best) {
+		keep("speed.test", w);
+		save_progress();
+	}
+	clear_keys();
+	cristy("Time is up! You typed " + plural(w, "word") + " a minute, and " + r.accuracy() + " percent of your keys were right." + (best ? " That is your new best!" : ""));
+	if (best) sfx("new_best");
+	wait_talk();
+}
+
+// Like type_line, but it ends when the typing time is used up.
+int type_timed(const string&in line, Result& r, uint64 left) {
+	int pos = 0;
+	uint64 began = 0;
+	int n = line.length();
+	get_characters();
+	while (pos < n) {
+		step();
+		string ch = get_characters();
+		for (uint i = 0; i < ch.length() && pos < n; i++) {
+			string c = ch.substr(i, 1);
+			if (c < " " || c > "~") continue;
+			if (began == 0) began = ticks();
+			if (c == line.substr(pos, 1)) {
+				r.good++;
+				pos++;
+				hush();
+				if (g_echo_keys) say_key(c);
+			} else {
+				r.wrong++;
+				sfx("wrong");
+				say_key(line.substr(pos, 1));
+			}
+		}
+		if (began > 0 && ticks() - began >= left) break;
+		if (key_pressed(KEY_F1)) marshall(line);
+		if (escape_key()) return LINE_LEAVE;
+		draw_typing(g_title, g_under, line, pos, true);
+	}
+	r.time += ticks() - began;
+	return LINE_DONE;
+}
+
+// Word Catch: type each word before it lands. Three misses end the game.
+void word_catch() {
+	g_title = "Word Catch";
+	int score = 0;
+	int lives = 3;
+	cristy("Word Catch! I say a word, and you type it before it lands on the ground. The words get longer, and they fall faster. You have 3 chances. Press Enter to begin, or Escape to go back.");
+	clear_keys();
+	while (true) {
+		step();
+		if (escape_key()) return;
+		if (enter_key()) break;
+		draw_typing(g_title, "Press Enter to begin.", "", 0, false);
+	}
+	while (lives > 0) {
+		int top = 10 + score * 2;
+		if (top > 99) top = 99;
+		string[]@ f = SPELLING_DATA[random(score < 10 ? 0 : score / 2, top)].split("\t");
+		string w = f[random(2, f.length() - 1)].split("|")[0];
+		int per = 1500 - score * 20;       // milliseconds for each letter
+		if (per < 500) per = 500;
+		int time = 3000 + per * int(w.length());
+		g_under = "Score " + score + ". Chances left: " + lives;
+		marshall(w + ". " + spell_out(w));
+		get_characters();
+		int pos = 0;
+		int used = 0;
+		int tick_at = 0;
+		uint64 last = ticks();
+		while (pos < int(w.length()) && used < time) {
+			step();
+			// The word waits in the air while its name is said.
+			if (!voice_talking()) used += int(ticks() - last);
+			last = ticks();
+			if (used - tick_at > 1000) {
+				tick_at = used;
+				sfx("tick");
+			}
+			string ch = get_characters();
+			for (uint i = 0; i < ch.length() && pos < int(w.length()); i++) {
+				if (ch.substr(i, 1) == w.substr(pos, 1)) {
+					say_key(w.substr(pos, 1));
+					pos++;
+				} else sfx("wrong");
+			}
+			if (key_pressed(KEY_F1)) marshall(w + ". " + spell_out(w));
+			if (escape_key()) {
+				if (ask_yes("Stop the game?")) {
+					lives = 0;
+					break;
+				}
+				last = ticks();
+				clear_keys();
+			}
+			draw_typing(g_title, g_under + ". Time left: " + ((time - used) / 1000), w, pos, true);
+		}
+		if (pos >= int(w.length())) {
+			score++;
+			sfx("catch");
+			if (score % 10 == 0) {
+				cristy(score + " words! Now they fall faster.");
+				wait_talk();
+			} else wait_quietly(500);
+		} else if (lives > 0) {
+			lives--;
+			sfx("splash");
+			marshall("The word " + w + " landed. " + (lives == 0 ? "" : plural(lives, "chance") + " left."));
+			wait_talk();
+		}
+	}
+	bool best = score > saved("catch.best");
+	keep_best("catch.best", score);
+	save_progress();
+	sfx(best ? "new_best" : "game_over");
+	cristy("The game is over. You caught " + plural(score, "word") + "." + (best ? " That is your best game yet!" : " Your best is " + saved("catch.best") + "."));
+	wait_talk();
+}
+
+void wait_quietly(int ms) {
+	uint64 until = ticks() + ms;
+	while (ticks() < until) {
+		step();
+		draw_typing(g_title, g_under, "", 0, false);
+	}
+}
+
+// ---- Progress, settings, help ----
+
+void progress_menu() {
+	Menu m("My progress", "My progress. You finished " + all_done() + " of 1100 lessons.");
+	for (uint i = 0; i < g_courses.length(); i++) {
+		Course@ c = g_courses[i];
+		int d = 0, right = 0, perfect = 0, acc = 0;
+		for (int n = 1; n <= c.lessons; n++) {
+			int s = saved("quiz." + c.id + "." + n);
+			if (s == 0) continue;
+			d++;
+			right += s - 1;
+			if (s == 6) perfect++;
+			acc += saved("accuracy." + c.id + "." + n);
+		}
+		m.add(c.name + ": " + d + " of " + c.lessons + " finished" + (d == 0 ? "" : ", " + (right * 100 / (d * 5)) + " percent right on quizzes, " + perfect + " perfect, typing " + (acc / d) + " percent right"), "x");
+	}
+	m.add("Best speed in a lesson: " + plural(saved("speed.best"), "word") + " a minute", "x");
+	m.add("Best one-minute speed test: " + plural(saved("speed.test"), "word") + " a minute", "x");
+	m.add("Best game of Word Catch: " + plural(saved("catch.best"), "word"), "x");
+	m.add("Go back", "");
+	while (m.run() != "") { }
+}
+
+string on_off(bool b) { return b ? "on" : "off"; }
+
+void settings_menu() {
+	string at = "";
+	while (true) {
+		Menu m("Settings", "Settings. Press Enter to change one.");
+		m.add("Who reads to you: " + (g_voices_on ? "Cristy and Marshall" : "my screen reader"), "reader");
+		m.add("Who reads the menus and the keys: " + (g_reader == CRISTY ? "Cristy" : "Marshall"), "voice");
+		m.add("How fast they talk: " + (g_voice_speed < 100 ? "slow" : (g_voice_speed == 100 ? "normal" : (g_voice_speed < 140 ? "fast" : "very fast"))), "speed");
+		m.add("Say each key as I type: " + on_off(g_echo_keys), "echo");
+		m.add("Say the next word after a space: " + on_off(g_next_word), "next");
+		m.add("Explain the punctuation before I type: " + on_off(g_explain), "explain");
+		m.add("Sound effects: " + on_off(g_sounds_on), "sounds");
+		m.add("Volume: " + (g_volume == 0 ? "loudest" : (g_volume >= -6 ? "loud" : (g_volume >= -12 ? "medium" : "quiet"))), "volume");
+		m.add("Go back", "");
+		m.focus_id(at);
+		if (!at.empty()) m.intro = "Settings.";
+		string x = m.run();
+		if (x == "") return;
+		at = x;
+		if (x == "reader") {
+			g_voices_on = !g_voices_on;
+			g_voice_working = true;
+		} else if (x == "voice") g_reader = other_voice(g_reader);
+		else if (x == "speed") g_voice_speed = g_voice_speed < 100 ? 100 : (g_voice_speed == 100 ? 125 : (g_voice_speed < 140 ? 150 : 80));
+		else if (x == "echo") g_echo_keys = !g_echo_keys;
+		else if (x == "next") g_next_word = !g_next_word;
+		else if (x == "explain") g_explain = !g_explain;
+		else if (x == "sounds") g_sounds_on = !g_sounds_on;
+		else if (x == "volume") g_volume = g_volume == 0 ? -6 : (g_volume >= -6 ? -12 : (g_volume >= -12 ? -18 : 0));
+		save_settings();
+		sfx("saved");
+	}
+}
+
+void help_menu() {
+	Menu m("Help", "Help. Use the up and down arrows to read, and Escape to go back.");
+	string[] lines = {
+		APP_NAME + " teaches typing, spelling, and writing sentences. Cristy and Marshall read everything to you.",
+		"There are 1100 lessons: 100 keyboard lessons, 100 spelling lessons, and 150 lessons for each of 6 kinds of sentences.",
+		"In a lesson, type what you hear. A right key moves on. A wrong key buzzes, and you hear the right key.",
+		typing_keys_help(),
+		"In a sentence lesson, Marshall reads the sentence. Then he tells every punctuation mark: what it is, where it is, and why it is there. Press Enter to stop listening and start typing.",
+		"Each lesson ends with a quiz of 5 questions. For some, choose an answer with the arrows and Enter, or with its number. For others, type the answer and press Enter. F1 says the question again.",
+		"You can take the lessons in any order. Your best quiz scores are saved.",
+		"Key Explorer tells about any key you press. The speed test and Word Catch are more ways to practice.",
+		"Any key stops the talking. In Settings you can change who reads, how fast they talk, and what is said while you type.",
+		"If your screen reader also says each key, you can turn off its key echo while you use this program, or turn off, say each key, in Settings.",
+		"Version " + VERSION + ". Copyright 2026 Carol and Josh. This is free software, under the A G P L license, version 3 or later."
+	};
+	for (uint i = 0; i < lines.length(); i++) m.add(lines[i], "x");
+	m.add("Go back", "");
+	while (m.run() != "") { }
+}
+
+// Returns true to quit, false when the learner signed out.
+bool main_menu() {
+	string at = "";
+	cristy("Hello, " + g_learner.name + "! Welcome to " + APP_NAME + ".");
+	while (true) {
+		g_title = APP_NAME;
+		g_under = "";
+		int lc = saved("last.course");
+		Course@ c = g_courses[lc > 0 && lc <= int(g_courses.length()) ? lc - 1 : 0];
+		int next = next_lesson(c);
+		Menu m(APP_NAME, "Main menu." + (at.empty() ? HOW : ""));
+		if (next > 0) m.add((lc == 0 ? "Start: " : "Go on: ") + c.name + ", lesson " + next, "go");
+		m.add("Keyboard lessons, 100 lessons", "keyboard");
+		m.add("Spelling lessons, 100 lessons", "spelling");
+		m.add("Sentence lessons, 900 lessons", "sentences");
+		m.add("Key Explorer, learn where the keys are", "explore");
+		m.add("One-minute speed test", "speed");
+		m.add("Word Catch, a typing game", "catch");
+		m.add("My progress", "progress");
+		m.add("Settings", "settings");
+		m.add("Help", "help");
+		m.add("Learner: " + g_learner.name + ". Sign out, or change your PIN", "learner");
+		m.add("Quit", "quit");
+		m.focus_id(at);
+		string x = m.run();
+		if (x == "" || x == "quit") {
+			if (ask_yes("Quit " + APP_NAME + "?")) return true;
+			continue;
+		}
+		at = x;
+		if (x == "go") lesson_loop(c, next);
+		else if (x == "keyboard" || x == "spelling") course_menu(course(x));
+		else if (x == "sentences") sentences_menu();
+		else if (x == "explore") key_explorer();
+		else if (x == "speed") speed_test();
+		else if (x == "catch") word_catch();
+		else if (x == "progress") progress_menu();
+		else if (x == "settings") settings_menu();
+		else if (x == "help") help_menu();
+		else if (x == "learner") {
+			if (learner_menu()) return false;
+		}
+	}
+	return true;
+}

@@ -1,0 +1,210 @@
+// Sona Typing Teacher: the window. Everything is spoken; the pictures are for
+// people who can see, or who help someone learn. Large, clear text, and a
+// keyboard that lights up the next key.
+// Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
+
+game_window@ g_win;
+text_font@ g_small;
+text_font@ g_normal;
+text_font@ g_big;
+int g_w = 960;
+int g_h = 720;
+bool g_click = false;
+float g_click_x = 0;
+float g_click_y = 0;
+
+void on_click(int button, int clicks) {
+	if (button != 1) return;
+	g_click = true;
+	g_click_x = MOUSE_ABSOLUTE_X;
+	g_click_y = MOUSE_ABSOLUTE_Y;
+}
+
+void screen_setup() {
+	@g_win = show_window(APP_NAME);
+	@g_small = text_font("fonts/DejaVuSans.ttf", 17);
+	@g_normal = text_font("fonts/DejaVuSans.ttf", 23);
+	@g_big = text_font("fonts/DejaVuSans-Bold.ttf", 34);
+	@g_win.font = g_normal;
+	g_win.set_resizable(true);
+	g_win.set_minimum_size(720, 560);
+	g_win.set_size(g_w, g_h);
+	on_mouse_button_down += on_click;
+}
+
+// The window is drawn 25 times a second; more would only keep the computer busy.
+uint64 g_last_draw = 0;
+bool time_to_draw() {
+	if (ticks() - g_last_draw < 40) return false;
+	g_last_draw = ticks();
+	return true;
+}
+
+int text_w(const string&in t, text_font@ f) {
+	int w = 0, h = 0;
+	f.get_string_size(t, w, h);
+	return w;
+}
+
+void put(const string&in t, float x, float y, uint c, text_font@ f) {
+	if (t.empty()) return;
+	@g_win.font = f;
+	g_win.draw_text(t, x, y, (c >> 16) & 0xFF, (c >> 8) & 0xFF, c & 0xFF);
+}
+
+void box(float x, float y, float w, float h, uint c) {
+	g_win.draw_rect(x, y, w, h, (c >> 16) & 0xFF, (c >> 8) & 0xFF, c & 0xFF, true);
+}
+
+string[]@ wrap_text(const string&in t, float w, text_font@ f) {
+	string[] rows;
+	string[]@ words = t.split(" ");
+	string line = "";
+	for (uint i = 0; i < words.length(); i++) {
+		string test = i == 0 ? words[i] : line + " " + words[i];
+		if (i > 0 && float(text_w(test, f)) > w) {
+			rows.insert_last(line);
+			line = words[i];
+		} else line = test;
+	}
+	rows.insert_last(line);
+	return rows;
+}
+
+float draw_top(const string&in title, const string&in under) {
+	g_win.get_size(g_w, g_h);
+	g_win.clear(18, 20, 34);
+	box(0, 0, g_w, 64, 0x283593);
+	box(0, 60, g_w, 4, 0xFFB300);
+	put(title, 20, 12, 0xFFFFFF, text_w(title, g_big) > g_w - 40 ? g_normal : g_big);
+	float y = 78;
+	if (!under.empty()) {
+		string[]@ rows = wrap_text(under, g_w - 40, g_normal);
+		for (uint i = 0; i < rows.length() && i < 5; i++) {
+			put(rows[i], 20, y, 0xFFE082, g_normal);
+			y += 31;
+		}
+		y += 8;
+	}
+	return y;
+}
+
+// Returns the item that was clicked, or -1.
+int draw_menu(const string&in title, const string&in under, const string[]&in items, int focus) {
+	if (!time_to_draw()) return -1;
+	float y = draw_top(title, under);
+	float row = 44;
+	int fit = int((float(g_h) - y - 24) / row);
+	if (fit < 1) fit = 1;
+	int first = focus >= fit ? focus - fit + 1 : 0;
+	int hit = -1;
+	for (int i = first; i < int(items.length()) && i < first + fit; i++) {
+		float ry = y + float(i - first) * row;
+		box(14, ry, g_w - 28, row - 6, i == focus ? 0x3949AB : 0x2A2F4A);
+		if (i == focus) box(14, ry, 8, row - 6, 0xFFD54F);
+		put(items[i], 32, ry + 5, 0xFFFFFF, g_normal);
+		if (g_click && g_click_y >= ry && g_click_y <= ry + row - 6) hit = i;
+	}
+	if (first + fit < int(items.length())) put("More below", g_w - 130, g_h - 24, 0xCFD8DC, g_small);
+	g_win.present();
+	g_click = false;
+	return hit;
+}
+
+string[] KEY_ROWS = {"1234567890-", "qwertyuiop", "asdfghjkl;'", "zxcvbnm,./"};
+
+// The key that makes a character, without shift.
+string base_key(const string&in c) {
+	string from = "!()?:\"";
+	string to = "190/;'";
+	int at = from.find(c);
+	if (at >= 0) return to.substr(at, 1);
+	return c.lower();
+}
+
+bool needs_shift(const string&in c) { return base_key(c) != c; }
+
+// The line to type (typed part green, the next letter yellow) and the keyboard.
+void draw_typing(const string&in title, const string&in under, const string&in target, int pos, bool show_target) {
+	if (!time_to_draw()) return;
+	float y = draw_top(title, under) + 8;
+	float kb = float(g_h) - 250;
+	if (show_target) {
+		string[]@ rows = wrap_text(target, g_w - 60, g_big);
+		int at = 0;
+		int now_row = 0;
+		int count = 0;
+		for (uint i = 0; i < rows.length(); i++) {
+			if (pos >= count) now_row = i;
+			count += rows[i].length() + 1;
+		}
+		int fit = int((kb - y) / 46);
+		if (fit < 1) fit = 1;
+		int first = now_row >= fit ? now_row - fit + 1 : 0;
+		for (int i = 0; i < int(rows.length()); i++) {
+			string r = rows[i];
+			if (i >= first && i < first + fit) {
+				int done = pos - at;
+				if (done < 0) done = 0;
+				if (done > int(r.length())) done = r.length();
+				string a = r.substr(0, done);
+				float x = 30;
+				put(a, x, y, 0x81C784, g_big);
+				x += text_w(a, g_big);
+				if (done < int(r.length()) && pos >= at) {
+					string n = r.substr(done, 1);
+					float nw = text_w(n, g_big);
+					box(x, y + 40, nw < 12 ? 12 : nw, 4, 0xFFD54F);
+					put(n, x, y, 0xFFD54F, g_big);
+					x += nw;
+					done++;
+				}
+				put(r.substr(done), x, y, 0xFFFFFF, g_big);
+				y += 46;
+			}
+			at += r.length() + 1;
+		}
+	}
+	string next = show_target && pos < int(target.length()) ? target.substr(pos, 1) : "";
+	draw_keyboard(kb, next);
+	draw_teachers();
+	g_win.present();
+	g_click = false;
+}
+
+void draw_keyboard(float y, const string&in next) {
+	float size = 46;
+	float left = (float(g_w) - size * 12.5) / 2;
+	float[] shift = {0, 0.5, 0.75, 1.25};
+	string want = next.empty() ? "" : base_key(next);
+	for (uint r = 0; r < KEY_ROWS.length(); r++) {
+		for (uint i = 0; i < KEY_ROWS[r].length(); i++) {
+			string k = KEY_ROWS[r].substr(i, 1);
+			float x = left + (float(i) + shift[r]) * size + size * 0.5;
+			bool on = k == want;
+			box(x + 2, y + 2, size - 4, size - 4, on ? 0xFFD54F : 0x3A4060);
+			put(k.upper(), x + 14, y + 8, on ? 0x111111 : 0xECEFF1, g_normal);
+			if (k == "f" || k == "j") box(x + 15, y + size - 9, 16, 3, on ? 0x111111 : 0xFFD54F);
+		}
+		y += size;
+	}
+	box(left + size * 3.5, y + 2, size * 6, size - 8, want == " " ? 0xFFD54F : 0x3A4060);
+	if (!next.empty() && next != " " && needs_shift(next)) put("Shift", left - 20, y + 6, 0xFFD54F, g_normal);
+}
+
+// Cristy and Marshall; the one who is talking has a bright face.
+void draw_teacher(float x, uint body, const string&in name, bool talking) {
+	float y = float(g_h) - 112 - (talking ? 8 : 0);
+	box(x, y, 46, 36, body);
+	uint eye = talking ? 0xFFFF8D : 0xFFFFFF;
+	box(x + 9, y + 10, 8, 8, eye);
+	box(x + 29, y + 10, 8, 8, eye);
+	box(x + 14, y + 26, 18, talking ? 6 : 3, 0x222222);
+	box(x - 4, y + 40, 54, 40, body);
+	put(name, x - 8, g_h - 24, 0xFFFFFF, g_small);
+}
+
+void draw_teachers() {
+	draw_teacher(24, 0xEC407A, "Cristy", g_talking_who == CRISTY);
+	draw_teacher(g_w - 74, 0x42A5F5, "Marshall", g_talking_who == MARSHALL);
+}

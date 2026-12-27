@@ -1,0 +1,583 @@
+# Short A words|The short A sound is the sound in the middle of cat.
+cat|The cat sat on my lap.
+hat|She wore a red hat.
+map|We used a map to find the lake.
+bag|Put the apples in the bag.
+van|The van is full of boxes.
+jam|I like jam on toast.
+fan|The fan keeps us cool.
+tap|Please tap on the door.
+sad|He was sad when it rained.
+wax|The candle is made of wax.
+# Short E words|The short E sound is the sound in the middle of bed.
+bed|I make my bed each morning.
+hen|The hen laid an egg.
+net|He caught a fish in the net.
+leg|My leg is sore.
+wet|The grass is wet.
+pen|This pen has blue ink.
+jet|The jet flew over the town.
+web|A spider made a web.
+yes|She said yes to the plan.
+ten|I have ten fingers.
+# Short I words|The short I sound is the sound in the middle of pig.
+pig|The pig rolled in the mud.
+sit|Please sit by me.
+win|Our team will win.
+lip|He bit his lip.
+fix|Dad can fix the sink.
+zip|Zip up your coat.
+kid|The kid ran home.
+dig|Dogs like to dig.
+mix|Mix the eggs and milk.
+six|There are six eggs left.
+# Short O words|The short O sound is the sound in the middle of dog.
+dog|The dog wagged its tail.
+hot|The soup is hot.
+box|Open the box.
+log|A frog sat on the log.
+top|We hiked to the top.
+job|She has a new job.
+mop|I will mop the floor.
+fox|The fox hid in the woods.
+pot|The pot is on the stove.
+rob|It is wrong to rob a bank.
+# Short U words|The short U sound is the sound in the middle of sun.
+sun|The sun is bright.
+bus|The bus is late.
+cup|Fill the cup with water.
+mud|My boots are full of mud.
+rug|The rug is soft.
+hug|Give Grandma a hug.
+nut|The squirrel ate a nut.
+bug|A bug landed on the leaf.
+run|I run every day.
+gum|She chews mint gum.
+# Words that begin with SH|The letters S and H together make one quiet sound, as in ship.
+ship|The ship sailed at noon.
+shop|We shop on Friday.
+shut|Please shut the gate.
+shell|I found a shell on the beach.
+shape|A circle is a round shape.
+sheep|The sheep ate the grass.
+shirt|His shirt is green.
+shine|The stars shine at night.
+shoe|My shoe came untied.
+short|The story was short.
+# Words that begin with CH|The letters C and H together make the sound in chin.
+chin|He has a dimple in his chin.
+chat|We had a nice chat.
+chop|Chop the carrots.
+chair|Pull up a chair.
+cheese|I want cheese on my burger.
+chest|The coat covers your chest.
+chick|The chick is fluffy.
+child|The child sang a song.
+chalk|She wrote with chalk.
+cherry|I ate the last cherry.
+# Words that begin with TH|The letters T and H together can be soft, as in thin, or buzzy, as in this.
+this|I like this song.
+that|Hand me that book.
+then|We ate, and then we slept.
+them|I waved to them.
+thin|The ice is thin.
+thick|The blanket is thick.
+think|I think it will snow.
+thank|Thank you for the gift.
+three|The baby is three days old.
+thumb|I hurt my thumb.
+# Words that begin with WH|Many question words begin with W H.
+what|I know what you mean.
+when|Tell me when you are ready.
+where|This is where I live.
+which|I can't decide which one to buy.
+white|The snow is white.
+wheel|The wheel is flat.
+while|Sit down while you wait.
+whale|The whale swam past our boat.
+wheat|Bread is made from wheat.
+whisper|Please whisper in the library.
+# Blends with L|In a blend you can hear both letters, as in B L for blue.
+blue|The sky is blue.
+black|My cat is black.
+clap|Clap your hands.
+clock|The clock says noon.
+flag|The flag waved in the wind.
+floor|Sweep the floor.
+glad|I am glad you came.
+plan|We need a plan.
+sleep|I sleep eight hours.
+slow|The turtle is slow.
+# Blends with R|You can hear the R after the first letter, as in brown.
+brown|The bear is brown.
+bread|The bread smells good.
+crab|A crab pinched my toe.
+dress|Her dress is purple.
+drum|He plays the drum.
+frog|The frog jumped in the pond.
+green|The leaves are green.
+grass|Dad cut the grass.
+train|The train is on time.
+truck|The truck carried logs.
+# Blends with S|An S often joins another letter at the start of a word.
+star|I wished on a star.
+stop|The bus will stop here.
+snow|The snow is deep.
+snack|I packed a snack.
+spoon|Stir it with a spoon.
+spin|The top can spin fast.
+skip|I skip down the path.
+skate|We skate on the pond.
+smile|Your smile is warm.
+swim|Ducks swim in the lake.
+# Silent E with long A|A silent E at the end makes the A say its own name.
+cake|We baked a cake.
+game|This game is fun.
+name|My name is easy to spell.
+lake|The lake froze over.
+gate|Close the gate.
+late|Do not be late.
+wave|A wave knocked me down.
+plane|The plane landed safely.
+brave|The firefighter was brave.
+grape|I dropped a grape.
+# Silent E with long I|A silent E at the end makes the I say its own name.
+bike|I ride my bike to work.
+time|What a good time we had.
+kite|The kite flew high.
+nine|There are nine players.
+five|I have five dollars.
+hide|Let's hide the present.
+slide|The slide is wet.
+line|Stand in line.
+prize|She won first prize.
+bride|The bride wore white.
+# Silent E with long O and long U|A silent E makes the O or U say its own name.
+home|I want to go home.
+nose|My nose is cold.
+rope|Tie the rope tight.
+stone|He threw a stone.
+phone|The phone rang twice.
+smoke|Smoke came from the fire.
+cube|I need one ice cube.
+cute|The puppy is cute.
+huge|An elephant is huge.
+tune|She hummed a tune.
+# Long A spelled AI|The letters A I often make the long A sound in the middle of a word.
+rain|The rain has stopped.
+mail|The mail came early.
+tail|The dog has a long tail.
+paint|We will paint the fence.
+wait|Please wait for me.
+snail|A snail moves slowly.
+brain|Your brain is amazing.
+chain|The chain is rusty.
+sail|The boat has a white sail.
+afraid|He is afraid of thunder.
+# Long A spelled AY|The letters A Y often make the long A sound at the end of a word.
+day|It was a lovely day.
+play|The children play outside.
+stay|You can stay with us.
+way|I know the way home.
+say|What did he say?
+gray|The clouds are gray.
+tray|She carried a tray of cups.
+clay|He made a pot from clay.
+away|The birds flew away.
+today|Today is my birthday.
+# Long E spelled EE|Two E's together make the long E sound.
+tree|The tree is tall.
+feet|My feet are tired.
+seed|Plant the seed in the soil.
+week|We leave next week.
+sweet|The peach is sweet.
+queen|The queen wore a crown.
+street|Look before you cross the street.
+teeth|Brush your teeth.
+wheelchair|The wheelchair rolled up the ramp.
+between|Sit between us.
+# Long E spelled EA|The letters E A often make the long E sound.
+sea|The sea is calm.
+eat|We eat at six.
+read|I read every night.
+leaf|A leaf fell on my head.
+team|Our team won the game.
+clean|The kitchen is clean.
+dream|I had a strange dream.
+teach|I will teach you to type.
+beach|We walked on the beach.
+peach|The peach was juicy.
+# Long I spelled IGH|The letters I G H work together to make the long I sound.
+light|Turn on the light.
+night|The night was quiet.
+right|You are right.
+high|The shelf is too high.
+fight|They did not fight.
+bright|The moon is bright.
+might|It might rain later.
+sight|The mountain was a beautiful sight.
+flight|Our flight leaves at nine.
+tonight|We are having pizza tonight.
+# Long O spelled OA|The letters O A often make the long O sound in the middle.
+boat|The boat rocked gently.
+coat|Hang up your coat.
+road|The road is bumpy.
+soap|Wash with soap.
+goat|The goat ate my hat.
+toast|I burned the toast.
+float|Leaves float on the water.
+coach|The coach blew a whistle.
+throat|My throat is sore.
+loaf|Buy a loaf of bread.
+# Long O spelled OW|The letters O W can make the long O sound.
+grow|Plants grow in the sun.
+show|Let me show you.
+throw|Throw the ball to me.
+yellow|The bus is yellow.
+window|Open the window.
+pillow|My pillow is soft.
+follow|Follow the path.
+shadow|My shadow is long.
+below|The river is far below.
+tomorrow|We will finish tomorrow.
+# The OO words|The letters O O have two sounds, as in moon and book.
+moon|The moon is full.
+book|This book is exciting.
+food|The food is ready.
+good|You did a good job.
+room|This room is warm.
+foot|He stubbed his foot.
+school|The school is on a hill.
+wood|The table is made of wood.
+balloon|The balloon popped.
+cookie|I ate one cookie.
+# OU and OW as in out|The letters O U and O W can both make the sound in out.
+out|The cat wants to go out.
+house|Our house has a porch.
+cloud|A cloud covered the sun.
+mouse|A mouse ran under the bed.
+found|I found my keys.
+cow|The cow gave us milk.
+town|The town has one store.
+flower|She picked a flower.
+crowd|The crowd cheered.
+mountain|We climbed the mountain.
+# OI and OY words|O I goes in the middle of a word, and O Y goes at the end.
+oil|The car needs oil.
+coin|I found an old coin.
+join|Will you join our club?
+boil|Boil the water first.
+point|The pencil has a sharp point.
+voice|Her voice is lovely.
+noise|What was that noise?
+boy|The boy fed the ducks.
+toy|This toy makes music.
+enjoy|I enjoy long walks.
+# AR words|The letters A R make the sound in car.
+car|The car would not start.
+farm|We visited a farm.
+dark|The cave was dark.
+park|Let's meet at the park.
+barn|The horses are in the barn.
+hard|The test was hard.
+sharp|The knife is sharp.
+garden|Roses grow in the garden.
+market|We buy fruit at the market.
+party|The party starts soon.
+# OR words|The letters O R make the sound in corn.
+corn|We had corn for supper.
+fork|Use a fork for the salad.
+storm|The storm knocked out the lights.
+horse|The horse ran fast.
+north|Birds fly north in spring.
+porch|We sat on the porch.
+morning|I love the early morning.
+forget|Don't forget your lunch.
+story|Tell me a story.
+forest|The forest is quiet.
+# ER words|The letters E R often come at the end of a word.
+her|I gave her the letter.
+sister|My sister plays the flute.
+brother|My brother is older than I am.
+mother|My mother sings well.
+father|My father drives a truck.
+winter|The winter was long.
+summer|We swim every summer.
+water|Drink some water.
+paper|I need more paper.
+dinner|The dinner was delicious.
+# IR and UR words|The letters I R and U R make the same sound as E R.
+bird|A bird sang in the tree.
+girl|The girl won the race.
+first|I was first in line.
+third|She came in third.
+circle|Draw a circle.
+turn|It is your turn.
+burn|Don't burn your hand.
+hurt|The fall hurt his knee.
+nurse|The nurse was kind.
+purple|Grapes can be purple.
+# Family words|These words name the people in a family.
+family|My family is large.
+baby|The baby is asleep.
+aunt|My aunt lives in Ohio.
+uncle|My uncle tells jokes.
+cousin|My cousin is my best friend.
+parent|A parent must sign the form.
+daughter|Their daughter is a doctor.
+son|Their son is in college.
+grandmother|My grandmother makes quilts.
+grandfather|My grandfather was a sailor.
+# Days of the week|The days of the week always begin with a capital letter.
+Sunday|We rest on Sunday.
+Monday|School starts on Monday.
+Tuesday|The library is open on Tuesday.
+Wednesday|Choir meets on Wednesday.
+Thursday|The trash goes out on Thursday.
+Friday|We eat pizza on Friday.
+Saturday|I sleep late on Saturday.
+weekend|We went camping last weekend.
+yesterday|It snowed yesterday.
+birthday|Her birthday is in May.
+# Months of the year, part one|The months of the year always begin with a capital letter.
+January|January is a cold month.
+February|February is the shortest month.
+March|The wind blows hard in March.
+April|Rain falls often in April.
+May|Flowers bloom in May.
+June|The wedding is in June.
+July|We watch fireworks in July.
+August|August was hot and dry.
+month|Rent is due each month.
+year|A year has twelve months.
+# Months and seasons|Months begin with a capital letter, but seasons do not.
+September|School begins in September.
+October|The leaves change in October.
+November|We give thanks in November.
+December|Snow fell in December.
+spring|Baby animals are born in spring.
+autumn|The air is crisp in autumn.
+season|Which season do you like best?
+calendar|Mark it on the calendar.
+holiday|The bank is closed for the holiday.
+weather|The weather is changing.
+# Color words|These words name colors.
+orange|He peeled an orange.
+pink|She painted the wall pink.
+silver|The ring is silver.
+golden|The wheat looked golden.
+violet|A violet is a small flower.
+maroon|The curtains are maroon.
+turquoise|The water was turquoise.
+crimson|The sunset was crimson.
+ivory|The piano keys are ivory.
+color|What color is your car?
+# Number words|These words name numbers.
+eight|A spider has eight legs.
+eleven|The meeting is at eleven.
+twelve|A dozen is twelve.
+thirteen|My niece is thirteen.
+fifteen|We waited fifteen minutes.
+twenty|The ticket costs twenty dollars.
+thirty|She is thirty years old.
+forty|Forty is spelled without a U.
+hundred|I counted to one hundred.
+thousand|A thousand people came.
+# Animal words|These words name animals.
+rabbit|The rabbit hopped away.
+turtle|The turtle hid in its shell.
+monkey|A monkey stole my banana.
+tiger|The tiger has stripes.
+zebra|The zebra drank from the river.
+giraffe|The giraffe ate leaves from the treetop.
+elephant|The elephant sprayed water.
+squirrel|The squirrel buried an acorn.
+dolphin|A dolphin leaped from the waves.
+penguin|The penguin slid on the ice.
+# Food words|These words name things we eat.
+apple|I eat an apple every day.
+banana|The banana is ripe.
+carrot|The horse wants a carrot.
+potato|I baked a potato.
+tomato|Slice the tomato.
+sandwich|I made a turkey sandwich.
+spaghetti|We ate spaghetti and meatballs.
+pancake|I poured syrup on my pancake.
+vegetable|Broccoli is a green vegetable.
+strawberry|The strawberry was sweet.
+# Body words|These words name parts of the body.
+hand|Hold my hand.
+head|I bumped my head.
+shoulder|She tapped my shoulder.
+elbow|My elbow hurts.
+knee|I scraped my knee.
+ankle|He twisted his ankle.
+finger|Point with your finger.
+stomach|My stomach is growling.
+heart|My heart is beating fast.
+muscle|I pulled a muscle.
+# Around the house|These words name things in a house.
+kitchen|The kitchen smells like cinnamon.
+bedroom|My bedroom is upstairs.
+table|Set the table, please.
+lamp|The lamp is on the desk.
+mirror|She looked in the mirror.
+closet|Hang it in the closet.
+blanket|The blanket is wool.
+stairs|The stairs creak at night.
+curtain|Close the curtain.
+furniture|We moved the furniture.
+# Clothing words|These words name things we wear.
+jacket|Zip your jacket.
+sweater|My sweater is itchy.
+pants|These pants are too long.
+sock|I lost a sock.
+gloves|My gloves keep me warm.
+scarf|She knitted a scarf.
+button|A button fell off my shirt.
+pocket|The key is in my pocket.
+sandals|I wear sandals in summer.
+clothes|Fold the clean clothes.
+# Compound words, part one|A compound word is two smaller words joined together.
+sunshine|The sunshine felt good.
+rainbow|A rainbow crossed the sky.
+snowman|We built a snowman.
+football|He threw the football.
+bedtime|It is past my bedtime.
+cupcake|She frosted the cupcake.
+mailbox|The letter is in the mailbox.
+backpack|My backpack is heavy.
+airport|We drove to the airport.
+popcorn|I smell popcorn.
+# Compound words, part two|Say each small word, and spell one part at a time.
+butterfly|A butterfly landed on the rose.
+grasshopper|The grasshopper jumped high.
+newspaper|Grandpa reads the newspaper.
+toothbrush|I need a new toothbrush.
+fireplace|We sat near the fireplace.
+playground|The playground has swings.
+classroom|The classroom was silent.
+basketball|She plays basketball.
+thunderstorm|The thunderstorm woke me.
+everything|I packed everything.
+# Everyday words, part one|These short words are used all the time, but they do not sound the way they are spelled.
+said|She said hello.
+was|It was a good day.
+were|They were happy to see us.
+they|Now they know the answer.
+have|I have two cats.
+does|He does the dishes.
+done|The work is done.
+come|Please come inside.
+some|I want some soup.
+love|I love this place.
+# Everyday words, part two|Practice these until your fingers know them.
+again|Try it again.
+always|She always smiles.
+because|I stayed because I was needed.
+before|Wash up before dinner.
+could|I could hear the music.
+would|I would like some tea.
+should|You should rest.
+friend|A friend is a treasure.
+people|Many people were there.
+enough|We have enough food.
+# Everyday words, part three|These common words are often misspelled.
+every|I walk every morning.
+many|How many are left?
+any|Do you have any stamps?
+other|Try the other door.
+another|Have another piece.
+around|We walked around the block.
+thought|I thought of you.
+through|We drove through the tunnel.
+though|It was fun, though it was cold.
+until|Wait until I call.
+# Silent K and silent G|In K N and G N, the first letter makes no sound.
+know|I know the answer.
+knife|Hand me the butter knife.
+knock|Did you hear a knock?
+knot|Tie a knot in the string.
+kneel|Kneel by the bed.
+knit|I like to knit socks.
+knight|The knight rode a horse.
+gnat|A gnat buzzed in my ear.
+gnaw|Mice gnaw on wood.
+sign|Read the sign.
+# Silent W and silent B|In W R the W is silent, and in M B the B is silent.
+write|Please write your name.
+wrong|I took the wrong bus.
+wrap|Wrap the gift.
+wrist|My watch is on my wrist.
+wreck|The storm caused a wreck.
+lamb|The lamb is soft.
+climb|I like to climb trees.
+comb|Use a comb on your hair.
+crumb|He didn't leave one crumb.
+wrinkle|There is a wrinkle in my shirt.
+# QU words|The letter Q is almost always followed by U.
+quick|The fox is quick.
+quiet|The room is quiet.
+quilt|The quilt is warm.
+quit|Don't quit now.
+quarter|I paid with a quarter.
+square|A square has four equal sides.
+squeeze|Squeeze the lemon.
+squeak|The door has a squeak.
+equal|Cut two equal pieces.
+quarrel|They had a quarrel over money.
+# AW and AU words|The letters A W and A U make the sound in saw.
+saw|I saw a deer.
+draw|Draw a picture.
+lawn|He mowed the lawn.
+straw|She drank through a straw.
+yawn|I had to yawn.
+crawl|The baby can crawl.
+hawk|A hawk circled overhead.
+sauce|The sauce is spicy.
+haul|We need to haul the logs.
+author|The author signed my book.
+# Soft C words|Before E, I or Y, the letter C sounds like S.
+city|The city never sleeps.
+face|Wash your face.
+ice|There is ice on the pond.
+fence|The fence needs paint.
+price|The price is fair.
+dance|We dance on Fridays.
+circus|The circus is coming.
+center|Stand in the center.
+cereal|I ate a bowl of cereal.
+slice|I want one slice of pizza.
+# Soft G words|Before E, I or Y, the letter G often sounds like J.
+giant|The giant pumpkin won a ribbon.
+gem|The gem sparkled.
+page|Turn the page.
+cage|The bird left its cage.
+stage|She walked onto the stage.
+gentleman|He is a true gentleman.
+magic|The show was full of magic.
+engine|The engine is running.
+village|The village is small.
+gym|We lift weights at the gym.
+# Three-letter blends|You can hear three letters at the start of each word.
+strike|The clock will strike twelve.
+string|Tie it with string.
+strong|The coffee is strong.
+stream|Fish swim in the stream.
+scream|I heard a scream.
+scrub|Scrub the pots.
+splash|The kids splash in the pool.
+split|Let's split the bill.
+spray|Spray the plants with water.
+stretch|Stretch before you run.
+# Sports words|These words are used in sports.
+baseball|We watched a baseball game.
+soccer|She plays soccer.
+tennis|My tennis racket broke.
+hockey|Hockey is played on ice.
+bowling|We go bowling on Tuesdays.
+athlete|The athlete trained every day.
+stadium|The stadium was full.
+champion|She is the champion.
+referee|The referee blew the whistle.
+tournament|The tournament lasts three days.
