@@ -1,4 +1,4 @@
-"""The 100 keyboard lessons of Sona Typing Teacher, made step by step.
+"""The 100 keyboard lessons of Typing with Sona, made step by step.
 
 Each new pair of keys gets three lessons: meet the keys, mix them with the
 keys you know, and use them in real words. Then come capital letters, numbers,

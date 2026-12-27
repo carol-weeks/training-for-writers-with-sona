@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Sona Typing Teacher
+Name=Typing with Sona
 GenericName=Typing Lessons
 Comment=1100 talking lessons in typing, spelling and writing sentences, read by Cristy and Marshall
-Exec=sona-typing-teacher
+Exec=typing-with-sona
 Icon=input-keyboard
 Terminal=false
 Categories=Education;

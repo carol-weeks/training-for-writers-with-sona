@@ -1,4 +1,4 @@
-// Sona Typing Teacher: learners, their settings and their progress. Each
+// Typing with Sona: learners, their settings and their progress. Each
 // learner has a folder. From Words with Cristy & Marshall.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
 
@@ -23,7 +23,7 @@ string safe_name(const string&in n) {
 	return s.empty() ? "learner" : s;
 }
 
-string pin_check(const string&in name, const string&in pin) { return string_hash_sha256("typing-teacher:" + name.lower() + ":" + pin); }
+string pin_check(const string&in name, const string&in pin) { return string_hash_sha256("typing-with-sona:" + name.lower() + ":" + pin); }
 
 void write_safely(const string&in path, const string&in text) {
 	file_put_contents(path + ".new", text);

@@ -1,7 +1,7 @@
-# nix-build: builds Sona Typing Teacher for Linux from SonaTypingTeacher-Linux.tar.gz
+# nix-build: builds Typing with Sona for Linux from TypingWithSona-Linux.tar.gz
 # in this folder if it is here, otherwise from the GitHub release.
 { pkgs ? import <nixpkgs> {} }:
-let local = ./SonaTypingTeacher-Linux.tar.gz;
+let local = ./TypingWithSona-Linux.tar.gz;
 in pkgs.callPackage ./sona/package.nix {
   bundle = if builtins.pathExists local then local else null;
 }

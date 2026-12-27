@@ -1,4 +1,4 @@
-// Sona Typing Teacher: small tools, sounds, menus and typed answers.
+// Typing with Sona: small tools, sounds, menus and typed answers.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
 
 int g_volume = 0;

@@ -1,4 +1,4 @@
-# Sona Typing Teacher: the natural voices of Cristy and Marshall on Linux.
+# Typing with Sona: the natural voices of Cristy and Marshall on Linux.
 # Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
 #
 # From Words with Cristy & Marshall. The program starts this helper once. It
@@ -10,8 +10,8 @@
 # It writes its port to the file named on the command line, and stops by
 # itself when the program stops.
 #
-# Usage: sona-typing-teacher-voices PORT_FILE CRISTY_MODEL MARSHALL_MODEL
-#        sona-typing-teacher-voices --check CRISTY_MODEL MARSHALL_MODEL
+# Usage: typing-with-sona-voices PORT_FILE CRISTY_MODEL MARSHALL_MODEL
+#        typing-with-sona-voices --check CRISTY_MODEL MARSHALL_MODEL
 import collections
 import io
 import os
@@ -67,7 +67,7 @@ def speak(voices, who, speed, text):
 
 def main():
     if len(sys.argv) != 4:
-        sys.exit("usage: sona-typing-teacher-voices PORT_FILE|--check CRISTY_MODEL MARSHALL_MODEL")
+        sys.exit("usage: typing-with-sona-voices PORT_FILE|--check CRISTY_MODEL MARSHALL_MODEL")
     voices = {"cristy": PiperVoice.load(sys.argv[2]), "marshall": PiperVoice.load(sys.argv[3])}
     if sys.argv[1] == "--check":
         for who in voices:

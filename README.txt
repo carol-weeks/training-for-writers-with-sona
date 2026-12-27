@@ -1,5 +1,5 @@
-Sona Typing Teacher
-===================
+Typing with Sona
+================
 
 A talking typing teacher with 1100 lessons in typing, spelling and writing
 sentences. Cristy and Marshall, the voices from Words with Cristy & Marshall,
@@ -70,10 +70,10 @@ The names of the keys are recordings of the Piper voices on every system.
 Install
 -------
 Sona or Nix: run sona/install-local.sh, or nix-build.
-Windows: unpack SonaTypingTeacher-Windows.zip and open SonaTypingTeacher.exe.
+Windows: unpack TypingWithSona-Windows.zip and open TypingWithSona.exe.
 It has not been tried on a real Windows computer yet.
 
-Your lessons are saved in ~/.local/share/SonaGroop/TypingTeacher on Linux, and
+Your lessons are saved in ~/.local/share/SonaGroop/TypingWithSona on Linux, and
 in your AppData folder on Windows.
 
 For people who work on the program
@@ -81,7 +81,7 @@ For people who work on the program
 The lessons are plain text in the folder lessons. After a change, run
 python3 tools/build_lessons.py. It explains each punctuation mark, and it stops
 if it is not sure; then add a line to lessons/commas.txt.
-Build: nvgt -c -plinux typing_teacher.nvgt (or -pwindows).
+Build: nvgt -c -plinux typing_with_sona.nvgt (or -pwindows).
 Tests: see tests/check.sh.
 
 License

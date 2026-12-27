@@ -1,4 +1,4 @@
-// Sona Typing Teacher: the quiz at the end of every lesson. Five questions.
+// Typing with Sona: the quiz at the end of every lesson. Five questions.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
 
 const int QUIZ_SIZE = 5;
