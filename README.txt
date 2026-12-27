@@ -54,10 +54,11 @@ each: very easy, easy, medium, hard and extremely hard. After each one there are
 While you listen: Space pauses, the left arrow goes back one sentence, the
 right arrow goes ahead, F1 starts again, and Enter goes to the questions.
 
-Poems, Song lyrics and Short novels
------------------------------------
-25 famous poems and 15 well-known songs, in the same five levels, and 2 short
-novels with 8 chapters each. Each poem, song and chapter has 5 questions. The
+Short stories, Poems, Song lyrics and Short novels
+--------------------------------------------------
+10 short stories, 25 famous poems and 15 well-known songs, in the same five
+levels, and 10 short novels, two at each level, with 5 to 8 chapters each. Each
+story, poem, song and chapter has 5 questions. The
 songs are read, not sung. The poems and songs are old enough to belong to
 everyone (public domain). The novels and the stories were written for this
 program.

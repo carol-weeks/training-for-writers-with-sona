@@ -6,7 +6,6 @@
 const string STORY_KEYS = "Space pauses and goes on. Left arrow goes back one sentence, and right arrow goes ahead. F1 starts again. Enter goes to the questions, and Escape goes back.";
 
 string[] LEVEL_NAMES = {"Very easy", "Easy", "Medium", "Hard", "Extremely hard"};
-string[] NOVEL_NAMES = {"The Lantern Boat", "The Last Post to Halden"};
 
 // One thing to read.
 class Piece {
@@ -27,7 +26,8 @@ class Shelf {
 	string many;
 	string plain;      // more than one
 	string[]@ data;
-	int size;
+	int[] sizes;       // how many in each group
+	int[] order;       // the groups as they are listed
 	string[]@ groups;
 	string[] about;
 	bool novel = false;
@@ -37,28 +37,45 @@ class Shelf {
 		name = n;
 		one = o;
 		many = m;
-		plain = o == "story" ? "stories" : o + "s";
+		plain = o == "story" ? "stories" : (o == "short story" ? "short stories" : o + "s");
 		@data = d;
-		size = s;
 		@groups = g;
 		about = a;
 		novel = id == "novel";
+		for (uint x = 0; x < about.length(); x++) {
+			sizes.insert_last(s);
+			order.insert_last(x);
+		}
 	}
 
 	int count() { return data.length(); }
-	int group(int n) { return (n - 1) / size; }
-	int place(int n) { return (n - 1) % size + 1; }
+	// The first one in a group, less one.
+	int before(int g) {
+		int b = 0;
+		for (int i = 0; i < g; i++) b += sizes[i];
+		return b;
+	}
+	int group(int n) {
+		int g = 0;
+		while (g + 1 < int(sizes.length()) && n > before(g + 1)) g++;
+		return g;
+	}
+	int place(int n) { return n - before(group(n)); }
 	string key(int n) { return id + "." + n; }
 	string title(int n) { return data[n - 1].split("\t")[0].split("|")[0]; }
 	string full_name(int n) {
 		if (novel) return groups[group(n)] + ". Chapter " + place(n) + ". " + title(n) + ".";
 		return groups[group(n)] + " " + one + " " + place(n) + ". " + title(n) + (title(n).substr(title(n).length() - 1) == "?" ? "" : ".");
 	}
-	string next_name(int n) { return (group(n + 1) == group(n) ? "" : (novel ? "the novel " + groups[group(n + 1)] + ", " : "in the " + groups[group(n + 1)] + " level, ")) + title(n + 1); }
+	// What comes after it, or "" at the end. A novel ends with its last chapter.
+	string next_name(int n) {
+		if (n >= count() || (novel && group(n + 1) != group(n))) return "";
+		return (group(n + 1) == group(n) ? "" : "in the " + groups[group(n + 1)] + " level, ") + title(n + 1);
+	}
 
 	int group_done(int g) {
 		int d = 0;
-		for (int i = 1; i <= size; i++) if (saved(key(g * size + i)) > 0) d++;
+		for (int i = 1; i <= sizes[g]; i++) if (saved(key(before(g) + i)) > 0) d++;
 		return d;
 	}
 	int done() {
@@ -86,7 +103,24 @@ class Shelf {
 Shelf@ g_stories = Shelf("story", "Story Time", "story", "little stories", STORY_DATA, 20, LEVEL_NAMES, {"tiny stories with short words", "short stories", "longer stories", "long stories, with questions that make you think", "the longest stories, with rich words and deep questions"});
 Shelf@ g_poems = Shelf("poem", "Poems", "poem", "famous poems", POEM_DATA, 5, LEVEL_NAMES, {"short and merry", "poems about play and dreams", "birds, a lamb, and a farm", "poems with hidden meanings", "deep poems about life"});
 Shelf@ g_songs = Shelf("song", "Song lyrics", "song", "songs that everybody knows", SONG_DATA, 3, LEVEL_NAMES, {"nursery songs", "songs to sing together", "songs of the old days", "songs of faith and country", "songs with history and old words"});
-Shelf@ g_novels = Shelf("novel", "Short novels", "chapter", "chapters in 2 short novels", NOVEL_DATA, 8, NOVEL_NAMES, {"medium, a story of the sea and two good friends", "hard, a mystery in the mountains"});
+Shelf@ g_shorts = Shelf("short", "Short stories", "short story", "short stories, longer than the ones in Story Time", SHORT_DATA, 2, LEVEL_NAMES, {"with short words", "for young readers", "about neighbors and friends", "with surprises that make you think", "with rich words and deep questions"});
+Shelf@ g_novels = make_novels();
+
+// The novels have different numbers of chapters, and are listed by level.
+Shelf@ make_novels() {
+	string[] names;
+	Shelf s("novel", "Short novels", "chapter", "", NOVEL_DATA, 0, names, names);
+	for (uint i = 0; i < NOVEL_LIST.length(); i++) {
+		string[]@ f = NOVEL_LIST[i].split("\t");
+		names.insert_last(f[0]);
+		s.about.insert_last(f[1].lower() + ", " + f[2]);
+		s.sizes.insert_last(parse_int(f[3]));
+	}
+	@s.groups = names;
+	for (uint l = 0; l < LEVEL_NAMES.length(); l++)
+		for (uint i = 0; i < NOVEL_LIST.length(); i++) if (NOVEL_LIST[i].split("\t")[1] == LEVEL_NAMES[l]) s.order.insert_last(i);
+	return s;
+}
 
 // The lines as they are spoken.
 string spoken(const string&in t) {
@@ -159,8 +193,8 @@ bool read_piece(Piece@ p) {
 // or a number written with digits.
 string plain_answer(const string&in t) {
 	string s = bare(t);
-	string[] words = {"three", "five", "seven", "nine", "eleven", "fourteen", "twentythree", "thirty", "eighty", "ninety"};
-	string[] digits = {"3", "5", "7", "9", "11", "14", "23", "30", "80", "90"};
+	string[] words = {"three", "five", "seven", "nine", "eleven", "fourteen", "nineteen", "twentytwo", "twentythree", "thirty", "eighty", "ninety"};
+	string[] digits = {"3", "5", "7", "9", "11", "14", "19", "22", "23", "30", "80", "90"};
 	int d = digits.find(s);
 	if (d >= 0) return words[d];
 	if (s == "bike") return "bicycle";
@@ -285,13 +319,15 @@ string done_line(const string&in key) {
 
 void shelf_menu(Shelf@ s) {
 	int last = saved("last." + s.id);
-	int at = last > 0 ? s.group(last) : 0;
+	int at = last > 0 ? s.group(last) : s.order[0];
 	while (true) {
-		Menu m(s.name, s.name + ". " + s.count() + " " + s.many + ", with 5 questions after each one. Choose a " + (s.novel ? "novel." : "level."));
-		for (int i = 0; i < int(s.groups.length()); i++)
-			m.add(s.groups[i] + ", " + s.about[i] + ". " + s.group_done(i) + " of " + s.size + " finished", "" + i);
+		Menu m(s.name, s.name + ". " + (s.novel ? s.groups.length() + " short novels, two at each level, with 5 questions after each chapter. Choose a novel." : s.count() + " " + s.many + ", with 5 questions after each one. Choose a level."));
+		for (uint o = 0; o < s.order.length(); o++) {
+			int i = s.order[o];
+			m.add(s.groups[i] + ", " + s.about[i] + ". " + s.group_done(i) + " of " + s.sizes[i] + (s.novel ? " chapters" : "") + " finished", "" + i);
+		}
 		m.add("Go back", "");
-		m.focus = at;
+		if (last > 0 || at != s.order[0]) m.focus_id("" + at);
 		string x = m.run();
 		if (x == "") {
 			save_progress();
@@ -304,9 +340,9 @@ void shelf_menu(Shelf@ s) {
 // Returns the group the learner was in at the end.
 int group_menu(Shelf@ s, int g) {
 	while (true) {
-		int first = g * s.size;
+		int first = s.before(g);
 		Menu m(s.novel ? s.groups[g] : s.groups[g] + " " + s.plain, s.novel ? s.groups[g] + ". Choose a chapter." : (s.groups[g] + " " + s.plain + ". The questions are " + s.groups[g].lower() + " too."));
-		for (int i = 1; i <= s.size; i++) m.add((s.novel ? "Chapter " : "") + i + ". " + s.title(first + i) + done_line(s.key(first + i)), "" + (first + i));
+		for (int i = 1; i <= s.sizes[g]; i++) m.add((s.novel ? "Chapter " : "") + i + ". " + s.title(first + i) + done_line(s.key(first + i)), "" + (first + i));
 		m.add("Go back", "");
 		int last = saved("last." + s.id);
 		if (last > 0 && s.group(last) == g) m.focus = s.place(last) - 1;
@@ -315,7 +351,7 @@ int group_menu(Shelf@ s, int g) {
 		int n = parse_int(x);
 		while (true) {
 			keep("last." + s.id, n);
-			if (do_piece(s.piece(n), n < s.count() ? s.next_name(n) : "") != "next") break;
+			if (do_piece(s.piece(n), s.next_name(n)) != "next") break;
 			n++;
 		}
 		// Going on can lead into the next level.

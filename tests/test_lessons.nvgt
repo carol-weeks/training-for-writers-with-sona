@@ -75,11 +75,11 @@ void main() {
 			for (int way = 0; way < 3; way++) check(misspell(w, way) != w, "wrong spelling of " + w);
 		}
 	}
-	Shelf@[] shelves = {g_stories, g_poems, g_songs, g_novels};
-	int[] sizes = {100, 25, 15, 16};
+	Shelf@[] shelves = {g_stories, g_poems, g_songs, g_novels, g_shorts};
+	int[] sizes = {100, 25, 15, 60, 10};
 	for (uint x = 0; x < shelves.length(); x++) {
 		Shelf@ h = shelves[x];
-		check(h.count() == sizes[x] && int(h.groups.length()) * h.size == h.count() && h.about.length() == h.groups.length(), "size of " + h.name);
+		check(h.count() == sizes[x] && h.before(h.groups.length()) == h.count() && h.sizes.length() == h.groups.length() && h.order.length() == h.groups.length() && h.about.length() == h.groups.length(), "size of " + h.name);
 		for (int n = 1; n <= h.count(); n++) {
 			Piece@ p = h.piece(n);
 			check(p.questions.length() == 5 && !p.title.empty() && p.lines.length() >= 2, h.id + " " + n);
@@ -92,6 +92,8 @@ void main() {
 	}
 	check(g_stories.full_name(41) == "Medium story 1. " + g_stories.title(41) + "." && g_stories.group(100) == 4 && g_stories.place(100) == 20, "names of stories");
 	check(g_novels.full_name(9) == "The Last Post to Halden. Chapter 1. Nine Letters.", "names of novels");
+	check(g_novels.group(16) == 1 && g_novels.group(17) == 2 && g_novels.place(17) == 1 && g_novels.place(60) == 6 && g_novels.groups[g_novels.order[0]] == "Dot Comes Home" && g_novels.next_name(8) == "" && g_novels.next_name(7) == "Lantern Night", "order of novels");
+	check(story_answer("twenty-two", "22") && story_answer("nineteen", "19") && story_answer("22", "22"), "numbers typed as words");
 	check(spoken("[Chorus]") == "Chorus." && spoken("one / two -- three") == "one two, three", "spoken lines");
 	check(keyboard_text("“It’s café”… 你") == "\"It's cafe\"... ", "keyboard text");
 	check(with_blank("The moon rose, slowly", "rose") == "The moon blank, slowly", "blank");

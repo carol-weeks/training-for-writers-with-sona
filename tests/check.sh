@@ -7,13 +7,13 @@
 # Run nix-build first, then:
 #   nix-shell -p 'python3.withPackages(p:[p.pygobject3])' dbus xvfb pulseaudio xdotool imagemagick --run 'tests/check.sh'
 # The parts do not depend on each other, so they run side by side.
-# One part only: tests/check.sh sentence   (keyboard spelling sentence quiz story levels hardest poems novel shelf works more)
+# One part only: tests/check.sh sentence   (keyboard spelling sentence quiz story levels hardest poems novel shorts ending shelf works more)
 set -u
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 export APP=${APP:-$HERE/result/bin/training-for-writers-with-sona} HERE
 SHOTS=$HERE/tests/shots; mkdir -p "$SHOTS"
 if [ $# = 0 ]; then
-  pids=(); parts=(keyboard spelling sentence quiz story levels hardest poems novel shelf works more)
+  pids=(); parts=(keyboard spelling sentence quiz story levels hardest poems novel shorts ending shelf works more)
   for p in "${parts[@]}"; do "$0" "$p" > "$SHOTS/$p.log" 2>&1 & pids+=($!); done
   bad=0; SECONDS=0
   for i in "${!parts[@]}"; do

@@ -1,4 +1,4 @@
-## The Lantern Boat|easier, a story of the sea and two good friends
+## The Lantern Boat|Medium|a story of the sea and two good friends
 # The Blue Tarp
 Marisol came to Pelican Cove in June with one suitcase and a jar of buttons. The buttons had belonged to her grandmother Rosa. Marisol was twelve, and she was going to live with her grandfather while her mother worked on a ship.
 Grandfather Eben met the bus. He was tall and quiet, and he smelled of rope. "You have her chin," he said. After that he did not say anything for a mile.
@@ -137,7 +137,7 @@ And Marisol, who is fourteen now, comes in laughing.
 ? Why was the horn made to sound like the whistle?|Theo had asked for it in a letter|It was the only horn in the store|Marisol's mother played it
 ? How does the last line connect to an earlier chapter?|Rosa also used to come in laughing|Marisol laughed at the buttons on the bus|Theo laughed at the reporter
 ! On the last night of which month do they row out?|August
-## The Last Post to Halden|harder, a mystery in the mountains
+## The Last Post to Halden|Hard|a mystery in the mountains
 # Nine Letters
 The road to Halden was not a road at all from November to April. It was fourteen miles of snow between two mountains, and the only person who crossed it was the letter carrier.
 For twenty-six years, that had been Anders Dahl. Then, on the second of December, he stepped off his own front porch, slipped on the ice, and broke his leg in two places. He was more embarrassed than injured. He had crossed the Halden pass eight hundred times without so much as a bruise.

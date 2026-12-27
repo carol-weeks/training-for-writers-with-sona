@@ -351,7 +351,7 @@ def split_story(text):
     """The story cut into pieces to read, one sentence or so each."""
     text = re.sub(r"\b(Mr|Mrs|Ms|Dr)\. ", r"\1.~", text)
     out, open_q = [], False
-    for part in re.findall(r'.+?[.?!]"?(?= |$)', text):
+    for part in re.findall(r'.+?(?:[.?!]"?(?= |$)|$)', text):
         part = part.strip()
         # A spoken line stays whole.
         if out and (open_q or re.match(r"(said|asked|cried|whispered) ", part) or len(out[-1]) < 12):
@@ -386,6 +386,22 @@ def stories():
     return out
 
 
+def novel_list(*files):
+    """The novels: name, level, what it is about, and how many chapters."""
+    rows = []
+    for f in files:
+        for book in re.split(r"^## ", open(os.path.join(HERE, "lessons", f), encoding="ascii").read(), flags=re.M)[1:]:
+            name, level, about = book.split("\n")[0].split("|")
+            assert level in LEVELS, name
+            rows.append("\t".join([name, level, about, str(len(re.findall(r"^# ", book, flags=re.M)))]))
+    for level in LEVELS:
+        assert sum(r.split("\t")[1] == level for r in rows) == 2, level
+    return rows
+
+
+LEVELS = ["Very easy", "Easy", "Medium", "Hard", "Extremely hard"]
+
+
 def readings(f, size, poem):
     """Poems, songs and novel chapters. Rows look like those of the stories.
     A poem has two printed lines in each spoken piece, joined by " / "."""
@@ -401,7 +417,7 @@ def readings(f, size, poem):
             assert len(part) == 4 and len({p.lower() for p in part}) == 4, (title, q)
         said, word = questions[4][2:].split("|")
         words = " ".join(body)
-        assert re.search(r"\b" + word + r"\b", words, re.I) or word.isdigit() or ", ".join(word.upper()) in words, (title, word)
+        assert re.search(r"\b" + word + r"\b", words, re.I) or word in ("19", "22", "23") or ", ".join(word.upper()) in words, (title, word)
         pieces = []
         if poem:
             for stanza in "\n".join(body).split("\n\n"):
@@ -413,7 +429,7 @@ def readings(f, size, poem):
             for paragraph in body:
                 pieces += split_story(paragraph)
         out.append("\t".join([title, "^".join(pieces)] + [q[2:] for q in questions]))
-    assert len(out) % size == 0, (f, len(out))
+    assert size == 0 or len(out) % size == 0, (f, len(out))
     return out
 
 
@@ -433,10 +449,14 @@ def main():
     assert len(kb) == 100, len(kb)
     table("KEYBOARD_DATA", ["\t".join([t, intro, keys or "*", "k" if t.startswith(("Meet", "Mix")) or t.endswith("at a time") else "w"] + drills) for t, intro, keys, drills in kb])
     table("STORY_DATA", stories())
-    poems, songs, novels = readings("poems.txt", 5, True), readings("songs.txt", 3, True), readings("novels.txt", 8, False)
+    poems, songs, novels = readings("poems.txt", 5, True), readings("songs.txt", 3, True), readings("novels.txt", 0, False) + readings("novels2.txt", 0, False)
     table("POEM_DATA", poems)
     table("SONG_DATA", songs)
     table("NOVEL_DATA", novels)
+    table("NOVEL_LIST", novel_list("novels.txt", "novels2.txt"))
+    shorts = readings("short_stories.txt", 2, False)
+    assert len(shorts) == 10
+    table("SHORT_DATA", shorts)
     seen, unsure = set(), 0
     for kind, f in KINDS:
         rows = []
@@ -458,7 +478,7 @@ def main():
         raise SystemExit("%d sentences have a comma that needs a line in lessons/commas.txt" % unsure)
     with open(os.path.join(HERE, "src", "lesson_data.nvgt"), "w") as fh:
         fh.write("\n".join(out) + "\n")
-    print("lessons: %d keyboard, %d spelling, %d sentence; %d sentences" % (len(kb), len(sp), len(seen) // 2, len(seen)) + ", 100 stories, %d poems, %d songs, %d novel chapters" % (len(poems), len(songs), len(novels)))
+    print("lessons: %d keyboard, %d spelling, %d sentence; %d sentences" % (len(kb), len(sp), len(seen) // 2, len(seen)) + ", 100 stories, %d poems, %d songs, %d novel chapters, %d short stories" % (len(poems), len(songs), len(novels), len(shorts)))
 
 
 if __name__ == "__main__":
