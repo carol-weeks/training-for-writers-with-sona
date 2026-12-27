@@ -1,0 +1,140 @@
+# The Lighthouse Keeper's Cat
+Captain was a gray cat who lived in a lighthouse. Each night the keeper, Mrs. Doyle, climbed the stairs to light the lamp. Each night Captain climbed behind her. One stormy evening, Mrs. Doyle twisted her ankle on the third step. She could not climb, and a ship was coming. Captain ran up the stairs alone. He could not light the lamp, but he could ring the old brass bell by pulling its rope. He rang it until morning. The ship heard the bell and stayed away from the rocks. The sailors sent Captain a fish every week after that.
+? Where did Captain live?|In a lighthouse|On a ship|In a barn
+? Why could Mrs. Doyle not climb the stairs?|She twisted her ankle|She was asleep|The door was locked
+? How did Captain help?|He rang a bell|He lit the lamp|He swam to the ship
+? What did the ship need to stay away from?|The rocks|A whale|The ice
+! What did the sailors send every week?|fish
+# The Violin in the Attic
+Clara found a violin under a sheet in the attic. It had only three strings. She asked her father about it. "It belonged to your great-aunt Rose," he said. "She played it on a ship to pass the time." Clara cleaned it and bought a new string. Her first notes sounded like a squeaky gate. She practiced every day for a year. Then she played a slow waltz at a family dinner. Her oldest uncle put down his fork. "I know that song," he said. "Rose played it on the ship. I was six, and it made me feel safe."
+? Where was the violin?|In the attic|In a shop|On a ship
+? What was wrong with it?|It had only three strings|It was cracked|It had no bow
+? How long did Clara practice before the dinner?|A year|A week|Ten years
+? Why did her uncle put down his fork?|He knew the song|The food was cold|The music was too loud
+! What was the great-aunt's name?|Rose
+# The Honest Mechanic
+Mr. Abara's car made a terrible rattle. He drove it to a small garage at the edge of town. The mechanic, a young woman named Tess, listened with her head on one side. She opened the back door and reached under the seat. Out came a tin can with three marbles in it. "There is your rattle," she said. Mr. Abara laughed. They belonged to his grandson. "What do I owe you?" he asked. "One marble," said Tess. She keeps the blue one on her desk. Mr. Abara has never gone to another garage.
+? What was wrong with the car?|It made a rattle|It would not start|It had a flat tire
+? What was causing the noise?|Marbles in a can|A loose door|A broken engine
+? Who owned the marbles?|His grandson|Tess|His neighbor
+? Why does Mr. Abara always go back?|Tess was honest|It is close to home|She sells cars
+! What color is the marble on the desk?|blue
+# The Library on a Donkey
+In a village in the mountains, there was no road wide enough for a truck. So Mateo loaded two boxes of books onto his donkey, Luna. Every Wednesday they walked for three hours to reach the school. The children ran to meet them. Each child chose one book and gave back the last one. One week, heavy rain washed out the path. On Wednesday, no one expected Mateo. But at noon they heard a bell. Mateo and Luna were covered with mud. The books were perfectly dry, wrapped in Mateo's own coat.
+? How did the books get to the school?|On a donkey|In a truck|By boat
+? What day did Mateo come?|Wednesday|Sunday|Friday
+? What happened to the path?|Rain washed it out|Snow covered it|A tree fell on it
+? How did Mateo keep the books dry?|He wrapped them in his coat|He waited for the sun|He carried an umbrella
+! What was the donkey's name?|Luna
+# The Baker's Mistake
+Old Mr. Finch could not find his glasses. He baked his bread anyway. He thought he was adding salt, but he picked up the cinnamon. He thought he was adding seeds, but he picked up the raisins. When the loaves came out, the whole street smelled sweet. A line formed at the door. "What do you call this?" asked a customer. Mr. Finch had no idea. He touched the top of his head, and there were his glasses. "I call it Lost and Found," he said. He has made it every Saturday since.
+? What could Mr. Finch not find?|His glasses|His keys|The flour
+? What did he add in place of salt?|Cinnamon|Sugar|Pepper
+? Where were his glasses?|On top of his head|In the oven|In his pocket
+? What did he name the bread?|Lost and Found|Sweet Street|Saturday Bread
+! What did he add in place of seeds?|raisins
+# The Girl Who Heard Birds
+Imani could not see the birds, but she knew every one by its song. On the school hike, the teacher asked everyone to count birds. The other children pointed and shouted, and most of the birds flew away. Imani sat down on a log and was very still. "Two robins," she said. "A woodpecker. And something I have never heard before." The teacher made a recording. A week later, a letter came from a scientist. The song belonged to a bird that had not been heard in that forest for thirty years.
+? How did Imani know the birds?|By their songs|By their feathers|From a book
+? Why did most of the birds fly away?|The children were loud|It was raining|A hawk came
+? What did the teacher do?|She made a recording|She took a picture|She went home
+? What was special about the last bird?|It had not been heard there for thirty years|It could talk|It was very large
+! What did Imani sit on?|log
+# A Letter to the Moon
+When Pablo was five, he wrote a letter to the moon. "Dear Moon," it said, "are you lonely up there?" He put it in the mailbox with no stamp. Ms. Quinn, the mail carrier, found it. That night she wrote an answer. "Dear Pablo, I am never lonely, because I can see you. Your friend, the Moon." They wrote to each other for two years. Pablo is a grown man now, and he works at a space center. On his desk is a small box of letters. He knows who wrote them. He still calls her Moon.
+? What did Pablo ask in his letter?|Whether the moon was lonely|How far away it was|What it was made of
+? Who answered the letter?|The mail carrier|His mother|A teacher
+? How long did they write?|Two years|Two weeks|Ten years
+? Where does Pablo work now?|At a space center|At the post office|At a school
+! How old was Pablo when he wrote the first letter? Type the word.|five
+# The Bridge Builders
+Two brothers lived on two sides of a creek. They had a quarrel over a cow, and they did not speak for seven years. One morning a carpenter knocked at the older brother's door. "Build me a tall fence," said the brother, "so I never have to see his house." He went to town for the day. When he came back, there was no fence. There was a bridge. His younger brother was already halfway across it, with his arms open. "I have more work to do," said the carpenter, picking up his tools. "I have other bridges to build."
+? What was between the two houses?|A creek|A road|A forest
+? What had they quarreled over?|A cow|Money|A fence
+? What did the older brother ask for?|A fence|A bridge|A barn
+? What does the story teach?|It is good to make peace|Never buy a cow|Fences are useful
+! How many years did they not speak? Type the word.|seven
+# The Night the Power Went Out
+At seven o'clock, every light on Maple Street went dark. The televisions stopped. For a minute, nobody knew what to do. Then Mrs. Osei, who was blind, came out on her porch. "It looks the same as usual to me," she said, and everyone laughed. She led the children down the steps, counting them aloud. She told a ghost story in a low, slow voice. Someone brought a guitar. Someone brought melting ice cream, and everyone had to eat it fast. When the lights came back on, a boy called out, "Turn them off again!"
+? What time did the lights go out?|Seven|Midnight|Noon
+? Why was Mrs. Osei not bothered by the dark?|She was blind|She had a lamp|She was asleep
+? Why did they have to eat the ice cream fast?|It was melting|It was stolen|It was late
+? How did the boy feel at the end?|He wanted the dark to go on|He was scared|He was bored
+! What instrument did someone bring?|guitar
+# The Last Apple
+One apple was left on the tree. It was small and crooked, so nobody picked it. "I am the last," it said to the wind. "No one wants me." Winter came. The snow was deep, and there was little to eat. A thin deer walked into the orchard with her fawn. She stretched up as far as she could, but she could not reach. The wind remembered. It blew one hard puff, and the apple fell at the fawn's feet. In the spring, a tiny green shoot came up in that very place.
+? Why did nobody pick the apple?|It was small and crooked|It was too high|It was green
+? Who came in the winter?|A deer and her fawn|A farmer|Two birds
+? Who helped the apple fall?|The wind|The deer|A boy
+? What was probably growing in the spring?|A new apple tree|Grass|A rose
+! What was deep in the winter?|snow
+# The Suitcase Mix-Up
+At the train station, two brown suitcases stood side by side. Mr. Lund took the wrong one. At home he opened it and found six pairs of dancing shoes. Across town, a dancer named Vera opened hers. She found eleven bow ties and a trumpet. She had a show that night, and she had no shoes. She found Mr. Lund's number on the trumpet case and called. He arrived just in time. The show's trumpet player was home with a cold, so Mr. Lund stayed. That was thirty years ago. They still travel together, with one red suitcase and one green one.
+? Where did the mix-up happen?|At a train station|At a hotel|At the airport
+? What was in Vera's own suitcase?|Dancing shoes|Bow ties|Books
+? How did Vera find Mr. Lund?|His number was on the trumpet case|She followed him|She asked the police
+? Why do they now use a red and a green suitcase?|So they won't mix them up|They like Christmas|The brown ones were lost
+! What instrument did Mr. Lund play?|trumpet
+# Rosie Rides Alone
+Rosie was seventy-two when she bought her first bicycle. Her son said she was too old. Her doctor said to be careful. Her neighbor's little girl said, "I can teach you." Every morning at six, the two of them went to the empty parking lot. Rosie fell four times the first week. She fell twice the second week. On the last day of May, the girl let go of the seat, and she did not tell Rosie. Rosie rode all the way around the lot, talking the whole time. When there was no answer, she looked back. The girl was far behind, jumping up and down.
+? What did Rosie want to learn?|To ride a bicycle|To drive a car|To swim
+? Who taught her?|A little girl|Her son|Her doctor
+? How often did she fall in the first week?|Four times|Never|Twenty times
+? Why was there no answer when she talked?|The girl had let go|The girl was angry|It was too windy
+! In what month did she ride alone?|May
+# The Snow Day Soup
+The snow was so deep that the school bus was stuck in front of Mr. Tan's house. There were fourteen children on it. Mr. Tan had one carrot, one onion, and a very large pot. "It will be thin soup," he said, "but come in." The neighbor on the left smelled the onion and brought potatoes. The neighbor on the right brought a chicken. The driver had noodles in her bag. By the time the snowplow came, there was enough soup for the whole street. Every year now, on the first deep snow, people walk to Mr. Tan's house, and each one brings one thing.
+? What was stuck?|A school bus|A snowplow|A fire truck
+? What did Mr. Tan have at first?|One carrot and one onion|A chicken|Nothing
+? What did the driver add?|Noodles|Bread|Salt
+? What do people do each year now?|Bring one thing for the soup|Stay home|Ride the bus
+! How many children were on the bus? Type the word.|fourteen
+# The Parrot Who Told the Truth
+Admiral, a green parrot, lived in a jewelry shop. He could copy any voice. One night, a thief broke in. He said to himself, "Hurry up, Eddie. Take the pearls." Then he filled his bag and ran. In the morning, the police could not find one clue. The owner sat down with her head in her hands. "Hurry up, Eddie," said Admiral, in a deep, rough voice. "Take the pearls." The police officer stared. She knew that voice. By lunchtime, the pearls were back, and Admiral was eating a whole bowl of grapes.
+? Where did Admiral live?|In a jewelry shop|In a pet shop|On a ship
+? What could he do?|Copy any voice|Open locks|Fly to town
+? What mistake did the thief make?|He talked to himself|He dropped his bag|He left a shoe
+? How was the thief caught?|The officer knew his voice|He came back|The owner saw him
+! What did the thief steal?|pearls
+# The Map in the Quilt
+When Great-Grandma Pearl moved to a smaller house, she gave Dana an old quilt. It had blue strips, brown squares, and one red patch. Dana ran her fingers over it each night. One night she felt it. The blue strips curved like the creek. The brown squares were fields. The red patch was next to a lump of thread that felt like a tree. On Saturday she walked along the creek to the old oak and dug. She found a tin box. Inside was a note. "Clever girl," it said. "I knew that one of you would read it. Now you hide something." Dana smiled and picked up her needle.
+? What did Dana get?|An old quilt|A map book|A ring
+? What did the blue strips stand for?|The creek|The sky|A road
+? How did Dana work out the secret?|She felt the shapes with her fingers|Someone told her|She read a book
+? What will Dana probably do next?|Sew a new map|Sell the quilt|Forget about it
+! What kind of tree was it?|oak
+# The Piano at the Station
+Someone left a piano at the city train station with a sign that said, "Play me." For three days, people hurried past. On the fourth day, a tired man in work boots sat down. He played softly, with his eyes closed. A woman stopped. Then a soldier stopped, and then a class of small children. When he finished, there were two hundred people around him, and nobody was looking at a clock. "Where did you learn that?" asked a boy. "From my mother," said the man. "She cleaned a church at night, and I waited at the piano." He picked up his lunch box and caught the 5:15 train.
+? What did the sign say?|Play me|Do not touch|For sale
+? What did people do for the first three days?|They hurried past|They sang|They took pictures
+? What was the man wearing?|Work boots|A black suit|A uniform
+? Where had he learned to play?|In a church|At a music school|On a train
+! Who taught him to play?|mother
+# The Dragon Who Was Afraid of Fire
+Ember was a young dragon with a problem. Fire frightened her. When the other dragons practiced, she hid behind a rock and hummed. "A dragon without fire is only a big lizard," said her cousin. One night, a storm put out every lamp in the village below. A little boy was lost in the hills. The dragons flew out, roaring and blazing, and the boy hid from them. Then he heard humming. It was soft and slow, like a lullaby. He followed the sound, and Ember let him climb onto her back. She carried him home in the dark. Nobody called her a lizard again.
+? What was Ember afraid of?|Fire|Heights|People
+? Why did the boy hide from the other dragons?|They roared and blazed|They were asleep|They chased him
+? What did the boy follow?|The sound of humming|A light|A path
+? What does the story show?|Being gentle can be a strength|Dragons are dangerous|Storms are fun
+! What unkind name did her cousin call her? A big what?|lizard
+# The Jar of Quarters
+Every Friday, Dad dropped a quarter into a jar. "What is it for?" asked Kofi. "You will see," said Dad. Kofi began to add quarters too. He gave up a candy bar here and a comic book there. After three years, the jar was so heavy that they had to roll it to the bank. Dad and Kofi took a bus to the ocean. Kofi's grandmother came with them. She was eighty, and she had never seen the sea. She took off her shoes and stood in the waves without a word. "That," said Dad quietly, "is what it was for."
+? When did Dad add a quarter?|Every Friday|Every morning|Once a year
+? How did Kofi help?|He gave up treats and saved|He sold his bicycle|He found money
+? Where did they go?|To the ocean|To the mountains|To a circus
+? Why did Dad want to make the trip?|So Grandmother could see the sea|To buy a boat|To visit a friend
+! How old was Grandmother? Type the word.|eighty
+# The Robot Who Wanted a Joke
+Unit Seven swept the floors at a hospital. It was a very good sweeper, but it did not know any jokes. "Why do people laugh?" it asked a boy named Leo, who was in bed with a broken leg. "I will teach you," said Leo. He told it one joke every day. The robot repeated each one in its flat voice, and it always got the ending wrong. Leo laughed so hard that the nurses came running. The day Leo went home, the robot rolled up to his bed. "Why did the robot cross the road?" it asked. "Why?" said Leo. "To visit its friend," said Unit Seven. That one it got right.
+? What was the robot's job?|Sweeping floors|Cooking|Driving
+? Why was Leo in the hospital?|He had a broken leg|He was a doctor|He was visiting
+? Why did Leo laugh so hard?|The robot got the endings wrong|The robot fell down|The nurses were funny
+? What did the last joke mean?|The robot would miss Leo|The robot was lost|The robot was broken
+! What was the boy's name?|Leo
+# The Garden on the Roof
+Everyone in the tall building on Ninth Street wanted a garden, but there was only a parking lot. Then Mr. Haddad, who was eighty-one, carried one bucket of soil up to the roof. The next day he carried another. A girl named Priya saw him on the stairs and took the bucket from his hand. Soon a line of people stood on every step, passing buckets up. They planted mint, beans, and tomatoes. They tied bells to the fence, so that those who could not see could find the way by sound. In August, they ate supper together under the open sky. "It is a small garden," said Mr. Haddad. "But look how high it grew."
+? Where was the garden?|On the roof|In a parking lot|In a park
+? How did the soil get there?|People passed buckets up the stairs|A truck brought it|A crane lifted it
+? Why did they tie bells to the fence?|To help people who could not see|To scare the birds|For a party
+? What did they do in August?|They ate supper together|They sold the building|They moved away
+! Who first helped Mr. Haddad?|Priya

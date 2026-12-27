@@ -1,0 +1,140 @@
+# The Red Mitten
+Nora had two red mittens. One cold day, she lost one in the snow. She looked by the gate. She looked under the bench. Then she saw her dog, Pepper. Pepper had something red in his mouth. "You found it!" said Nora. She gave Pepper a big hug.
+? What did Nora lose?|A red mitten|A blue hat|Her keys
+? What was the weather like?|Cold and snowy|Hot and sunny|Windy and wet
+? Where did she look first?|By the gate|In the kitchen|On the bus
+? Who found it?|Her dog|Her brother|Her teacher
+! What was the dog's name?|Pepper
+# The Hungry Duck
+A little duck lived by a pond. Every morning, an old man named Gus brought him oats. One morning, Gus did not come. The duck waited and waited. At last he walked up the hill to a small green house. He tapped on the door with his beak. Gus opened it and laughed. "I overslept!" he said. "Come in for breakfast."
+? What did Gus bring the duck?|Oats|Fish|Bread
+? Why did Gus not come one morning?|He overslept|He was sick|He moved away
+? What did the duck do?|He walked to the house|He flew south|He went to sleep
+? What color was the house?|Green|White|Yellow
+! What was the old man's name?|Gus
+# Lena's Lemonade
+Lena made lemonade on a hot day. She put a table by the road. She sold each cup for one quarter. A mail carrier bought two cups. A boy on a bicycle bought one. Then it began to rain. Lena laughed and drank the last cup herself. It was the best cup of all.
+? What did Lena sell?|Lemonade|Cookies|Flowers
+? How much was one cup?|One quarter|One dollar|One dime
+? Who bought two cups?|A mail carrier|A police officer|Her mother
+? What happened at the end?|It began to rain|The table fell|She ran out of cups
+! What did the boy ride?|bicycle
+# The Sleepy Owl
+Otis the owl could not stay awake at night. All the other owls hooted and flew. Otis only yawned. "What is wrong with me?" he asked the moon. The moon was quiet, but a robin heard him. "Try the daytime," said the robin. So Otis got up with the sun. He made many new friends, and he never yawned again.
+? What was Otis's problem?|He was sleepy at night|He could not fly|He was afraid of the dark
+? Whom did he ask first?|The moon|A bear|The wind
+? What did the robin tell him to try?|The daytime|A new tree|Warm milk
+? How did things turn out?|He made new friends|He flew far away|He stayed sad
+! What kind of bird helped Otis?|robin
+# Grandma's Button Jar
+Grandma kept buttons in a big glass jar. Ruby loved to pour them out. She sorted them by color. One button was shaped like a star. "That came from my wedding coat," said Grandma. She sewed the star onto Ruby's sweater. Now Ruby wears a little of that happy day.
+? What was in the jar?|Buttons|Candy|Coins
+? How did Ruby sort them?|By color|By size|By age
+? Where did the special button come from?|A wedding coat|A store|A toy bear
+? What did Grandma do with it?|She sewed it on a sweater|She lost it|She gave it to a friend
+! What shape was the special button?|star
+# The Boat in the Bathtub
+Sam built a boat out of a milk carton. He gave it a paper sail. He put it in the bathtub and blew. The boat sailed past the soap. It sailed past the rubber duck. Then the sail got wet, and the boat tipped over. "Never mind," said Sam. "The captain can swim." The captain was a grape.
+? What was the boat made from?|A milk carton|A shoe box|A piece of wood
+? What was the sail made of?|Paper|Cloth|A leaf
+? What did the boat sail past?|The soap and a rubber duck|A whale and a rock|A towel and a cup
+? Why did the boat tip over?|The sail got wet|Sam dropped it|The water was hot
+! What was the captain?|grape
+# The New Neighbor
+A moving truck stopped next door. Out came a piano, a bed, and nine chairs. Then out came a girl named Mei. "Why do you have nine chairs?" asked Theo. "So that everyone can sit when I play," said Mei. That evening, all the neighbors came. Mei played, and every chair was full.
+? What did Theo see first?|A moving truck|A bus|A parade
+? What instrument did Mei play?|The piano|The drums|The harp
+? Why did she have so many chairs?|So people could sit and listen|She sold chairs|Her family was large
+? When did the neighbors come?|That evening|The next week|In the morning
+! How many chairs were there? Type the word.|nine
+# The Cat Who Liked Rain
+Most cats hate water. Biscuit loved it. When it rained, she sat in the yard with her eyes closed. The other cats watched from a dry porch. "You are strange," they said. One summer it did not rain for weeks. The day was hot, and everyone was cross. Then Biscuit found the garden sprinkler. By noon, every cat on the street was wet and happy.
+? What did Biscuit love?|Rain|Snow|Milk
+? Where did the other cats sit?|On a dry porch|In a tree|Under a car
+? What happened that summer?|It did not rain for weeks|It rained every day|The cats moved
+? What did Biscuit find?|A sprinkler|A pond|A bucket
+! Biscuit was what kind of animal?|cat
+# Two Left Shoes
+Mr. Pim got dressed in the dark. All day his feet felt odd. He walked in small circles without meaning to. At the bank, the clerk pointed at his shoes. He had on two left shoes. "That explains it," said Mr. Pim. "I have been turning left since breakfast." He walked home backward, and it took no time at all.
+? Why did his feet feel odd?|He wore two left shoes|He had wet socks|His shoes were too big
+? Why did he make the mistake?|He got dressed in the dark|He was in a hurry|His dog moved the shoes
+? Who noticed?|The clerk at the bank|His wife|A bus driver
+? How did he go home?|He walked backward|He took a bus|He ran
+! Which way had he been turning?|left
+# The Secret Seeds
+Ana's uncle gave her five gray seeds. "I will not tell you what they are," he said. She planted them in a pot and gave them water. In a week, she saw green tips. In a month, they were as tall as her knee. By August, they were taller than her uncle. Then five yellow faces opened to the sun. "Sunflowers!" cried Ana.
+? How many seeds did she have?|Five|Two|Ten
+? What did her uncle keep secret?|What kind of seeds they were|His birthday|Where he lived
+? How tall were the plants after a month?|As tall as her knee|As tall as the house|As tall as her thumb
+? What color were the flowers?|Yellow|Red|Purple
+! What kind of flowers were they?|sunflowers
+# The Lost Bus
+A new bus driver took a wrong turn. The bus went past the lake and into the hills. "I am lost," she said. The riders did not mind. One man had a map. A woman shared her sandwiches. Two sisters taught everyone a song. When the bus found the town again, it was an hour late. The next morning, every rider asked, "Can we get lost again?"
+? What went wrong?|The driver took a wrong turn|The bus broke down|It began to snow
+? What did the woman share?|Sandwiches|A blanket|A map
+? What did the two sisters do?|They taught a song|They slept|They drove the bus
+? How late was the bus?|An hour|A day|Five minutes
+! What did one man have that could help?|map
+# A Coat for a Snowman
+The twins built a tall snowman. "He looks cold," said Bea. She put her father's old coat on him. The next day, the sun was warm. Every other snowman on the street melted. Theirs did not. "The coat kept the warm air out," their mother said. "A coat keeps heat in or out." The snowman stood in the yard for nine more days.
+? What did Bea put on the snowman?|An old coat|A scarf|A blanket
+? Why did the other snowmen melt?|The sun was warm|It rained|Children kicked them
+? Why did theirs last?|The coat kept the warm air out|It was made of ice|It was in the shade
+? Who explained it?|Their mother|Their teacher|A neighbor
+! How many more days did it stand? Type the word.|nine
+# The Quiet Drum
+Felix got a drum for his birthday. He played it at dawn. He played it at dinner. "Please," said his sister, "find a quiet way to play." Felix put a pillow on the drum. Now it sounded like a heartbeat. The baby stopped crying to listen. Soon she was asleep. After that, Felix played his quiet drum every night at bedtime.
+? What was Felix's gift?|A drum|A horn|A bell
+? What did his sister want?|A quiet way to play|The drum for herself|More noise
+? What did he put on the drum?|A pillow|A book|A hat
+? What did the baby do?|She fell asleep|She laughed|She cried louder
+! What did the quiet drum sound like?|heartbeat
+# The Elephant's Umbrella
+Ella the elephant bought a yellow umbrella. It was much too small. In the rain, it covered only one ear. A mouse ran by, soaking wet. "Come under," said Ella. A frog came, and then two birds. The umbrella was too small for Ella, but it was just right for four friends. Ella got very wet, and she did not mind a bit.
+? What was wrong with the umbrella?|It was too small|It was broken|It was ugly
+? Who came under it first?|A mouse|A frog|A lion
+? How many friends fit under it?|Four|One|Ten
+? How did Ella feel at the end?|She did not mind being wet|She was angry|She was sick
+! What color was the umbrella?|yellow
+# The Pie Contest
+Three cooks made pies for the fair. The first pie was tall and fancy. The second pie was covered with gold sugar. The third pie was plain, and one side was burned. The judge took a bite of each one. Then she ate the whole plain pie. "This one tastes like home," she said. The boy who made it was only eight. He had used his grandmother's apples.
+? How many pies were there?|Three|Five|Two
+? What was wrong with the third pie?|One side was burned|It was too salty|It was cold
+? Why did the judge like it best?|It tasted like home|It was tall|It was gold
+? How old was the winner?|Eight|Eighteen|Eighty
+! What fruit was in the winning pie?|apples
+# The Star Counter
+Every night, Hugo counted stars from his bed. He always fell asleep before he got to one hundred. One night he told his grandfather. "Then we will count together," said Grandpa. They lay on a blanket in the yard. At ninety-nine, Hugo's voice stopped. Grandpa smiled at the sleeping boy. "One hundred," he whispered, and he carried Hugo inside.
+? What did Hugo count?|Stars|Sheep|Cars
+? What always happened to him?|He fell asleep|He lost count|It got cloudy
+? Where did they count together?|On a blanket in the yard|On the roof|At the beach
+? Who said the last number?|Grandpa|Hugo|His mother
+! What did they lie on?|blanket
+# The Borrowed Book
+June borrowed a book about pirates. Inside she found a note. It said, "If you like this story, leave a note for the next reader." There were six notes, and one was forty years old. June read them all. Then she wrote her own. "I read this in a tent," it said, "with a flashlight, in the rain. It was perfect." She put it in the book and took it back to the library.
+? What was the book about?|Pirates|Horses|Space
+? What did she find inside?|A note|A flower|A ticket
+? How old was the oldest note?|Forty years|Four years|A hundred years
+? Where did June read the book?|In a tent|On a bus|In a tree
+! Where did June take the book back to?|library
+# The Slow Race
+A snail and a turtle had a race to the big oak tree. All the animals came to watch. By noon, the two had passed one flower. The animals went home for lunch. When they came back, the two had passed one stone. By sunset, both were at the tree. "Who won?" asked the rabbit. "We forgot to look," said the turtle. "We were talking the whole way."
+? Who was in the race?|A snail and a turtle|A rabbit and a fox|Two frogs
+? Where did the race end?|At the oak tree|At the pond|At a barn
+? What did the animals do at noon?|They went home for lunch|They cheered|They fell asleep
+? Why did nobody know who won?|The two were talking|It was dark|The rabbit lied
+! Which animal asked who won?|rabbit
+# The Wishing Fish
+Marco caught a small silver fish. "Let me go," said the fish, "and I will give you one wish." Marco thought about gold. He thought about a castle. Then he looked at the fish. "I wish you a long life," he said, and he put it back. Nothing else happened that day. But for the rest of his life, Marco's net was never empty.
+? What did the fish promise?|One wish|A gold coin|A boat
+? What did Marco wish for?|A long life for the fish|A castle|A bigger net
+? What does the wish tell about Marco?|He was kind|He was greedy|He was afraid
+? What happened later?|His net was never empty|He became a king|He never fished again
+! What color was the fish?|silver
+# The Clock That Was Always Wrong
+The clock in the town square was ten minutes slow. Nobody fixed it. Because of the clock, the baker opened late, but his bread rose higher. The bus left late, so nobody missed it. One day a man from the city repaired the clock. The bread was flat, and people ran after the bus. The mayor climbed the tower that night. In the morning, the clock was ten minutes slow again, and everyone smiled.
+? What was wrong with the clock?|It was slow|It was fast|It had no hands
+? Why was that good for the baker?|His bread rose higher|He slept more|He sold clocks
+? Who repaired the clock?|A man from the city|The baker|A bus driver
+? What did people do after it was repaired?|They ran after the bus|They had a party|They slept late
+! Who climbed the tower at night?|mayor

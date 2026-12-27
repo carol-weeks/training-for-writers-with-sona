@@ -46,6 +46,13 @@ In the menus
 Up and down arrows move, Enter chooses, Escape goes back, F1 says it again.
 Home, End, Page Up and Page Down move faster in long lists.
 
+Story Time
+----------
+40 little stories, read by Cristy and Marshall. After each one there are 5
+questions: four to choose, and one to type.
+While you listen: Space pauses, the left arrow goes back one sentence, the
+right arrow goes ahead, F1 starts again, and Enter goes to the questions.
+
 More ways to practice
 ---------------------
 Key Explorer: press any key to hear its name, its place and its finger.

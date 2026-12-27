@@ -347,6 +347,44 @@ def spelling():
     return lessons
 
 
+def split_story(text):
+    """The story cut into pieces to read, one sentence or so each."""
+    text = re.sub(r"\b(Mr|Mrs|Ms|Dr)\. ", r"\1.~", text)
+    out, open_q = [], False
+    for part in re.findall(r'.+?[.?!]"?(?= |$)', text):
+        part = part.strip()
+        # A spoken line stays whole.
+        if out and (open_q or re.match(r"(said|asked|cried|whispered) ", part) or len(out[-1]) < 12):
+            out[-1] += " " + part
+        else:
+            out.append(part)
+        if part.count('"') % 2:
+            open_q = not open_q
+    out = [p.replace("~", " ") for p in out]
+    assert " ".join(out) == text.replace("~", " "), text
+    assert not open_q, text
+    return out
+
+
+def stories():
+    out, titles = [], set()
+    for f in ("stories1.txt", "stories2.txt"):
+        for block in open(os.path.join(HERE, "lessons", f), encoding="ascii").read().split("# ")[1:]:
+            lines = block.strip().split("\n")
+            title, text, questions = lines[0], lines[1], lines[2:]
+            assert title not in titles and "\t" not in block, title
+            titles.add(title)
+            assert [q[0] for q in questions] == ["?"] * 4 + ["!"], title
+            for q in questions[:4]:
+                part = q[2:].split("|")
+                assert len(part) == 4 and len({p.lower() for p in part}) == 4, (title, q)
+            answer = questions[4][2:].split("|")
+            assert len(answer) == 2 and re.search(r"\b" + answer[1] + r"\b", text, re.I), (title, answer)
+            out.append("\t".join([title, "^".join(split_story(text))] + [q[2:] for q in questions]))
+    assert len(out) == 40, len(out)
+    return out
+
+
 def main():
     sys.path.insert(0, os.path.join(HERE, "tools"))
     from keyboard_lessons import keyboard
@@ -362,6 +400,7 @@ def main():
     kb = keyboard(words)
     assert len(kb) == 100, len(kb)
     table("KEYBOARD_DATA", ["\t".join([t, intro, keys or "*", "k" if t.startswith(("Meet", "Mix")) or t.endswith("at a time") else "w"] + drills) for t, intro, keys, drills in kb])
+    table("STORY_DATA", stories())
     seen, unsure = set(), 0
     for kind, f in KINDS:
         rows = []
@@ -383,7 +422,7 @@ def main():
         raise SystemExit("%d sentences have a comma that needs a line in lessons/commas.txt" % unsure)
     with open(os.path.join(HERE, "src", "lesson_data.nvgt"), "w") as fh:
         fh.write("\n".join(out) + "\n")
-    print("lessons: %d keyboard, %d spelling, %d sentence; %d sentences" % (len(kb), len(sp), len(seen) // 2, len(seen)))
+    print("lessons: %d keyboard, %d spelling, %d sentence; %d sentences" % (len(kb), len(sp), len(seen) // 2, len(seen)) + ", 40 stories")
 
 
 if __name__ == "__main__":

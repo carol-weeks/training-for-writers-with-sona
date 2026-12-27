@@ -1,7 +1,7 @@
 // Typing with Sona: lessons, menus and games.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
 
-const string VERSION = "1.0.0";
+const string VERSION = "1.1.0";
 const string APP_NAME = "Typing with Sona";
 
 #include "lesson_data.nvgt"
@@ -12,6 +12,7 @@ const string APP_NAME = "Typing with Sona";
 #include "practice.nvgt"
 #include "quiz.nvgt"
 #include "learners.nvgt"
+#include "stories.nvgt"
 
 // ---- Lessons ----
 
@@ -414,6 +415,7 @@ void progress_menu() {
 		}
 		m.add(c.name + ": " + d + " of " + c.lessons + " finished" + (d == 0 ? "" : ", " + (right * 100 / (d * 5)) + " percent right on quizzes, " + perfect + " perfect, typing " + (acc / d) + " percent right"), "x");
 	}
+	m.add("Stories: " + stories_done() + " of " + STORY_DATA.length() + " finished", "x");
 	m.add("Best speed in a lesson: " + plural(saved("speed.best"), "word") + " a minute", "x");
 	m.add("Best one-minute speed test: " + plural(saved("speed.test"), "word") + " a minute", "x");
 	m.add("Best game of Word Catch: " + plural(saved("catch.best"), "word"), "x");
@@ -466,6 +468,7 @@ void help_menu() {
 		"In a sentence lesson, Marshall reads the sentence. Then he tells every punctuation mark: what it is, where it is, and why it is there. Press Enter to stop listening and start typing.",
 		"Each lesson ends with a quiz of 5 questions. For some, choose an answer with the arrows and Enter, or with its number. For others, type the answer and press Enter. F1 says the question again.",
 		"You can take the lessons in any order. Your best quiz scores are saved.",
+		"Story Time has 40 little stories. Listen to one, and then answer 5 questions about it. " + STORY_KEYS,
 		"Key Explorer tells about any key you press. The speed test and Word Catch are more ways to practice.",
 		"Any key stops the talking. In Settings you can change who reads, how fast they talk, and what is said while you type.",
 		"If your screen reader also says each key, you can turn off its key echo while you use this program, or turn off, say each key, in Settings.",
@@ -491,6 +494,7 @@ bool main_menu() {
 		m.add("Keyboard lessons, 100 lessons", "keyboard");
 		m.add("Spelling lessons, 100 lessons", "spelling");
 		m.add("Sentence lessons, 900 lessons", "sentences");
+		m.add("Story Time, listen to a story and answer questions", "stories");
 		m.add("Key Explorer, learn where the keys are", "explore");
 		m.add("One-minute speed test", "speed");
 		m.add("Word Catch, a typing game", "catch");
@@ -509,6 +513,7 @@ bool main_menu() {
 		if (x == "go") lesson_loop(c, next);
 		else if (x == "keyboard" || x == "spelling") course_menu(course(x));
 		else if (x == "sentences") sentences_menu();
+		else if (x == "stories") stories_menu();
 		else if (x == "explore") key_explorer();
 		else if (x == "speed") speed_test();
 		else if (x == "catch") word_catch();

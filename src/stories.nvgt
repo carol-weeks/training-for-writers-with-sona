@@ -1,0 +1,163 @@
+// Typing with Sona: Story Time. Little stories to listen to, with five
+// questions after each one: four to choose, and one to type.
+// Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
+
+const string STORY_KEYS = "Space pauses and goes on. Left arrow goes back one sentence, and right arrow goes ahead. F1 starts the story again. Enter goes to the questions, and Escape goes back.";
+
+string story_title(int n) { return STORY_DATA[n - 1].split("\t")[0]; }
+string[]@ story_lines(int n) { return STORY_DATA[n - 1].split("\t")[1].split("^"); }
+
+int stories_done() {
+	int d = 0;
+	for (int i = 1; i <= int(STORY_DATA.length()); i++) if (saved("story." + i) > 0) d++;
+	return d;
+}
+
+// Cristy and Marshall take turns: Cristy reads the odd stories.
+int story_voice(int n) { return n % 2 == 1 ? CRISTY : MARSHALL; }
+
+void story_line(string[]@ lines, int at, int who) {
+	talk(lines[at], who);
+	if (at + 1 < int(lines.length())) prepare(lines[at + 1], who);
+}
+
+// Reads the story. Returns false when the learner pressed Escape.
+bool read_story(int n) {
+	string[]@ lines = story_lines(n);
+	int who = story_voice(n);
+	int at = 0;
+	bool paused = false;
+	g_title = story_title(n);
+	clear_keys();
+	story_line(lines, at, who);
+	while (true) {
+		bool was = voice_talking();
+		step();
+		get_characters();
+		int count = lines.length();
+		if (escape_key()) {
+			hush();
+			return false;
+		}
+		if (enter_key()) {
+			hush();
+			return true;
+		}
+		if (key_pressed(KEY_SPACE)) {
+			paused = !paused;
+			if (paused) read_out("Paused.");
+			else story_line(lines, at, who);
+		} else if (key_repeating(KEY_RIGHT)) {
+			paused = false;
+			if (at + 1 >= count) return true;
+			at++;
+			story_line(lines, at, who);
+		} else if (key_repeating(KEY_LEFT)) {
+			paused = false;
+			if (at > 0) at--;
+			else sfx("menu_edge");
+			story_line(lines, at, who);
+		} else if (key_pressed(KEY_F1)) {
+			paused = false;
+			at = 0;
+			story_line(lines, at, who);
+		} else if (!paused && !voice_busy() && g_voices_on && g_voice_working) {
+			// Another key stopped the voice: say the same sentence again.
+			if (was && keys_down().length() > 0) story_line(lines, at, who);
+			else if (at + 1 >= count) return true;
+			else {
+				at++;
+				story_line(lines, at, who);
+			}
+		}
+		// With the screen reader, nobody knows when it has finished, so the
+		// right arrow goes on.
+		draw_typing(g_title, paused ? "Paused. Space goes on." : "Sentence " + (at + 1) + " of " + count, lines[at], 0, true);
+	}
+	return false;
+}
+
+// Small differences are fine in a typed answer: capital letters, an extra S,
+// or a number written with digits.
+string plain_answer(const string&in t) {
+	string s = bare(t);
+	string[] words = {"five", "seven", "nine", "fourteen", "eighty"};
+	string[] digits = {"5", "7", "9", "14", "80"};
+	int d = digits.find(s);
+	if (d >= 0) return words[d];
+	if (s == "bike") return "bicycle";
+	string[] small = {"a", "an", "the"};
+	string[]@ w = t.lower().trim_whitespace().split(" ");
+	if (w.length() == 2 && small.find(w[0]) >= 0) s = bare(w[1]);
+	if (s.length() > 3 && s.substr(s.length() - 1) == "s") s = s.substr(0, s.length() - 1);
+	return s;
+}
+
+void story_quiz(Quiz& q, int n) {
+	string[]@ f = STORY_DATA[n - 1].split("\t");
+	for (int i = 2; i < 6; i++) {
+		string[]@ p = f[i].split("|");
+		string[] choices = {p[1], p[2], p[3]};
+		q.choose(p[0], choices, "The answer is: " + p[1] + ".");
+	}
+	string[]@ last = f[6].split("|");
+	q.typed(last[0] + " Type your answer, and press Enter.", last[1], "", "The answer is " + last[1] + ". " + spell_out(last[1]), true);
+}
+
+void do_story(int n) {
+	keep("last.story", n);
+	bool listen = true;
+	hush();
+	cristy("Story " + n + ". " + story_title(n) + ".");
+	if (stories_done() == 0) cristy(STORY_KEYS, false);
+	if (!wait_talk()) return;
+	while (true) {
+		if (listen && !read_story(n)) return;
+		Menu m(story_title(n), "What would you like to do?");
+		m.add("Answer the questions", "quiz");
+		m.add("Hear the story again", "again");
+		if (n < int(STORY_DATA.length())) m.add("Go on to the next story, " + story_title(n + 1), "next");
+		m.add("Go back", "");
+		string x = m.run();
+		if (x == "") return;
+		listen = true;
+		if (x == "next") {
+			n++;
+			keep("last.story", n);
+			cristy("Story " + n + ". " + story_title(n) + ".");
+			if (!wait_talk()) return;
+		} else if (x == "quiz") {
+			listen = false;
+			Quiz q;
+			story_quiz(q, n);
+			if (q.left && q.asked < QUIZ_SIZE) {
+				read_out("You left the questions.");
+				continue;
+			}
+			keep_best("story." + n, q.right + 1);
+			save_progress();
+			sfx(q.right == QUIZ_SIZE ? "new_best" : "saved");
+			cristy("You got " + q.right + " of 5 right. " + (q.right == QUIZ_SIZE ? "You are a wonderful listener!" : (q.right >= 3 ? "Good listening." : "You can hear the story again, and try once more.")));
+		}
+	}
+}
+
+void stories_menu() {
+	int at = saved("last.story");
+	while (true) {
+		Menu m("Story Time", "Story Time. " + STORY_DATA.length() + " little stories to hear, with 5 questions after each one. You finished " + stories_done() + ". The first stories are the shortest.");
+		for (int i = 1; i <= int(STORY_DATA.length()); i++) {
+			int s = saved("story." + i);
+			m.add(i + ". " + story_title(i) + (s == 0 ? "" : ". Finished, " + (s - 1) + " of 5 right"), "" + i);
+		}
+		m.add("Go back", "");
+		if (at > 0) m.focus = at - 1;
+		string x = m.run();
+		if (x == "") {
+			save_progress();
+			return;
+		}
+		do_story(parse_int(x));
+		at = saved("last.story");
+	}
+}

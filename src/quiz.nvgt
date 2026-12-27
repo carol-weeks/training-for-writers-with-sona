@@ -52,7 +52,7 @@ class Quiz {
 	}
 
 	// The learner types it from memory. Two tries.
-	void typed(const string&in question, const string&in want, const string&in hint, const string&in truth) {
+	void typed(const string&in question, const string&in want, const string&in hint, const string&in truth, bool loose = false) {
 		if (left) return;
 		string q = number() + question;
 		string again = question;
@@ -64,13 +64,13 @@ class Quiz {
 				if (!g_ask_cancelled) break;
 				if (leaving()) return;
 			}
-			if (got == want) {
+			if (got == want || (loose && plain_answer(got) == plain_answer(want))) {
 				answer(true, "");
 				return;
 			}
 			if (turn == 1) {
 				sfx("miss");
-				again = "Almost. " + difference(got, want) + " " + hint + " Try once more. " + question;
+				again = loose ? "Not quite. Try once more. " + question : "Almost. " + difference(got, want) + " " + hint + " Try once more. " + question;
 			}
 		}
 		answer(false, truth);
