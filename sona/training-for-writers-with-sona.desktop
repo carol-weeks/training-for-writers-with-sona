@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Training For Writers
+GenericName=Typing and Writing Lessons
+Comment=The training guide of Story Shelf: talking lessons in typing, spelling and writing, with stories, poems, songs and short novels, read by Charlotte and James
+Exec=training-for-writers-with-sona
+Icon=input-keyboard
+Terminal=false
+Categories=Education;
+Keywords=writing;writers;typing;keyboard;spelling;sentences;punctuation;grammar;lessons;quiz;school;accessible;talking;

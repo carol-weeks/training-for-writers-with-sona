@@ -1,0 +1,487 @@
+// Training For Writers: learners, their settings and their progress. Each
+// learner has a folder. From Words with Cristy & Marshall.
+// Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
+
+class Learner {
+	string name;
+	string pin;      // a check of the PIN, "" when there is none
+	string folder() { return g_root + "/learners/" + safe_name(name); }
+}
+
+string g_root;
+Learner@[] g_learners;
+Learner@ g_learner = null;
+dictionary g_progress;
+
+string safe_name(const string&in n) {
+	string s = "";
+	for (uint i = 0; i < n.length(); i++) {
+		string c = n.substr(i, 1);
+		if (is_letter(c) || is_digit(c) || c == "-") s += c;
+		else if (c == " " || c == "_") s += "_";
+	}
+	return s.empty() ? "learner" : s;
+}
+
+string pin_check(const string&in name, const string&in pin) { return string_hash_sha256("training-for-writers-with-sona:" + name.lower() + ":" + pin); }
+
+void write_safely(const string&in path, const string&in text) {
+	file_put_contents(path + ".new", text);
+	if (file_exists(path)) file_delete(path);
+	file_move(path + ".new", path);
+}
+
+// If the computer stopped in the middle of saving, the new file is used.
+string read_safely(const string&in path) {
+	if (file_exists(path)) return file_get_contents(path);
+	if (file_exists(path + ".new")) return file_get_contents(path + ".new");
+	return "";
+}
+
+void load_learners() {
+	g_learners.resize(0);
+	string[]@ lines = read_safely(g_root + "/learners.txt").split("\n");
+	for (uint i = 0; i < lines.length(); i++) {
+		string[]@ f = lines[i].split("\t");
+		if (f[0].trim_whitespace().empty()) continue;
+		Learner l;
+		l.name = f[0].trim_whitespace();
+		if (f.length() > 1) l.pin = f[1].trim_whitespace();
+		g_learners.insert_last(l);
+	}
+}
+
+void save_learners() {
+	string s = "";
+	for (uint i = 0; i < g_learners.length(); i++) s += g_learners[i].name + "\t" + g_learners[i].pin + "\n";
+	write_safely(g_root + "/learners.txt", s);
+}
+
+Learner@ find_learner(const string&in name) {
+	for (uint i = 0; i < g_learners.length(); i++) if (safe_name(g_learners[i].name).lower() == safe_name(name).lower()) return g_learners[i];
+	return null;
+}
+
+// ---- Progress ----
+
+int saved(const string&in key) {
+	if (!g_progress.exists(key)) return 0;
+	int v = 0;
+	g_progress.get(key, v);
+	return v;
+}
+
+bool g_unsaved = false;
+uint64 g_saved_at = 0;
+
+void keep(const string&in key, int v) {
+	g_progress.set(key, v);
+	g_unsaved = true;
+}
+
+// Every 30 seconds, in case the computer stops suddenly.
+void autosave() {
+	if (!g_unsaved || ticks() - g_saved_at < 30000) return;
+	save_progress();
+}
+
+void keep_best(const string&in key, int v) { if (v > saved(key)) keep(key, v); }
+
+void load_progress() {
+	g_progress.delete_all();
+	string[]@ lines = read_safely(g_learner.folder() + "/progress.txt").split("\n");
+	for (uint i = 0; i < lines.length(); i++) {
+		int eq = lines[i].find("=");
+		if (eq > 0) g_progress.set(lines[i].substr(0, eq), parse_int(lines[i].substr(eq + 1)));
+	}
+}
+
+void save_progress() {
+	if (@g_learner == null) return;
+	write_safely(g_learner.folder() + "/progress.txt", progress_text());
+	g_unsaved = false;
+	g_saved_at = ticks();
+}
+
+// "quiz.simple.12" holds the best quiz score plus 1, so 0 means not done.
+bool lesson_done(const string&in id, int n) { return saved("quiz." + id + "." + n) > 0; }
+
+int lessons_done(Course@ c) {
+	int d = 0;
+	for (int i = 1; i <= c.lessons; i++) if (lesson_done(c.id, i)) d++;
+	return d;
+}
+
+int all_done() {
+	int d = 0;
+	for (uint i = 0; i < g_courses.length(); i++) d += lessons_done(g_courses[i]);
+	return d;
+}
+
+// The best grade of a finished lesson. Lessons from before there were grades
+// get one from their saved quiz and typing.
+int lesson_grade(const string&in id, int n) {
+	string key = id + "." + n;
+	int g = saved("grade." + key);
+	return g > 0 ? g : make_grade(saved("accuracy." + key), saved("quiz." + key) - 1);
+}
+
+// The average of the finished lessons. Lessons not done yet take nothing away.
+int course_grade(Course@ c) {
+	int d = 0, sum = 0;
+	for (int i = 1; i <= c.lessons; i++) if (lesson_done(c.id, i)) {
+		d++;
+		sum += lesson_grade(c.id, i);
+	}
+	return d == 0 ? 0 : (sum + d / 2) / d;
+}
+
+// The first lesson that is not done, or 0 when the course is finished.
+int next_lesson(Course@ c) {
+	for (int i = 1; i <= c.lessons; i++) if (!lesson_done(c.id, i)) return i;
+	return 0;
+}
+
+// ---- Settings (kept in the progress file) ----
+
+void load_settings() {
+	g_voices_on = saved("set.reader") == 0;
+	g_reader = saved("set.voice") == 1 ? MARSHALL : CRISTY;
+	int s = saved("set.speed");
+	g_voice_speed = s == 0 ? 100 : s;
+	g_echo_keys = saved("set.noecho") == 0;
+	g_next_word = saved("set.nonext") == 0;
+	g_explain = saved("set.noexplain") == 0;
+	g_sounds_on = saved("set.nosounds") == 0;
+	g_timed = saved("set.timed") == 1;
+	g_volume = saved("set.volume");
+	if (g_volume < -30 || g_volume > 0) g_volume = 0;
+	sound_master_volume = float(g_volume);
+}
+
+void save_settings() {
+	keep("set.reader", g_voices_on ? 0 : 1);
+	keep("set.voice", g_reader == MARSHALL ? 1 : 0);
+	keep("set.speed", g_voice_speed);
+	keep("set.noecho", g_echo_keys ? 0 : 1);
+	keep("set.nonext", g_next_word ? 0 : 1);
+	keep("set.noexplain", g_explain ? 0 : 1);
+	keep("set.nosounds", g_sounds_on ? 0 : 1);
+	keep("set.timed", g_timed ? 1 : 0);
+	keep("set.volume", g_volume);
+	sound_master_volume = float(g_volume);
+	save_progress();
+}
+
+// ---- Signing in ----
+
+const string GUEST = "Guest";
+const int MOST_LEARNERS = 50;
+
+bool is_guest() { return @g_learner != null && g_learner.name == GUEST; }
+
+// "Stay signed in" keeps the name in a file, for this computer only.
+string stay_name() { return read_safely(g_root + "/stay.txt").trim_whitespace(); }
+void set_stay(const string&in name) { write_safely(g_root + "/stay.txt", name); }
+
+void use_learner(Learner@ l) {
+	@g_learner = l;
+	if (!directory_exists(g_root + "/learners")) directory_create(g_root + "/learners");
+	if (!directory_exists(l.folder())) directory_create(l.folder());
+	file_put_contents(g_root + "/last.txt", l.name);
+	load_progress();
+	g_unsaved = false;
+	load_settings();
+	sfx("sign_in");
+}
+
+string new_password(const string&in name) {
+	string p = ask_text("Type a password of 4 or more letters or numbers, and press Enter. It is not spoken.", 0, true);
+	if (p.length() < 4) {
+		read_out("No password was saved.");
+		return "";
+	}
+	if (ask_text("Type the same password again.", 0, true) != p) {
+		read_out("They were not the same, so no password was saved. You can add one later.");
+		return "";
+	}
+	sfx("saved");
+	return pin_check(name, p);
+}
+
+// Asks for a name that is free, or "".
+string ask_new_name() {
+	if (int(g_learners.length()) >= MOST_LEARNERS) {
+		read_out("There are already " + MOST_LEARNERS + " people on this computer.");
+		return "";
+	}
+	string name = ask_text("Type your name, and press Enter.").trim_whitespace();
+	if (name.empty()) return "";
+	if (name.length() > 30) name = name.substr(0, 30).trim_whitespace();
+	if (@find_learner(name) != null || safe_name(name).lower() == GUEST.lower()) {
+		read_out("The name " + name + " is already used here. Choose it from the list, or type another name.");
+		return "";
+	}
+	return name;
+}
+
+Learner@ add_learner(const string&in name) {
+	Learner l;
+	l.name = name;
+	g_learners.insert_last(l);
+	return l;
+}
+
+Learner@ new_learner() {
+	string name = ask_new_name();
+	if (name.empty()) return null;
+	string pin = "";
+	if (ask_yes("Hello, " + name + "! Would you like a password, so that only you can sign in with this name?")) pin = new_password(name);
+	Learner@ l = add_learner(name);
+	l.pin = pin;
+	save_learners();
+	return l;
+}
+
+bool right_pin(Learner@ l) {
+	if (l.pin.empty()) return true;
+	for (int i = 0; i < 3; i++) {
+		string p = ask_text(i == 0 ? "Type the password for " + l.name + ", and press Enter. It is not spoken." : "That password is not right. Try again.", 0, true);
+		if (g_ask_cancelled) return false;
+		if (pin_check(l.name, p) == l.pin) return true;
+		sfx("wrong");
+	}
+	read_out("That password is not right.");
+	return false;
+}
+
+// ---- Backup codes: a learner's whole progress as one long line of text ----
+
+const string CODE_TAG = "TFWS";
+
+string progress_text() {
+	string[]@ keys = g_progress.get_keys();
+	keys.sort_ascending();
+	string s = "";
+	for (uint i = 0; i < keys.length(); i++) s += keys[i] + "=" + saved(keys[i]) + "\n";
+	return s;
+}
+
+string backup_code() {
+	string all = "name=" + g_learner.name + "\n" + progress_text();
+	return CODE_TAG + "-" + string_hash_sha256(all).substr(0, 16) + "-" + string_base64_encode(all);
+}
+
+// The lines inside a code, or "" when it is not whole. E-mail can fold a long
+// line, so spaces and new lines do not matter.
+string read_code(const string&in pasted) {
+	string code = pasted.replace("\r", "").replace("\n", "").replace("\t", "").replace(" ", "");
+	int head = CODE_TAG.length() + 18;
+	if (int(code.length()) <= head || code.length() > 2000000 || code.substr(0, CODE_TAG.length() + 1) != CODE_TAG + "-" || code.substr(head - 1, 1) != "-") return "";
+	string all = string_base64_decode(code.substr(head));
+	if (string_hash_sha256(all).substr(0, 16) != code.substr(CODE_TAG.length() + 1, 16) || all.find("name=") != 0) return "";
+	return all;
+}
+
+string code_name(const string&in all) {
+	string n = all.substr(5, all.find("\n") - 5).trim_whitespace();
+	return n.length() > 30 ? n.substr(0, 30) : n;
+}
+
+// Puts the backup and the present progress together. The better score is kept,
+// so nothing is ever lost.
+void add_backup(const string&in all) {
+	string[]@ lines = all.split("\n");
+	for (uint i = 1; i < lines.length(); i++) {
+		int eq = lines[i].find("=");
+		if (eq <= 0) continue;
+		string key = lines[i].substr(0, eq);
+		int v = parse_int(lines[i].substr(eq + 1));
+		bool choice = key.find("set.") == 0 || key.find("last.") == 0 || key.find("typing.") == 0 || key.find("place.") == 0;
+		if (choice) {
+			if (!g_progress.exists(key)) keep(key, v);
+		} else keep_best(key, v);
+	}
+	save_progress();
+	load_settings();
+}
+
+string pasted_code() {
+	string all = read_code(clipboard_get_text());
+	if (all.empty()) read_out("There is no whole backup code on the clipboard. Copy all of the code first, from its first letter to its last, and then choose this again. Nothing has changed.");
+	return all;
+}
+
+// ---- The screens ----
+
+// Returns false to quit.
+bool sign_in(bool at_start = false) {
+	load_learners();
+	string asked = at_start ? g_asked_learner : "";
+	if (asked.length() > 30) asked = asked.substr(0, 30).trim_whitespace();
+	if (safe_name(asked).lower() == GUEST.lower() || safe_name(asked) == "learner") asked = "";
+	if (!asked.empty()) {
+		// Signed in to Story Shelf already: the same person goes on here.
+		Learner@ l = find_learner(partner_name(asked));
+		if (@l == null && g_learners.length() == 0) {
+			@l = add_learner(asked);
+			save_learners();
+		}
+		if (@l != null && right_pin(l)) {
+			use_learner(l);
+			keep_partner(asked, l.name);
+			return true;
+		}
+		if (@l != null) asked = "";
+	} else if (at_start) {
+		Learner@ l = stay_name().empty() ? null : find_learner(stay_name());
+		if (@l != null) {
+			use_learner(l);
+			return true;
+		}
+	}
+	while (true) {
+		g_title = "Sign in";
+		string last = read_safely(g_root + "/last.txt").trim_whitespace();
+		Menu m("Sign in", g_learners.length() == 0 ? "Sign in. When you sign in with your name, your progress is saved for you." + HOW : "Sign in. Choose your name." + HOW);
+		for (uint i = 0; i < g_learners.length(); i++) {
+			m.add(g_learners[i].name + (g_learners[i].pin.empty() ? "" : ", with a password"), "" + i);
+			if (g_learners[i].name == last) m.focus = i;
+		}
+		if (!asked.empty() && int(g_learners.length()) < MOST_LEARNERS) {
+			m.add("I am new here: sign in as " + asked + ", my name in Story Shelf", "asked");
+			m.focus = g_learners.length();
+		}
+		m.add("Make a new sign-in", "new");
+		m.add("Play as a guest, without a name", "guest");
+		m.add("Bring back my progress from a backup code", "code");
+		m.add("Quit", "quit");
+		string c = m.run();
+		if (c == "quit" || c == "") {
+			if (c == "quit" || ask_yes("Quit " + APP_NAME + "?")) return false;
+			continue;
+		}
+		Learner@ l;
+		if (c == "asked") {
+			@l = add_learner(asked);
+			save_learners();
+		} else if (c == "new") @l = new_learner();
+		else if (c == "guest") {
+			Learner g;
+			g.name = GUEST;
+			@l = g;
+		} else if (c == "code") {
+			string all = pasted_code();
+			if (all.empty()) continue;
+			string name = code_name(all);
+			Learner@ here = find_learner(name);
+			if (name.empty() || safe_name(name).lower() == GUEST.lower()) {
+				name = ask_new_name();
+				if (name.empty()) continue;
+				@here = null;
+			}
+			if (@here != null) {
+				if (!ask_yes("This code is from " + name + ", who is already on this computer. Put the two together? The best scores are kept.") || !right_pin(here)) continue;
+				@l = here;
+			} else {
+				@l = add_learner(name);
+				save_learners();
+			}
+			use_learner(l);
+			add_backup(all);
+			read_out("The progress of " + name + " is back.");
+			wait_talk();
+			return true;
+		} else {
+			@l = g_learners[parse_int(c)];
+			if (!right_pin(l)) continue;
+		}
+		if (@l == null) continue;
+		use_learner(l);
+		if (!asked.empty() && !is_guest()) keep_partner(asked, l.name);
+		return true;
+	}
+	return false;
+}
+
+// A guest gets a name, and what the guest has done goes along.
+void guest_to_learner() {
+	string name = ask_new_name();
+	if (name.empty()) return;
+	string pin = "";
+	if (ask_yes("Hello, " + name + "! Would you like a password, so that only you can sign in with this name?")) pin = new_password(name);
+	string all = "name=" + name + "\n" + progress_text();
+	// The guest starts again from the beginning.
+	g_progress.delete_all();
+	save_progress();
+	Learner@ l = add_learner(name);
+	l.pin = pin;
+	save_learners();
+	use_learner(l);
+	add_backup(all);
+	read_out("You are signed in as " + name + ". Everything you did as a guest is saved with your name.");
+}
+
+// Returns true when the learner signed out.
+bool learner_menu() {
+	string at = "";
+	while (true) {
+		bool guest = is_guest();
+		bool stay = !guest && stay_name() == g_learner.name;
+		Menu m("Sign in and save progress", at.empty() ? (guest ? "You are a guest. Your progress is saved on this computer, but anyone who plays as a guest can change it. Sign in with a name to keep it for yourself." : "Sign in and save progress. You are signed in as " + g_learner.name + ". " + plural(all_done(), "lesson") + " finished. Your progress is saved by itself.") : "Sign in and save progress.");
+		if (guest) m.add("Sign in with a new name, and keep my progress", "name");
+		m.add("Save my progress now", "save");
+		m.add(guest ? "Sign in as someone else" : "Sign out, or switch to someone else", "out");
+		if (!guest) {
+			m.add("Stay signed in when the program opens: " + (stay ? "on" : "off"), "stay");
+			m.add(g_learner.pin.empty() ? "Add a password" : "Change my password", "pin");
+			if (!g_learner.pin.empty()) m.add("Remove my password", "nopin");
+		}
+		m.add("Copy a backup code of my progress", "copy");
+		m.add("Bring back progress from a backup code", "restore");
+		m.add("Go back", "");
+		m.focus_id(at);
+		string c = m.run();
+		if (c == "") return false;
+		at = c;
+		if (c == "name") {
+			guest_to_learner();
+			at = "";
+		} else if (c == "save") {
+			save_progress();
+			bool ok = read_safely(g_learner.folder() + "/progress.txt") == progress_text();
+			sfx(ok ? "saved" : "wrong");
+			read_out(ok ? "Your progress is saved." : "Your progress could not be saved. Is the disk full?");
+		} else if (c == "out") {
+			save_progress();
+			if (stay) set_stay("");
+			@g_learner = null;
+			return true;
+		} else if (c == "stay") {
+			if (stay) set_stay("");
+			else {
+				if (!g_learner.pin.empty() && !ask_yes("Then nobody is asked for your password on this computer until you sign out. Stay signed in?")) continue;
+				set_stay(g_learner.name);
+			}
+			sfx("saved");
+		} else if (c == "copy") {
+			if (!clipboard_set_text(backup_code())) read_out("The backup code could not be copied.");
+			else read_out("Your backup code is copied. It is one long line that holds all your progress, but not your password. Paste it into a note or an e-mail to yourself now, before you close this program. On another computer, copy the code, and choose, bring back progress from a backup code.");
+		} else if (c == "restore") {
+			string all = pasted_code();
+			if (all.empty() || !ask_yes("The backup code is good. It is from " + code_name(all) + ". Add it to your progress? The best scores are kept, and nothing is lost.")) continue;
+			add_backup(all);
+			sfx("saved");
+			read_out("The backup is added, and saved. You have finished " + plural(all_done(), "lesson") + ".");
+		} else {
+			if (!right_pin(g_learner)) continue;
+			string p = c == "pin" ? new_password(g_learner.name) : "";
+			if (c == "nopin" || !p.empty()) {
+				g_learner.pin = p;
+				save_learners();
+				read_out(c == "nopin" ? "Your password is removed." : "Your password is saved.");
+			}
+		}
+	}
+	return false;
+}

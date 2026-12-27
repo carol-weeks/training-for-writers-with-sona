@@ -1,0 +1,156 @@
+// Checks every lesson without a window: the marks are where the lesson says,
+// every character can be typed and named, and the quizzes can be made.
+// Run: nvgt tests/test_lessons.nvgt REPORT_FILE   (exit code 0 when all is well)
+#include "../src/app.nvgt"
+
+int bad = 0;
+int checks = 0;
+string report = "";
+
+void check(bool ok, const string&in what) {
+	checks++;
+	if (ok) return;
+	bad++;
+	if (bad < 30) report += "BAD: " + what + "\n";
+}
+
+string sign(const string&in name) {
+	string[] names = {"period", "comma", "question mark", "exclamation point", "semicolon", "colon", "apostrophe", "hyphen", "opening quotation mark", "closing quotation mark", "left parenthesis", "right parenthesis"};
+	string signs = ".,?!;:'-\"\"()";
+	int at = names.find(name);
+	return at < 0 ? "none" : signs.substr(at, 1);
+}
+
+void check_line(const string&in t) {
+	check(t.length() > 0 && t == t.trim_whitespace(), "empty or spaces: " + t);
+	for (uint i = 0; i < t.length(); i++) {
+		string c = t.substr(i, 1);
+		check(c >= " " && c <= "~", "cannot type: " + t);
+		check(file_exists("../sounds/keys_cristy/k" + character_to_ascii(c) + ".wav") && file_exists("../sounds/keys_marshall/k" + character_to_ascii(c) + ".wav"), "no recording: " + c);
+	}
+	string[]@ w = t.split(" ");
+	for (uint i = 0; i < w.length(); i++) check(!say_word(w[i]).empty(), "cannot say: " + t);
+}
+
+void main() {
+	int lessons = 0;
+	for (uint c = 0; c < g_courses.length(); c++) {
+		Course@ k = g_courses[c];
+		for (int n = 1; n <= k.lessons; n++) {
+			lessons++;
+			check(!lesson_title(k, n).empty(), "title " + k.id + n);
+			if (!k.sentences()) continue;
+			check(!sentence_tip(k.id, n).empty(), "tip " + k.id + n);
+			for (int i = 0; i < 2; i++) {
+				Sentence@ s = lesson_sentence(k.id, n, i);
+				check_line(s.text);
+				int marks = 0;
+				for (uint j = 0; j < s.text.length(); j++) {
+					string ch = s.text.substr(j, 1);
+					if (!is_letter(ch) && !is_digit(ch) && ch != " ") marks++;
+				}
+				check(marks == int(s.marks.length()), "number of marks: " + s.text);
+				for (uint j = 0; j < s.marks.length(); j++) {
+					Mark@ m = s.marks[j];
+					check(s.text.substr(m.at, 1) == sign(m.name), "mark " + m.name + ": " + s.text);
+					check(!m.where.empty() && !m.why.empty(), "no place or reason: " + s.text);
+				}
+				check(pick_mark(s) !is null, "no mark to ask about");
+			}
+		}
+	}
+	check(lessons == 1100, "1100 lessons, found " + lessons);
+	for (uint i = 0; i < KEYBOARD_DATA.length(); i++) {
+		string[]@ f = KEYBOARD_DATA[i].split("\t");
+		check(f.length() >= 9, "drills in keyboard lesson " + (i + 1));
+		check(f[3] == "k" || f[3] == "w", "kind of keyboard lesson " + (i + 1));
+		for (uint j = 4; j < f.length(); j++) check_line(f[j]);
+	}
+	for (uint i = 0; i < SPELLING_DATA.length(); i++) {
+		string[]@ f = SPELLING_DATA[i].split("\t");
+		check(f.length() == 12, "10 words in spelling lesson " + (i + 1));
+		for (uint j = 2; j < f.length(); j++) {
+			string w = f[j].split("|")[0];
+			check_line(w);
+			for (int way = 0; way < 3; way++) check(misspell(w, way) != w, "wrong spelling of " + w);
+		}
+	}
+	Shelf@[] shelves = {g_stories, g_poems, g_songs, g_novels, g_shorts};
+	int[] sizes = {100, 35, 25, 71, 10};
+	for (uint x = 0; x < shelves.length(); x++) {
+		Shelf@ h = shelves[x];
+		check(h.count() == sizes[x] && h.before(h.groups.length()) == h.count() && h.sizes.length() == h.groups.length() && h.order.length() == h.groups.length() && h.about.length() == h.groups.length(), "size of " + h.name);
+		for (int n = 1; n <= h.count(); n++) {
+			Piece@ p = h.piece(n);
+			check(p.questions.length() == 5 && !p.title.empty() && p.lines.length() >= 2, h.id + " " + n);
+			for (int i = 0; i < 4; i++) check(p.questions[i].split("|").length() == 4, "question of " + h.id + " " + n);
+			check_line(p.questions[4].split("|")[1]);
+			string[]@ l = lines_to_type(p);
+			check(l.length() > 0, "typing " + h.id);
+			for (uint i = 0; i < l.length(); i++) check_line(l[i]);
+		}
+	}
+	check(g_stories.full_name(41) == "Medium story 1. " + g_stories.title(41) + "." && g_stories.group(100) == 4 && g_stories.place(100) == 20, "names of stories");
+	check(g_novels.full_name(9) == "The Last Post to Halden. Chapter 1. Nine Letters.", "names of novels");
+	check(g_novels.group(16) == 1 && g_novels.group(17) == 2 && g_novels.place(17) == 1 && g_novels.place(60) == 6 && g_novels.groups[g_novels.order[0]] == "Dot Comes Home" && g_novels.next_name(8) == "" && g_novels.next_name(7) == "Lantern Night", "order of novels");
+	// New poems and songs came in later: the old ones keep their numbers.
+	for (uint x = 1; x < 3; x++) {
+		Shelf@ h = shelves[x];
+		for (int i = 1; i <= h.count(); i++) check(h.find(i) > 0 && h.number(h.find(i)) == i, h.id + " number " + i);
+	}
+	check(g_poems.title(g_poems.find(6)) == "Bed in Summer" && g_poems.title(g_poems.find(25)) == "A Certain Slant of Light" && g_songs.title(g_songs.find(4)) == "Take Me Out to the Ball Game" && g_songs.key(g_songs.find(15)) == "song.15", "old numbers");
+	check(g_poems.full_name(6) == "Very easy poem 6. Who Has Seen the Wind?" && g_poems.key(6) == "poem.26", "new poem: " + g_poems.full_name(6) + " " + g_poems.key(6));
+	check(story_answer("twenty-two", "22") && story_answer("nineteen", "19") && story_answer("22", "22"), "numbers typed as words");
+	check(spoken("[Chorus]") == "Chorus." && spoken("one / two -- three") == "one two, three", "spoken lines");
+	check(keyboard_text("“It’s café”… 你") == "\"It's cafe\"... ", "keyboard text");
+	check(with_blank("The moon rose, slowly", "rose") == "The moon blank, slowly", "blank");
+	Work w;
+	w.kind = "story";
+	w.texts = {"Mr. Hill walked to the old mill. \"Is anyone here?\" he asked the wind.\n\nNobody answered him that night."};
+	w.names = {""};
+	check(work_lines(w, 0).length() >= 3 && work_lines(w, 0)[0] == "Mr. Hill walked to the old mill.", "sentences of a work: " + work_lines(w, 0)[0]);
+	Learner me;
+	me.name = "Test Er";
+	@g_learner = me;
+	keep("quiz.simple.3", 6);
+	keep("set.speed", 125);
+	string code = backup_code();
+	string back = read_code(code.substr(0, 40) + "\n" + code.substr(40) + " \r\n");
+	check(!back.empty() && code_name(back) == "Test Er", "backup code");
+	check(read_code(code.substr(0, code.length() - 5)).empty() && read_code("hello").empty() && read_code("").empty() && read_code("TFWS-0000000000000000-AAAA").empty(), "broken backup codes");
+	keep("quiz.simple.3", 4);
+	keep("quiz.simple.4", 5);
+	keep("set.speed", 80);
+	string[]@ lines = back.split("\n");
+	check(lines.find("quiz.simple.3=6") > 0, "what is in the code");
+	@g_learner = null;
+	check(plain_answer("The Rabbit") == plain_answer("rabbit") && plain_answer("9") == plain_answer("nine") && plain_answer("apple") == plain_answer("apples") && plain_answer("cat") != plain_answer("dog"), "typed story answers");
+	check(story_answer("a grain of sand", "sand") && story_answer("30", "thirty") && !story_answer("a grain of salt", "sand") && !story_answer("", "sand"), "longer story answers");
+	check(difference("The cat sat", "The cat sat.").find("missing at the end") >= 0, "difference 1");
+	check(difference("the cat sat.", "The cat sat.").find("letters are right") >= 0, "difference 2");
+	check(finger_for("f") == "left first finger" && finger_for("P") == "right little finger" && finger_for("?") == "right little finger", "fingers");
+	check(key_help("A").find("right shift") >= 0 && key_help("?").find("left shift") >= 0, "shift side");
+	check(an("apostrophe") == "an apostrophe" && an("comma") == "a comma", "a and an");
+	// Grades: one hard letter counts once, skipped letters are not right, and time does not matter.
+	Result g;
+	check(g.accuracy() == 0, "nothing typed is not 100 percent");
+	g.good = 100; g.wrong = 9; g.slips = 1;
+	check(g.accuracy() == 99, "one hard letter counts once");
+	int fair = g.accuracy();
+	g.time = 3600000;
+	check(g.accuracy() == fair, "time is not part of the grade");
+	g.skip(100);
+	check(g.accuracy() == 49, "skipped letters");
+	check(make_grade(100, 5) == 100 && make_grade(0, 0) == 0 && make_grade(90, 4) == 85, "half and half");
+	check(grade_letter(90) == "A" && grade_letter(89) == "B" && grade_letter(79) == "C" && grade_letter(60) == "D" && grade_letter(59) == "", "grade letters");
+	g_progress.delete_all();
+	Course@ gc = course("simple");
+	keep("quiz.simple.1", 6); keep("accuracy.simple.1", 100);
+	check(lesson_grade("simple", 1) == 100 && course_grade(gc) == 100, "a lesson from before there were grades");
+	keep("quiz.simple.2", 4); keep("grade.simple.2", 80);
+	check(course_grade(gc) == 90, "the average of finished lessons only");
+	check(time_text(59000) == "59 seconds" && time_text(61000) == "1 minute and 1 second" && time_text(120000) == "2 minutes", "time in words");
+	report += checks + " checks, " + bad + " bad\n";
+	file_put_contents(ARGS.length() > 0 ? ARGS[ARGS.length() - 1] : "/tmp/typing_test.txt", report);
+	exit(bad == 0 ? 0 : 1);
+}

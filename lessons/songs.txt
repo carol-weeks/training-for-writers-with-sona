@@ -1,0 +1,291 @@
+# Row, Row, Row Your Boat|A traditional round, 1852
+Row, row, row your boat,
+Gently down the stream.
+Merrily, merrily, merrily, merrily,
+Life is but a dream.
+? What do you row?|A boat|A car|A bike
+? Where does the boat go?|Down the stream|Up a hill|Across the street
+? How do you row?|Gently|Loudly|Sadly
+? How does the song feel?|Merry|Angry|Afraid
+! Life is but a what?|dream
+# Twinkle, Twinkle, Little Star|Words by Jane Taylor, 1806
+Twinkle, twinkle, little star,
+How I wonder what you are!
+Up above the world so high,
+Like a diamond in the sky.
+
+When the blazing sun is gone,
+When he nothing shines upon,
+Then you show your little light,
+Twinkle, twinkle, all the night.
+? What does the star do?|It twinkles|It sings|It falls
+? Where is the star?|High in the sky|In a tree|On the ground
+? When does the star show its light?|When the sun is gone|At noon|When it rains
+? What does the singer wonder?|What the star is|Who took the star|How old the star is
+! The star is like a what in the sky?|diamond
+# Mary's Lamb|Words by Sarah J. Hale, 1830
+Mary had a little lamb,
+Its fleece was white as snow,
+And every where that Mary went
+The lamb was sure to go;
+
+He followed her to school one day--
+That was against the rule,
+It made the children laugh and play,
+To see a lamb at school.
+? What pet does Mary have?|A lamb|A dog|A cat
+? What color is its fleece?|White|Black|Brown
+? Where did the lamb go one day?|To school|To the store|To the sea
+? What did the children do?|They laughed and played|They cried|They went home
+! The fleece was white as what?|snow
+# Take Me Out to the Ball Game|Words by Jack Norworth, 1908
+[Chorus]
+Take me out to the ball game,
+Take me out with the crowd.
+Buy me some peanuts and Cracker Jack,
+I don't care if I never get back,
+Let me root, root, root for the home team,
+If they don't win it's a shame.
+For it's one, two, three strikes, you're out,
+At the old ball game.
+? Where does the singer want to go?|To a ball game|To the circus|To the beach
+? What does the singer want to eat?|Peanuts and Cracker Jack|Pizza and ice cream|Apples and cheese
+? What does "root for the home team" mean?|Cheer for them|Plant a tree for them|Play against them
+? What does "I don't care if I never get back" tell you?|The singer is having a great time|The singer is lost|The singer does not like home
+! How many strikes, and you are out? Type the word.|three
+# Jingle Bells|James Pierpont, 1857
+Dashing through the snow
+In a one-horse open sleigh,
+O'er the fields we go,
+Laughing all the way;
+Bells on bobtail ring,
+Making spirits bright;
+What fun it is to ride and sing
+A sleighing song tonight!
+
+[Chorus]
+Jingle bells, jingle bells,
+Jingle all the way!
+Oh, what fun it is to ride
+In a one-horse open sleigh!
+? What are they riding in?|A sleigh|A train|A wagon with four horses
+? What is a bobtail?|A horse with a short tail|A kind of bell|A little dog
+? What does "making spirits bright" mean?|Making people happy|Lighting the candles|Shining the bells
+? What time of day is it?|Night|Early morning|Noon
+! What pulls the sleigh?|horse
+# My Bonnie Lies Over the Ocean|A traditional song
+My bonnie lies over the ocean,
+My bonnie lies over the sea,
+My bonnie lies over the ocean,
+Oh, bring back my bonnie to me.
+
+[Chorus]
+Bring back, bring back,
+Bring back my bonnie to me, to me.
+Bring back, bring back,
+Oh, bring back my bonnie to me.
+? Where is the singer's bonnie?|Across the ocean|In the next room|Up on a mountain
+? Who is a bonnie?|Someone who is dear to the singer|A sea captain|A kind of fish
+? What does the singer want?|For someone to come home|To buy a boat|To learn to swim
+? How does the singer feel?|Lonely|Proud|Angry
+! Type the two words, or one of them: bring what?|back
+# Home on the Range|A cowboy song, collected by John Lomax, 1910
+Oh, give me a home where the buffalo roam,
+Where the deer and the antelope play,
+Where seldom is heard a discouraging word
+And the skies are not cloudy all day.
+
+[Chorus]
+Home, home on the range,
+Where the deer and the antelope play;
+Where seldom is heard a discouraging word
+And the skies are not cloudy all day.
+
+How often at night when the heavens are bright
+With the light from the glittering stars,
+Have I stood here amazed and asked as I gazed
+If their glory exceeds that of ours.
+? What is "the range"?|Open land where animals graze|A stove in the kitchen|A row of high mountains
+? What does "seldom" mean?|Not often|Always|Loudly
+? What amazes the singer at night?|The bright stars|The sound of the coyotes|A distant city
+? What does the song say about how people there talk?|They are mostly kind and hopeful|They argue from morning until night|They never speak
+! What animals roam there? The deer, the antelope, and the what?|buffalo
+# Simple Gifts|Joseph Brackett, a Shaker song, 1848
+'Tis the gift to be simple, 'tis the gift to be free,
+'Tis the gift to come down where we ought to be,
+And when we find ourselves in the place just right,
+'Twill be in the valley of love and delight.
+
+When true simplicity is gained,
+To bow and to bend we shan't be ashamed,
+To turn, turn will be our delight,
+Till by turning, turning we come 'round right.
+? What does "'tis" mean?|It is|It was not|There are
+? What does the song praise?|A simple life|Winning a prize|Expensive presents
+? What movements are in the song?|Bowing, bending and turning|Running, jumping and climbing over walls|Sitting still
+? What does "come down where we ought to be" suggest?|Finding your proper place|Falling out of a tree|Losing an important game
+! It will be in the valley of love and what?|delight
+# Oh My Darling, Clementine|Percy Montrose, 1884
+In a cavern, in a canyon,
+Excavating for a mine,
+Dwelt a miner, forty-niner,
+And his daughter, Clementine.
+
+[Chorus]
+Oh my darling, oh my darling,
+Oh my darling Clementine,
+You are lost and gone forever,
+Dreadful sorry, Clementine.
+
+Light she was, and like a fairy,
+And her shoes were number nine,
+Herring boxes, without topses,
+Sandals were for Clementine.
+
+Drove she ducklings to the water,
+Every morning just at nine,
+Hit her foot against a splinter,
+Fell into the foaming brine.
+? What was Clementine's father?|A miner|A sailor|A shoemaker
+? What is a "forty-niner"?|Someone who looked for gold in 1849|A person who has forty-nine children|A very large shoe
+? What did Clementine wear for sandals?|Boxes that had held fish|Slippers made of gold|Leaves tied with string
+? How did she fall into the water?|She hit her foot on a splinter|A duckling pushed her from behind|The bridge broke under her
+! What did she drive to the water every morning?|ducklings
+# Amazing Grace|John Newton, 1779
+Amazing grace! how sweet the sound,
+That saved a wretch like me!
+I once was lost, but now am found,
+Was blind, but now I see.
+
+'Twas grace that taught my heart to fear,
+And grace my fears relieved;
+How precious did that grace appear
+The hour I first believed!
+
+Through many dangers, toils, and snares,
+I have already come;
+'Tis grace has brought me safe thus far,
+And grace will lead me home.
+? What does "wretch" mean?|A miserable or wicked person|A tool for turning bolts|A singer
+? What do "lost" and "blind" describe here?|The singer's life before faith|An accident that happened on a journey|A dark night
+? What two things did grace do to the singer's heart?|It taught fear, and then took fear away|It broke the heart, and then it left forever|It made the heart proud and strong
+? What are "toils"?|Hard work and struggles|Long and pleasant holidays|Songs
+! Grace will lead me where?|home
+# America the Beautiful|Katharine Lee Bates, 1911
+O beautiful for spacious skies,
+For amber waves of grain,
+For purple mountain majesties
+Above the fruited plain!
+
+America! America!
+God shed His grace on thee,
+And crown thy good with brotherhood
+From sea to shining sea!
+
+O beautiful for heroes proved
+In liberating strife,
+Who more than self their country loved,
+And mercy more than life!
+
+America! America!
+May God thy gold refine
+Till all success be nobleness,
+And every gain divine!
+? What are "amber waves of grain"?|Golden fields that move in the wind|Waves on a lake at sunset|Piles of sand near the shore
+? What does "from sea to shining sea" describe?|The whole width of the country|A voyage around the world in a ship|A single beach
+? What did the heroes love more than themselves?|Their country|Their gold and their fame|Their horses
+? What does the last verse ask for?|That success be joined with goodness|That the country find more gold in its mountains|That the war continue
+! What does the song ask God to crown thy good with?|brotherhood
+# Silent Night|Joseph Mohr, English words by John Freeman Young, 1859
+Silent night, holy night,
+All is calm, all is bright
+Round yon Virgin Mother and Child.
+Holy Infant so tender and mild,
+Sleep in heavenly peace,
+Sleep in heavenly peace.
+
+Silent night, holy night,
+Shepherds quake at the sight,
+Glories stream from heaven afar,
+Heavenly hosts sing Alleluia;
+Christ, the Saviour, is born,
+Christ, the Saviour, is born.
+? What event does the song describe?|The birth of Jesus|A shepherd's wedding day|The end of a long war
+? What does "quake" mean here?|Tremble with awe|Fall asleep in the field|Shout with anger
+? Who are the "heavenly hosts"?|Angels|Innkeepers who open their doors|Kings
+? What kind of song does this sound like?|A lullaby|A marching song for soldiers|A sea song
+! Who quakes at the sight?|shepherds
+# The Star-Spangled Banner|Francis Scott Key, 1814
+O say, can you see, by the dawn's early light,
+What so proudly we hailed at the twilight's last gleaming,
+Whose broad stripes and bright stars, through the perilous fight,
+O'er the ramparts we watched were so gallantly streaming?
+And the rocket's red glare, the bombs bursting in air,
+Gave proof through the night that our flag was still there;
+O say, does that star-spangled banner yet wave
+O'er the land of the free, and the home of the brave?
+
+On that shore dimly seen through the mists of the deep,
+Where the foe's haughty host in dread silence reposes,
+What is that which the breeze, o'er the towering steep,
+As it fitfully blows, now conceals, now discloses?
+Now it catches the gleam of the morning's first beam,
+In full glory reflected now shines on the stream;
+'Tis the star-spangled banner; O long may it wave
+O'er the land of the free, and the home of the brave!
+? What is the singer anxious to learn at dawn?|Whether the flag is still flying|How many soldiers the enemy has lost|When the ship will leave the harbor
+? How could they tell during the night that the flag was there?|The light of the explosions showed it|A guard on the wall called out each hour|The moon was full
+? What are "ramparts"?|The walls of a fort|Small boats that carry soldiers to the shore|Drums
+? What does "now conceals, now discloses" describe?|The wind hiding and then showing the flag|A spy who reveals the plans of the army|The fog lifting from the harbor for good
+! Complete the line: the land of the free, and the home of the what?|brave
+# Battle Hymn of the Republic|Julia Ward Howe, 1862
+Mine eyes have seen the glory of the coming of the Lord:
+He is trampling out the vintage where the grapes of wrath are stored;
+He hath loosed the fateful lightning of His terrible swift sword:
+His truth is marching on.
+
+I have seen Him in the watch-fires of a hundred circling camps,
+They have builded Him an altar in the evening dews and damps;
+I can read His righteous sentence by the dim and flaring lamps:
+His day is marching on.
+
+In the beauty of the lilies Christ was born across the sea,
+With a glory in His bosom that transfigures you and me:
+As He died to make men holy, let us die to make men free,
+While God is marching on.
+? In which war was this song written?|The American Civil War|The First World War in Europe|The American Revolution
+? What do the "grapes of wrath" stand for?|God's stored anger at evil|The food that was given to the hungry soldiers|A ruined harvest on a farm
+? What does the final verse ask of the listener?|To give their lives for the freedom of others|To cross the sea and see where Christ was born|To plant lilies on the graves
+? What does "transfigures" mean?|Changes into something more glorious|Moves from one place to another|Counts with great care
+! What was His terrible swift weapon?|sword
+# Auld Lang Syne|Robert Burns, in Scots, 1788
+Should auld acquaintance be forgot,
+And never brought to mind?
+Should auld acquaintance be forgot,
+And days o' lang syne?
+
+[Chorus]
+For auld lang syne, my dear,
+For auld lang syne,
+We'll tak' a cup o' kindness yet,
+For auld lang syne.
+
+We twa hae run about the braes,
+And pu'd the gowans fine;
+But we've wander'd mony a weary foot,
+Sin' auld lang syne.
+
+We twa hae paidled in the burn,
+Frae mornin' sun till dine;
+But seas between us braid hae roar'd,
+Sin' auld lang syne.
+
+And here's a hand, my trusty frien',
+And gie's a hand o' thine;
+And we'll tak' a right guid willie-waught,
+For auld lang syne.
+? What does "auld lang syne" mean?|Times long past|A new year that is about to begin|Good health and long life
+? How should the opening question be understood?|Old friends should never be forgotten|The singer has truly lost his memory|It is wise to forget the past
+? "We twa hae paidled in the burn" tells us that the friends once did what?|Waded together in a stream|Put out a dangerous fire together|Rowed across a wide sea
+? What has separated the two friends?|Broad seas and long wandering|A quarrel over a cup of silver|A difference in wealth
+! They will take a cup of what?|kindness

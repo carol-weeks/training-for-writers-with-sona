@@ -1,0 +1,387 @@
+// Training For Writers: the reading room. Stories, poems, song
+// lyrics, short novels, and works from Story Shelf. Listen to one, answer
+// five questions about it (four to choose, and one to type), or type it.
+// Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
+
+const string STORY_KEYS = "Space pauses and goes on. Left arrow goes back one sentence, and right arrow goes ahead. F1 starts again. Enter goes to the questions, and Escape goes back.";
+
+string[] LEVEL_NAMES = {"Very easy", "Easy", "Medium", "Hard", "Extremely hard"};
+
+// One thing to read.
+class Piece {
+	string title;
+	string by;         // who wrote it
+	string key;        // where the progress is kept
+	string say;        // said before it is read
+	int who = CRISTY;  // the reader
+	string[] lines;    // two lines of a poem are joined by " / "
+	string[] questions;
+}
+
+// A kind of thing to read, in groups of the same size: levels, or novels.
+class Shelf {
+	string id;
+	string name;
+	string one;
+	string many;
+	string plain;      // more than one
+	string[]@ data;
+	int[] sizes;       // how many in each group
+	int[] order;       // the groups as they are listed
+	string[]@ groups;
+	string[] about;
+	bool novel = false;
+
+	Shelf(const string&in i, const string&in n, const string&in o, const string&in m, string[]@ d, int s, string[]@ g, const string[]&in a) {
+		id = i;
+		name = n;
+		one = o;
+		many = m;
+		plain = o == "story" ? "stories" : (o == "short story" ? "short stories" : o + "s");
+		@data = d;
+		@groups = g;
+		about = a;
+		novel = id == "novel";
+		for (uint x = 0; x < about.length(); x++) {
+			sizes.insert_last(s);
+			order.insert_last(x);
+		}
+	}
+
+	int count() { return data.length(); }
+	// The first one in a group, less one.
+	int before(int g) {
+		int b = 0;
+		for (int i = 0; i < g; i++) b += sizes[i];
+		return b;
+	}
+	int group(int n) {
+		int g = 0;
+		while (g + 1 < int(sizes.length()) && n > before(g + 1)) g++;
+		return g;
+	}
+	int place(int n) { return n - before(group(n)); }
+	// The number a thing had when it came into the program. Progress is kept
+	// under it, so new poems in the middle do not move anything.
+	int number(int n) {
+		string[]@ t = data[n - 1].split("\t")[0].split("|");
+		return t.length() > 2 ? parse_int(t[2]) : n;
+	}
+	int find(int num) {
+		for (int n = 1; n <= count(); n++) if (number(n) == num) return n;
+		return 0;
+	}
+	string key(int n) { return id + "." + number(n); }
+	string title(int n) { return data[n - 1].split("\t")[0].split("|")[0]; }
+	string full_name(int n) {
+		if (novel) return groups[group(n)] + ". Chapter " + place(n) + ". " + title(n) + ".";
+		return groups[group(n)] + " " + one + " " + place(n) + ". " + title(n) + (title(n).substr(title(n).length() - 1) == "?" ? "" : ".");
+	}
+	// What comes after it, or "" at the end. A novel ends with its last chapter.
+	string next_name(int n) {
+		if (n >= count() || (novel && group(n + 1) != group(n))) return "";
+		return (group(n + 1) == group(n) ? "" : "in the " + groups[group(n + 1)] + " level, ") + title(n + 1);
+	}
+
+	int group_done(int g) {
+		int d = 0;
+		for (int i = 1; i <= sizes[g]; i++) if (saved(key(before(g) + i)) > 0) d++;
+		return d;
+	}
+	int done() {
+		int d = 0;
+		for (int i = 0; i < int(groups.length()); i++) d += group_done(i);
+		return d;
+	}
+
+	Piece@ piece(int n) {
+		string[]@ f = data[n - 1].split("\t");
+		string[]@ t = f[0].split("|");
+		Piece p;
+		p.title = t[0];
+		if (t.length() > 1) p.by = t[1];
+		p.key = key(n);
+		p.say = full_name(n) + (p.by.empty() ? "" : " " + p.by + ".");
+		// Charlotte and James take turns: Charlotte reads the odd ones.
+		p.who = n % 2 == 1 ? CRISTY : MARSHALL;
+		p.lines = f[1].split("^");
+		for (uint i = 2; i < f.length(); i++) p.questions.insert_last(f[i]);
+		return p;
+	}
+}
+
+Shelf@ g_stories = Shelf("story", "Story Time", "story", "little stories", STORY_DATA, 20, LEVEL_NAMES, {"tiny stories with short words", "short stories", "longer stories", "long stories, with questions that make you think", "the longest stories, with rich words and deep questions"});
+Shelf@ g_poems = Shelf("poem", "Poems", "poem", "famous poems", POEM_DATA, 7, LEVEL_NAMES, {"short and merry", "poems about play and dreams", "animals, a farm, and snowy woods", "poems with hidden meanings", "deep poems about life"});
+Shelf@ g_songs = Shelf("song", "Song lyrics", "song", "songs that everybody knows", SONG_DATA, 5, LEVEL_NAMES, {"nursery songs", "songs to sing together", "songs of the old days", "songs of faith and country", "songs with history and old words"});
+Shelf@ g_shorts = Shelf("short", "Short stories", "short story", "short stories, longer than the ones in Story Time", SHORT_DATA, 2, LEVEL_NAMES, {"with short words", "for young readers", "about neighbors and friends", "with surprises that make you think", "with rich words and deep questions"});
+Shelf@ g_novels = make_novels();
+
+// The novels have different numbers of chapters, and are listed by level.
+Shelf@ make_novels() {
+	string[] names;
+	Shelf s("novel", "Short novels", "chapter", "", NOVEL_DATA, 0, names, names);
+	for (uint i = 0; i < NOVEL_LIST.length(); i++) {
+		string[]@ f = NOVEL_LIST[i].split("\t");
+		names.insert_last(f[0]);
+		s.about.insert_last(f[1].lower() + ", " + f[2]);
+		s.sizes.insert_last(parse_int(f[3]));
+	}
+	@s.groups = names;
+	for (uint l = 0; l < LEVEL_NAMES.length(); l++)
+		for (uint i = 0; i < NOVEL_LIST.length(); i++) if (NOVEL_LIST[i].split("\t")[1] == LEVEL_NAMES[l]) s.order.insert_last(i);
+	return s;
+}
+
+// The lines as they are spoken.
+string spoken(const string&in t) {
+	string s = t;
+	s = s.replace(" / ", " ").replace(" -- ", ", ").replace("--", ", ").replace(", ,", ",");
+	if (s.length() > 2 && s.substr(0, 1) == "[") s = s.substr(1, s.length() - 2) + ".";
+	return s;
+}
+
+void say_piece_line(Piece@ p, int at) {
+	talk(spoken(p.lines[at]), p.who);
+	if (at + 1 < int(p.lines.length())) prepare(spoken(p.lines[at + 1]), p.who);
+}
+
+// Reads it aloud. Returns false when the learner pressed Escape.
+// When the learner leaves in the middle, the place is saved for the next time.
+bool read_piece(Piece@ p) {
+	bool whole = read_lines(p);
+	if (whole) keep("place." + p.key, 0);
+	save_progress();
+	return whole;
+}
+
+bool read_lines(Piece@ p) {
+	string mark = "place." + p.key;
+	int at = saved(mark);
+	if (at >= int(p.lines.length())) at = 0;
+	if (at > 0) {
+		cristy("Going on where you stopped, at part " + (at + 1) + " of " + p.lines.length() + ". F1 starts again.");
+		if (!wait_talk()) return false;
+	}
+	bool paused = false;
+	g_title = p.title;
+	clear_keys();
+	say_piece_line(p, at);
+	while (true) {
+		bool was = voice_talking();
+		step();
+		get_characters();
+		int count = p.lines.length();
+		if (saved(mark) != at) keep(mark, at);
+		if (escape_key()) {
+			hush();
+			return false;
+		}
+		if (enter_key()) {
+			hush();
+			return true;
+		}
+		if (key_pressed(KEY_SPACE)) {
+			paused = !paused;
+			if (paused) read_out("Paused.");
+			else say_piece_line(p, at);
+		} else if (key_repeating(KEY_RIGHT)) {
+			paused = false;
+			if (at + 1 >= count) return true;
+			at++;
+			say_piece_line(p, at);
+		} else if (key_repeating(KEY_LEFT)) {
+			paused = false;
+			if (at > 0) at--;
+			else sfx("menu_edge");
+			say_piece_line(p, at);
+		} else if (key_pressed(KEY_F1)) {
+			paused = false;
+			at = 0;
+			say_piece_line(p, at);
+		} else if (!paused && !voice_busy() && g_voices_on && g_voice_working) {
+			// Another key stopped the voice: say the same sentence again.
+			if (was && keys_down().length() > 0) say_piece_line(p, at);
+			else if (at + 1 >= count) return true;
+			else {
+				at++;
+				say_piece_line(p, at);
+			}
+		}
+		// With the screen reader, nobody knows when it has finished, so the
+		// right arrow goes on.
+		draw_typing(g_title, paused ? "Paused. Space goes on." : "Part " + (at + 1) + " of " + count, p.lines[at], p.lines[at].length(), true);
+	}
+	return false;
+}
+
+// Small differences are fine in a typed answer: capital letters, an extra S,
+// or a number written with digits.
+string plain_answer(const string&in t) {
+	string s = bare(t);
+	string[] words = {"three", "five", "seven", "nine", "eleven", "fourteen", "nineteen", "twentytwo", "twentythree", "thirty", "eighty", "ninety"};
+	string[] digits = {"3", "5", "7", "9", "11", "14", "19", "22", "23", "30", "80", "90"};
+	int d = digits.find(s);
+	if (d >= 0) return words[d];
+	if (s == "bike") return "bicycle";
+	string[] small = {"a", "an", "the"};
+	string[]@ w = t.lower().trim_whitespace().split(" ");
+	if (w.length() == 2 && small.find(w[0]) >= 0) s = bare(w[1]);
+	if (s.length() > 3 && s.substr(s.length() - 1) == "s") s = s.substr(0, s.length() - 1);
+	return s;
+}
+
+// "A grain of sand" is right too, when the answer is sand.
+bool story_answer(const string&in got, const string&in want) {
+	if (plain_answer(got) == plain_answer(want)) return true;
+	string[]@ w = got.lower().trim_whitespace().split(" ");
+	if (w.length() > 5) return false;
+	for (uint i = 0; i < w.length(); i++) if (plain_answer(w[i]) == plain_answer(want)) return true;
+	return false;
+}
+
+void piece_quiz(Quiz& q, Piece@ p) {
+	for (int i = 0; i < 4; i++) {
+		string[]@ c = p.questions[i].split("|");
+		string[] choices = {c[1], c[2], c[3]};
+		q.choose(c[0], choices, "The answer is: " + c[1] + ".");
+	}
+	string[]@ last = p.questions[4].split("|");
+	q.typed(last[0] + " Type your answer, and press Enter.", last[1], "", "The answer is " + last[1] + ". " + spell_out(last[1]), true);
+}
+
+// The printed lines, one by one, for typing.
+string[]@ lines_to_type(Piece@ p) {
+	string[] list;
+	for (uint i = 0; i < p.lines.length(); i++) {
+		if (p.lines[i].substr(0, 1) == "[") continue;
+		string[]@ part = p.lines[i].split(" / ");
+		for (uint j = 0; j < part.length(); j++) if (!part[j].trim_whitespace().empty()) list.insert_last(part[j].trim_whitespace());
+	}
+	return list;
+}
+
+// Typing it, line by line. The place is saved, so a long one can wait.
+void type_piece(Piece@ p) {
+	string[]@ lines = lines_to_type(p);
+	string key = "typing." + p.key;
+	int from = saved(key);
+	if (from >= int(lines.length())) from = 0;
+	Result r;
+	g_title = p.title;
+	g_under = "";
+	hush();
+	marshall("Type " + p.title + ", line by line. " + (from == 0 ? "There " + (lines.length() == 1 ? "is " : "are ") + plural(lines.length(), "line") + "." : "You stopped at line " + (from + 1) + " of " + lines.length() + ", so we go on from there.") + " Escape pauses. If you leave, your place is saved.");
+	if (!wait_talk()) return;
+	for (int i = from; i < int(lines.length()); i++) {
+		keep(key, i);
+		g_under = "Line " + (i + 1) + " of " + lines.length();
+		if (i + 1 < int(lines.length())) prepare(spoken(lines[i + 1]), MARSHALL);
+		marshall(spoken(lines[i]));
+		read_out("Type: " + say_word(word_at(lines[i], 0)), false);
+		int c = type_line(lines[i], r, false, spoken(lines[i]));
+		if (c == LINE_LEAVE) {
+			keep(key, i);
+			save_progress();
+			read_out("Your place is saved.");
+			return;
+		}
+		if (c == LINE_DONE) sfx("right");
+	}
+	keep(key, 0);
+	if (g_timed && r.good >= 40 && r.speed() <= 200) keep_best("speed.best", r.speed());
+	save_progress();
+	sfx("saved");
+	cristy((r.skips > 0 ? "You are at the end! " : "You typed all of it! ") + r.words());
+	wait_talk();
+}
+
+// Reads one, and asks what is next. Returns "next" to go on, or "" to go back.
+string do_piece(Piece@ p, const string&in next) {
+	bool listen = true;
+	hush();
+	cristy(p.say);
+	if (saved("heard.keys") == 0) {
+		keep("heard.keys", 1);
+		cristy(STORY_KEYS, false);
+	}
+	if (!wait_talk()) return "";
+	while (true) {
+		if (listen && !read_piece(p)) return "";
+		listen = false;
+		Menu m(p.title, "What would you like to do?");
+		m.add("Answer the questions", "quiz");
+		m.add("Hear it again", "again");
+		m.add("Practice typing it", "type");
+		if (!next.empty()) m.add("Go on to the next one, " + next, "next");
+		m.add("Go back", "");
+		string x = m.run();
+		if (x == "" || x == "next") return x;
+		if (x == "again") listen = true;
+		else if (x == "type") type_piece(p);
+		else {
+			Quiz q;
+			if (p.questions.length() == 5) piece_quiz(q, p);
+			else if (!made_quiz(q, p)) {
+				read_out("This one is too short for questions.");
+				continue;
+			}
+			if (q.left && q.asked < QUIZ_SIZE) {
+				read_out("You left the questions.");
+				continue;
+			}
+			keep_best(p.key, q.right + 1);
+			save_progress();
+			sfx(q.right == QUIZ_SIZE ? "new_best" : "saved");
+			cristy("You got " + q.right + " of 5 right. " + (q.right == QUIZ_SIZE ? "You are a wonderful listener!" : (q.right >= 3 ? "Good listening." : "You can hear it again, and try once more.")));
+		}
+	}
+	return "";
+}
+
+string done_line(const string&in key) {
+	int s = saved(key);
+	return s == 0 ? "" : ". Finished, " + (s - 1) + " of 5 right";
+}
+
+void shelf_menu(Shelf@ s) {
+	int last = s.find(saved("last." + s.id));
+	int at = last > 0 ? s.group(last) : s.order[0];
+	while (true) {
+		Menu m(s.name, s.name + ". " + (s.novel ? s.groups.length() + " short novels, at least two at each level, with 5 questions after each chapter. Choose a novel." : s.count() + " " + s.many + ", with 5 questions after each one. Choose a level."));
+		for (uint o = 0; o < s.order.length(); o++) {
+			int i = s.order[o];
+			m.add(s.groups[i] + ", " + s.about[i] + ". " + s.group_done(i) + " of " + s.sizes[i] + (s.novel ? " chapters" : "") + " finished", "" + i);
+		}
+		m.add("Go back", "");
+		if (last > 0 || at != s.order[0]) m.focus_id("" + at);
+		string x = m.run();
+		if (x == "") {
+			save_progress();
+			return;
+		}
+		at = group_menu(s, parse_int(x));
+	}
+}
+
+// Returns the group the learner was in at the end.
+int group_menu(Shelf@ s, int g) {
+	while (true) {
+		int first = s.before(g);
+		Menu m(s.novel ? s.groups[g] : s.groups[g] + " " + s.plain, s.novel ? s.groups[g] + ". Choose a chapter." : (s.groups[g] + " " + s.plain + ". The questions are " + s.groups[g].lower() + " too."));
+		for (int i = 1; i <= s.sizes[g]; i++) m.add((s.novel ? "Chapter " : "") + i + ". " + s.title(first + i) + done_line(s.key(first + i)), "" + (first + i));
+		m.add("Go back", "");
+		int last = s.find(saved("last." + s.id));
+		if (last > 0 && s.group(last) == g) m.focus = s.place(last) - 1;
+		string x = m.run();
+		if (x == "") return g;
+		int n = parse_int(x);
+		while (true) {
+			keep("last." + s.id, s.number(n));
+			if (do_piece(s.piece(n), s.next_name(n)) != "next") break;
+			n++;
+		}
+		// Going on can lead into the next level.
+		g = s.group(n);
+	}
+	return g;
+}

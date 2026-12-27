@@ -1,0 +1,243 @@
+// Training For Writers: small tools, sounds, menus and typed answers.
+// Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
+
+int g_volume = 0;
+bool g_sounds_on = true;
+sound@[] g_sfx;
+
+void sfx(const string&in name, float volume = -8) {
+	if (!g_sounds_on) return;
+	for (int i = int(g_sfx.length()) - 1; i >= 0; i--) if (!g_sfx[i].playing) g_sfx.remove_at(i);
+	sound s;
+	if (!s.load("sounds/" + name + ".wav")) return;
+	s.volume = volume;
+	s.play();
+	g_sfx.insert_last(s);
+}
+
+// One small step. Every waiting place in the program goes through here.
+void step() {
+	wait(5);
+	voice_step();
+	autosave();
+}
+
+bool enter_key() { return key_pressed(KEY_RETURN) || key_pressed(KEY_NUMPAD_ENTER); }
+bool escape_key() { return key_pressed(KEY_ESCAPE) || key_pressed(KEY_AC_BACK); }
+
+// Forgets keys that were pressed before now.
+void clear_keys() {
+	step();
+	get_characters();
+	g_click = false;
+}
+
+string g_title;   // drawn at the top
+string g_under;
+
+// Waits until the talking is over. Enter or Space goes on at once.
+// Returns false for Escape.
+bool wait_talk(const string&in show = "", int pos = 0) {
+	get_characters();
+	while (true) {
+		step();
+		if (escape_key()) return false;
+		if (enter_key() || key_pressed(KEY_SPACE)) break;
+		if (!voice_busy() && !(@g_key_sound != null && g_key_sound.playing)) break;
+		draw_typing(g_title, g_under, show, pos, !show.empty());
+	}
+	get_characters();
+	return true;
+}
+
+// The sounds for answers play before the voice, so both are heard. Enter goes on.
+void answer_sound(const string&in name) {
+	if (!g_sounds_on) return;
+	hush();
+	if (@g_key_sound != null) {  // the name of the last key would cover it
+		g_key_sound.close();
+		@g_key_sound = null;
+	}
+	sfx("answer_" + name, 0);
+	timer t;
+	while (t.elapsed < (name == "right" ? 700 : (name == "wrong" ? 650 : 420))) {
+		step();
+		if (enter_key()) break;
+		draw_typing(g_title, g_under, "", 0, false);
+	}
+}
+
+class Menu {
+	string title;
+	string intro;
+	string[] items;
+	string[] ids;
+	int focus = 0;
+	int voice = 0;        // 0: the chosen reader
+	bool numbers = false; // the number keys choose
+	string repeat;        // what F1 says, if not the intro
+
+	Menu(const string&in t, const string&in i) {
+		title = t;
+		intro = i;
+	}
+
+	void add(const string&in text, const string&in id) {
+		items.insert_last(text);
+		ids.insert_last(id);
+	}
+
+	void focus_id(const string&in id) {
+		if (id.empty()) return;  // the first time: stay on the first item
+		int at = ids.find(id);
+		if (at >= 0) focus = at;
+	}
+
+	string item_line() { return items[focus]; }
+
+	void read_item(bool interrupt) {
+		talk(item_line(), voice == 0 ? g_reader : voice, interrupt);
+		if (focus + 1 < int(items.length())) prepare(items[focus + 1], voice == 0 ? g_reader : voice);
+	}
+
+	// Returns the id of the chosen item, or "" for Escape.
+	string run() {
+		int who = voice == 0 ? g_reader : voice;
+		clear_keys();
+		talk(intro, who, !voice_busy());
+		if (items.length() > 0) read_item(false);
+		while (true) {
+			step();
+			int hit = draw_menu(title, intro, items, focus);
+			if (hit >= 0) {
+				focus = hit;
+				sfx("menu_select");
+				return ids[focus];
+			}
+			int n = items.length();
+			int to = focus;
+			if (key_repeating(KEY_DOWN)) to = focus + 1;
+			else if (key_repeating(KEY_UP)) to = focus - 1;
+			else if (key_pressed(KEY_HOME)) to = 0;
+			else if (key_pressed(KEY_END)) to = n - 1;
+			else if (key_repeating(KEY_PAGEDOWN)) to = focus + 10 >= n ? n - 1 : focus + 10;
+			else if (key_repeating(KEY_PAGEUP)) to = focus < 10 ? 0 : focus - 10;
+			if (to != focus) {
+				if (to < 0 || to >= n) {
+					sfx("menu_edge");
+					to = to < 0 ? n - 1 : 0;
+				} else sfx("menu_move");
+				focus = to;
+				read_item(true);
+			}
+			if (key_pressed(KEY_F1)) {
+				talk(repeat.empty() ? intro : repeat, who, true);
+				read_item(false);
+			}
+			string ch = get_characters().lower();
+			if (!ch.empty() && ch != " ") {
+				string c = ch.substr(0, 1);
+				if (numbers && c >= "1" && c <= "9" && parse_int(c) <= n) {
+					focus = parse_int(c) - 1;
+					sfx("menu_select");
+					return ids[focus];
+				}
+				// The first letter moves to the next item that begins with it.
+				for (int i = 1; i <= n; i++) {
+					int at = (focus + i) % n;
+					if (items[at].substr(0, 1).lower() == c) {
+						focus = at;
+						sfx("menu_move");
+						read_item(true);
+						break;
+					}
+				}
+			}
+			if (enter_key() || key_pressed(KEY_SPACE)) {
+				sfx("menu_select");
+				hush();
+				return ids[focus];
+			}
+			if (escape_key()) {
+				sfx("menu_close");
+				hush();
+				return "";
+			}
+		}
+		return "";
+	}
+}
+
+string HOW = " Use the up and down arrows, Enter to choose, and Escape to go back.";
+
+bool ask_yes(const string&in question) {
+	Menu m(APP_NAME, question);
+	m.add("No", "no");
+	m.add("Yes", "yes");
+	return m.run() == "yes";
+}
+
+bool g_ask_cancelled = false;
+
+// A typed answer. The letters are spoken, Backspace deletes, F1 says the
+// question again, and the up arrow reads what is typed. Escape cancels.
+string ask_text(const string&in question, int who = 0, bool secret = false, const string&in again = "") {
+	if (who == 0) who = g_reader;
+	string text = "";
+	g_ask_cancelled = false;
+	clear_keys();
+	talk(question, who, !voice_busy());
+	while (true) {
+		step();
+		string ch = get_characters();
+		for (uint i = 0; i < ch.length(); i++) {
+			string c = ch.substr(i, 1);
+			if (c < " " || c > "~") continue;
+			text += c;
+			if (secret) sfx("tick");
+			else if (g_echo_keys) say_key(c);
+		}
+		if (key_repeating(KEY_BACK)) {
+			if (text.empty()) read_out("Nothing to delete.");
+			else {
+				string gone = text.substr(text.length() - 1);
+				text = text.substr(0, text.length() - 1);
+				sfx("deleted");
+				read_out(secret ? "deleted" : key_name(gone) + " deleted.");
+			}
+		}
+		if (key_pressed(KEY_F1) || key_pressed(KEY_DOWN)) talk(again.empty() ? question : again, who);
+		if (key_pressed(KEY_UP) || key_pressed(KEY_F4)) read_out(text.empty() ? "You have not typed anything yet." : (secret ? text.length() + " letters" : text));
+		if (enter_key()) {
+			hush();
+			return text.trim_whitespace();
+		}
+		if (escape_key()) {
+			hush();
+			g_ask_cancelled = true;
+			return "";
+		}
+		string shown = text;
+		if (secret) {
+			shown = "";
+			for (uint i = 0; i < text.length(); i++) shown += "*";
+		}
+		draw_typing(g_title, question, shown + "_", shown.length(), true);
+	}
+	return "";
+}
+
+string plural(int n, const string&in one) { return n + " " + one + (n == 1 ? "" : "s"); }
+
+// Asks for a random number that is not used yet: a mixed list of 0 to n - 1.
+int[]@ mixed(int n) {
+	int[] a;
+	for (int i = 0; i < n; i++) a.insert_last(i);
+	for (int i = n - 1; i > 0; i--) {
+		int j = random(0, i);
+		int t = a[i];
+		a[i] = a[j];
+		a[j] = t;
+	}
+	return a;
+}
