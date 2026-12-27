@@ -1,5 +1,5 @@
-Training for Writers with Sona
-==============================
+Training For Writers With Sona-Story Shelf
+==========================================
 
 A talking typing teacher with 1100 lessons in typing, spelling and writing
 sentences. Charlotte and James, the voices from Words with Cristy & Marshall,

@@ -1,4 +1,4 @@
-// Training for Writers with Sona: typing a line, one right key after another.
+// Training For Writers With Sona-Story Shelf: typing a line, one right key after another.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
 
 bool g_echo_keys = true;     // say each key
