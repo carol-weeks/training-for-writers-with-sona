@@ -1,4 +1,4 @@
-# Training For Writers With Sona-Story Shelf: the natural voices of Charlotte and James on Linux.
+# Training For Writers: the natural voices of Charlotte and James on Linux.
 # Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
 #
 # From Words with Cristy & Marshall. The program starts this helper once. It

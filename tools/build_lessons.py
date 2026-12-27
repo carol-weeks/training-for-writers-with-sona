@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Training For Writers With Sona-Story Shelf: turns the lesson texts in lessons/ into src/lesson_data.nvgt.
+"""Training For Writers: turns the lesson texts in lessons/ into src/lesson_data.nvgt.
 
 For every sentence it finds each punctuation mark, says where it is, and says
 what it does. It stops with an error if a mark cannot be explained, if a

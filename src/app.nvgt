@@ -1,8 +1,8 @@
-// Training For Writers With Sona-Story Shelf: lessons, menus and games.
+// Training For Writers: lessons, menus and games.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
 
-const string VERSION = "1.8.1";
-const string APP_NAME = "Training For Writers With Sona-Story Shelf";
+const string VERSION = "1.8.2";
+const string APP_NAME = "Training For Writers";
 
 #include "lesson_data.nvgt"
 #include "voice.nvgt"

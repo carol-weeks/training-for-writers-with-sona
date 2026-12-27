@@ -1,9 +1,9 @@
 [build]
 output_basename = TrainingForWritersWithSona
-product_name = Training For Writers With Sona-Story Shelf
+product_name = Training For Writers
 product_identifier = com.sonagroop.trainingforwriterswithsona
-product_version = 1.8.1
-product_version_semantic = 1.8.1
+product_version = 1.8.2
+product_version_semantic = 1.8.2
 windows_bundle = 3
 
 [scripting]

@@ -1,5 +1,5 @@
-Training For Writers With Sona-Story Shelf
-==========================================
+Training For Writers
+====================
 
 A talking typing teacher with 1100 lessons in typing, spelling and writing
 sentences. Charlotte and James, the voices from Words with Cristy & Marshall,
@@ -128,7 +128,7 @@ Story Shelf
 Story Shelf is our program for writing stories, poems, novels and songs. On
 Linux, the Story Shelf menu shows what was written there. Hear it, answer 5
 questions made from its own words, or type it. You can open Story Shelf from
-that menu, and in Story Shelf 1.10 or later, Tools, Practice in Training for
+that menu, and in Story Shelf 1.10 or later, Tools, Practice in Training For
 Writers (Control T) brings the chosen work here. This program never changes
 anything in Story Shelf.
 

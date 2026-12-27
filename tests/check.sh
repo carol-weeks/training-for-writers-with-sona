@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tries Training For Writers With Sona-Story Shelf like a learner would, in a private setup: its own
+# Tries Training For Writers like a learner would, in a private setup: its own
 # runtime folder, home, D-Bus session, hidden display, silent sound server and
 # stand-ins for the screen reader and speech-dispatcher. Nothing reaches your
 # screen, your speakers, or the screen reader you are using.
