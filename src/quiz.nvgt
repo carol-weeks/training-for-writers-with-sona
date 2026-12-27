@@ -64,7 +64,7 @@ class Quiz {
 				if (!g_ask_cancelled) break;
 				if (leaving()) return;
 			}
-			if (got == want || (loose && plain_answer(got) == plain_answer(want))) {
+			if (got == want || (loose && story_answer(got, want))) {
 				answer(true, "");
 				return;
 			}

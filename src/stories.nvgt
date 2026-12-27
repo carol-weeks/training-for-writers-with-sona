@@ -4,12 +4,28 @@
 
 const string STORY_KEYS = "Space pauses and goes on. Left arrow goes back one sentence, and right arrow goes ahead. F1 starts the story again. Enter goes to the questions, and Escape goes back.";
 
+// Five levels, with the same number of stories in each. The questions are as
+// hard as their story.
+const int LEVEL_STORIES = 20;
+string[] STORY_LEVELS = {"Very easy", "Easy", "Medium", "Hard", "Extremely hard"};
+string[] STORY_ABOUT = {"tiny stories with short words", "short stories", "longer stories", "long stories, with questions that make you think", "the longest stories, with rich words and deep questions"};
+
+int story_level(int n) { return (n - 1) / LEVEL_STORIES; }
+int story_place(int n) { return (n - 1) % LEVEL_STORIES + 1; }
+string story_name(int n) { return STORY_LEVELS[story_level(n)] + " story " + story_place(n) + ". " + story_title(n) + "."; }
+
 string story_title(int n) { return STORY_DATA[n - 1].split("\t")[0]; }
 string[]@ story_lines(int n) { return STORY_DATA[n - 1].split("\t")[1].split("^"); }
 
+int level_done(int level) {
+	int d = 0;
+	for (int i = 1; i <= LEVEL_STORIES; i++) if (saved("story." + (level * LEVEL_STORIES + i)) > 0) d++;
+	return d;
+}
+
 int stories_done() {
 	int d = 0;
-	for (int i = 1; i <= int(STORY_DATA.length()); i++) if (saved("story." + i) > 0) d++;
+	for (int i = 0; i < int(STORY_LEVELS.length()); i++) d += level_done(i);
 	return d;
 }
 
@@ -81,8 +97,8 @@ bool read_story(int n) {
 // or a number written with digits.
 string plain_answer(const string&in t) {
 	string s = bare(t);
-	string[] words = {"five", "seven", "nine", "fourteen", "eighty"};
-	string[] digits = {"5", "7", "9", "14", "80"};
+	string[] words = {"three", "five", "seven", "nine", "eleven", "fourteen", "thirty", "eighty", "ninety"};
+	string[] digits = {"3", "5", "7", "9", "11", "14", "30", "80", "90"};
 	int d = digits.find(s);
 	if (d >= 0) return words[d];
 	if (s == "bike") return "bicycle";
@@ -91,6 +107,15 @@ string plain_answer(const string&in t) {
 	if (w.length() == 2 && small.find(w[0]) >= 0) s = bare(w[1]);
 	if (s.length() > 3 && s.substr(s.length() - 1) == "s") s = s.substr(0, s.length() - 1);
 	return s;
+}
+
+// "A grain of sand" is right too, when the answer is sand.
+bool story_answer(const string&in got, const string&in want) {
+	if (plain_answer(got) == plain_answer(want)) return true;
+	string[]@ w = got.lower().trim_whitespace().split(" ");
+	if (w.length() > 5) return false;
+	for (uint i = 0; i < w.length(); i++) if (plain_answer(w[i]) == plain_answer(want)) return true;
+	return false;
 }
 
 void story_quiz(Quiz& q, int n) {
@@ -108,7 +133,7 @@ void do_story(int n) {
 	keep("last.story", n);
 	bool listen = true;
 	hush();
-	cristy("Story " + n + ". " + story_title(n) + ".");
+	cristy(story_name(n));
 	if (stories_done() == 0) cristy(STORY_KEYS, false);
 	if (!wait_talk()) return;
 	while (true) {
@@ -116,7 +141,7 @@ void do_story(int n) {
 		Menu m(story_title(n), "What would you like to do?");
 		m.add("Answer the questions", "quiz");
 		m.add("Hear the story again", "again");
-		if (n < int(STORY_DATA.length())) m.add("Go on to the next story, " + story_title(n + 1), "next");
+		if (n < int(STORY_DATA.length())) m.add("Go on to the next story, " + (story_level(n + 1) == story_level(n) ? "" : "in the " + STORY_LEVELS[story_level(n + 1)] + " level, ") + story_title(n + 1), "next");
 		m.add("Go back", "");
 		string x = m.run();
 		if (x == "") return;
@@ -124,7 +149,7 @@ void do_story(int n) {
 		if (x == "next") {
 			n++;
 			keep("last.story", n);
-			cristy("Story " + n + ". " + story_title(n) + ".");
+			cristy(story_name(n));
 			if (!wait_talk()) return;
 		} else if (x == "quiz") {
 			listen = false;
@@ -143,21 +168,40 @@ void do_story(int n) {
 }
 
 void stories_menu() {
-	int at = saved("last.story");
+	int at = saved("last.story") > 0 ? story_level(saved("last.story")) : 0;
 	while (true) {
-		Menu m("Story Time", "Story Time. " + STORY_DATA.length() + " little stories to hear, with 5 questions after each one. You finished " + stories_done() + ". The first stories are the shortest.");
-		for (int i = 1; i <= int(STORY_DATA.length()); i++) {
-			int s = saved("story." + i);
-			m.add(i + ". " + story_title(i) + (s == 0 ? "" : ". Finished, " + (s - 1) + " of 5 right"), "" + i);
-		}
+		Menu m("Story Time", "Story Time. " + STORY_DATA.length() + " little stories to hear, with 5 questions after each one. Choose a level.");
+		for (int i = 0; i < int(STORY_LEVELS.length()); i++)
+			m.add(STORY_LEVELS[i] + ", " + STORY_ABOUT[i] + ". " + level_done(i) + " of " + LEVEL_STORIES + " finished", "" + i);
 		m.add("Go back", "");
-		if (at > 0) m.focus = at - 1;
+		m.focus = at;
 		string x = m.run();
 		if (x == "") {
 			save_progress();
 			return;
 		}
-		do_story(parse_int(x));
-		at = saved("last.story");
+		at = level_menu(parse_int(x));
 	}
+}
+
+// Returns the level the learner was in at the end.
+int level_menu(int level) {
+	int first = level * LEVEL_STORIES;
+	while (true) {
+		Menu m(STORY_LEVELS[level] + " stories", STORY_LEVELS[level] + " stories. The questions are " + STORY_LEVELS[level].lower() + " too.");
+		for (int i = 1; i <= LEVEL_STORIES; i++) {
+			int s = saved("story." + (first + i));
+			m.add(i + ". " + story_title(first + i) + (s == 0 ? "" : ". Finished, " + (s - 1) + " of 5 right"), "" + (first + i));
+		}
+		m.add("Go back", "");
+		int last = saved("last.story");
+		if (last > 0 && story_level(last) == level) m.focus = story_place(last) - 1;
+		string x = m.run();
+		if (x == "") return level;
+		do_story(parse_int(x));
+		// "Go on to the next story" can lead into the next level.
+		level = story_level(saved("last.story"));
+		first = level * LEVEL_STORIES;
+	}
+	return level;
 }

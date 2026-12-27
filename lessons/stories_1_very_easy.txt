@@ -1,0 +1,140 @@
+# Max and the Ball
+Max is a dog. Max has a red ball. The ball rolls away. Max runs and gets it. Good dog, Max!
+? What is Max?|A dog|A cat|A bird
+? What does Max have?|A ball|A bone|A hat
+? What does the ball do?|It rolls away|It pops|It sinks
+? What does Max do?|He runs and gets it|He goes to sleep|He eats lunch
+! What color is the ball?|red
+# The Big Hat
+Pam has a big hat. The wind blows. The hat flies up into a tree. Dad gets it down. Pam holds it tight.
+? What does Pam have?|A big hat|A small cup|A new bike
+? What blows the hat?|The wind|A fan|A bird
+? Who gets it down?|Dad|Mom|Pam
+? What does Pam do at the end?|She holds it tight|She cries|She runs away
+! Where does the hat go? Into a what?|tree
+# Tim Makes Toast
+Tim makes toast. He puts jam on it. The jam falls on his shirt. Tim laughs. Now his shirt has lunch too.
+? What does Tim make?|Toast|Soup|Eggs
+? What falls?|The jam|The plate|The milk
+? Where does it fall?|On his shirt|On the cat|On the floor
+? What does Tim do?|He laughs|He yells|He sleeps
+! What does Tim put on his toast?|jam
+# The Little Fish
+A little fish swims in a pond. It sees a big fish. It hides by a rock. The big fish swims away. The little fish is safe.
+? Where is the little fish?|In a pond|In a cup|In the sea
+? What does it see?|A big fish|A boat|A frog
+? What does the big fish do?|It swims away|It eats the little fish|It goes to sleep
+? How is the little fish at the end?|Safe|Lost|Sick
+! What does the little fish hide by?|rock
+# Bed for a Bear
+A bear is sleepy. He finds a cave. He makes a bed of leaves. The snow falls. The bear sleeps until spring.
+? Who is sleepy?|A bear|A boy|A cat
+? What does he find?|A cave|A house|A boat
+? What falls outside?|Snow|Rain|Apples
+? When does he wake up?|In spring|At noon|In one hour
+! What is his bed made of?|leaves
+# Kim and the Bus
+Kim waits for the bus. A bus comes. It is the wrong bus. Kim waits some more. Then the right bus comes. Kim gets on.
+? What does Kim wait for?|The bus|Her mom|The rain
+? What is wrong with the first bus?|It is not her bus|It is full|It is wet
+? What does Kim do then?|She waits some more|She walks home|She cries
+? What happens at the end?|She gets on|She falls|She goes to bed
+! Who waits for the bus?|Kim
+# The Hen Has an Egg
+The hen sits on an egg. She sits all day. Tap, tap, tap! The egg opens. Out comes a chick. The chick says peep.
+? What does the hen sit on?|An egg|A box|A hat
+? How long does she sit?|All day|One minute|A year
+? What comes out?|A chick|A frog|A cat
+? What sound does the egg make first?|Tap, tap, tap|Moo|Ring
+! What does the chick say?|peep
+# Rain Boots
+Sue has new boots. It rains. Sue jumps in the mud. Splash! Mom gets wet. Mom laughs and jumps in too.
+? What is new?|The boots|The car|The coat
+? What does Sue jump in?|The mud|The pool|The bed
+? Who gets wet?|Mom|The dog|Dad
+? What does Mom do?|She laughs and jumps in too|She goes home|She gets mad
+! What does Sue have on her feet?|boots
+# The Cat Nap
+The cat naps on a chair. Grandpa wants to sit. He does not wake the cat. He sits on the floor. The cat purrs.
+? What does the cat do?|It naps|It eats|It runs
+? Who wants to sit?|Grandpa|Grandma|A dog
+? Where does he sit?|On the floor|On the cat|On the bed
+? Why does he sit there?|He does not want to wake the cat|The chair is wet|He is cold
+! What does the cat nap on?|chair
+# One Pink Sock
+Ben has one pink sock. He looks for the other one. He looks in the bed. He looks in the bath. It is on his foot!
+? What is Ben looking for?|A sock|A shoe|A book
+? Where does he look first?|In the bed|In the yard|In the car
+? Where does he look next?|In the bath|In the oven|At school
+? Where is the sock?|On his foot|In the bath|Under a rug
+! What color is the sock?|pink
+# The Bee
+A bee sits on a flower. Jan stands still. The bee drinks. Then it buzzes away. Jan says bye to the bee.
+? What sits on a flower?|A bee|A bird|A cat
+? What does Jan do?|She stands still|She runs|She jumps
+? What does the bee do on the flower?|It drinks|It sings|It sleeps
+? What does Jan say?|Bye|Stop|Help
+! What does the bee sit on?|flower
+# A Cake for Dad
+It is Dad's birthday. Meg bakes a cake. The cake is flat. Dad eats it all. He says it is the best cake.
+? Whose birthday is it?|Dad's|Meg's|The dog's
+? Who bakes the cake?|Meg|Dad|Grandma
+? What is wrong with the cake?|It is flat|It is cold|It is gone
+? How do you know Dad likes it?|He eats it all|He runs away|He goes to bed
+! What does Meg bake?|cake
+# The Red Truck
+Al has a toy truck. A wheel comes off. Al is sad. His sister fixes it with glue. Now the truck can go.
+? What does Al have?|A toy truck|A real car|A kite
+? What comes off?|A wheel|A door|A light
+? How does Al feel?|Sad|Happy|Sleepy
+? Who fixes it?|His sister|His dad|His friend
+! What does she fix it with?|glue
+# Moon Light
+Lil can not sleep. It is dark. She looks out the window. She sees the moon. The moon is big and bright. Lil goes to sleep.
+? What can Lil not do?|Sleep|Walk|Eat
+? Where does she look?|Out the window|Under the bed|In a book
+? What is the moon like?|Big and bright|Small and red|Flat and wet
+? What happens at the end?|Lil goes to sleep|Lil goes to school|The sun comes up
+! What does Lil see?|moon
+# The Duck in the Tub
+Dad fills the tub. A duck walks in the door. It hops in the tub. Quack! Dad gets a towel for the duck.
+? What does Dad fill?|The tub|A cup|The car
+? Who walks in?|A duck|A pig|A boy
+? Where does the duck go?|In the tub|In the bed|On the roof
+? What does the duck say?|Quack|Moo|Hello
+! What does Dad get for the duck?|towel
+# Pop Goes the Corn
+Mom makes popcorn. Pop, pop, pop! She forgets the lid. The popcorn flies all over. The dog eats it up. No one has to sweep.
+? What does Mom make?|Popcorn|Pie|Soup
+? What does she forget?|The lid|The salt|The time
+? Where does the popcorn go?|All over|In a bag|In the sink
+? Why does no one have to sweep?|The dog eats it|It is dark|Mom hides it
+! What does Mom forget to put on? The what?|lid
+# The Lost Key
+Gran can not find her key. She looks in her bag. She looks on the table. Sam looks at the door. The key is in the lock.
+? What is lost?|A key|A shoe|A dog
+? Where does Gran look first?|In her bag|In the car|In the yard
+? Who finds the key?|Sam|Gran|Mom
+? Where is the key?|In the lock|On the table|In the bag
+! Who can not find the key?|Gran
+# Frog Song
+A frog sings by the pond. A second frog sings too. Now three frogs sing. It is loud. The ducks can not nap.
+? Who sings?|Frogs|Ducks|Boys
+? Where do they sing?|By the pond|In a car|At school
+? How is the song?|Loud|Soft|Sad
+? Who can not nap?|The ducks|The cats|The frogs
+! How many frogs sing? Type the word.|three
+# The Warm Coat
+It is cold. Lee has a coat. His friend has no coat. Lee has a scarf too. He gives his friend the scarf. They both feel warm.
+? What is it like outside?|Cold|Hot|Wet
+? Who has no coat?|Lee's friend|Lee|Lee's dog
+? What does Lee do?|He shares|He hides|He sleeps
+? How do they feel at the end?|Warm|Cold|Mad
+! What does Lee give his friend?|scarf
+# Good Night, Farm
+The sun goes down. The cow lies down. The pig lies down. The hen shuts her eyes. The farmer yawns. Good night, farm.
+? What goes down first?|The sun|The cow|The rain
+? Who shuts her eyes?|The hen|The cow|The cat
+? What does the farmer do?|He yawns|He sings|He runs
+? What time is it?|Night|Noon|Morning
+! Which animal lies down after the cow?|pig

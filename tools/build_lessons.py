@@ -368,7 +368,8 @@ def split_story(text):
 
 def stories():
     out, titles = [], set()
-    for f in ("stories1.txt", "stories2.txt"):
+    for f in ("stories_1_very_easy.txt", "stories_2_easy.txt", "stories_3_medium.txt", "stories_4_hard.txt", "stories_5_extremely_hard.txt"):
+        before = len(out)
         for block in open(os.path.join(HERE, "lessons", f), encoding="ascii").read().split("# ")[1:]:
             lines = block.strip().split("\n")
             title, text, questions = lines[0], lines[1], lines[2:]
@@ -381,7 +382,7 @@ def stories():
             answer = questions[4][2:].split("|")
             assert len(answer) == 2 and re.search(r"\b" + answer[1] + r"\b", text, re.I), (title, answer)
             out.append("\t".join([title, "^".join(split_story(text))] + [q[2:] for q in questions]))
-    assert len(out) == 40, len(out)
+        assert len(out) - before == 20, (f, len(out) - before)
     return out
 
 
@@ -422,7 +423,7 @@ def main():
         raise SystemExit("%d sentences have a comma that needs a line in lessons/commas.txt" % unsure)
     with open(os.path.join(HERE, "src", "lesson_data.nvgt"), "w") as fh:
         fh.write("\n".join(out) + "\n")
-    print("lessons: %d keyboard, %d spelling, %d sentence; %d sentences" % (len(kb), len(sp), len(seen) // 2, len(seen)) + ", 40 stories")
+    print("lessons: %d keyboard, %d spelling, %d sentence; %d sentences" % (len(kb), len(sp), len(seen) // 2, len(seen)) + ", 100 stories")
 
 
 if __name__ == "__main__":

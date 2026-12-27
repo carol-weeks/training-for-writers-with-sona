@@ -48,8 +48,9 @@ Home, End, Page Up and Page Down move faster in long lists.
 
 Story Time
 ----------
-40 little stories, read by Cristy and Marshall. After each one there are 5
-questions: four to choose, and one to type.
+100 little stories, read by Cristy and Marshall, in five levels with 20 stories
+each: very easy, easy, medium, hard and extremely hard. After each one there are
+5 questions, as hard as the story: four to choose, and one to type.
 While you listen: Space pauses, the left arrow goes back one sentence, the
 right arrow goes ahead, F1 starts again, and Enter goes to the questions.
 

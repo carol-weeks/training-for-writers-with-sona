@@ -75,14 +75,15 @@ void main() {
 			for (int way = 0; way < 3; way++) check(misspell(w, way) != w, "wrong spelling of " + w);
 		}
 	}
-	check(STORY_DATA.length() == 40, "40 stories");
+	check(STORY_DATA.length() == 100 && STORY_LEVELS.length() * LEVEL_STORIES == 100 && story_name(41) == "Medium story 1. " + story_title(41) + "." && story_level(100) == 4 && story_place(100) == 20, "100 stories in 5 levels");
 	for (int n = 1; n <= int(STORY_DATA.length()); n++) {
 		string[]@ f = STORY_DATA[n - 1].split("\t");
-		check(f.length() == 7 && story_lines(n).length() >= 5, "story " + n);
+		check(f.length() == 7 && story_lines(n).length() >= 4, "story " + n);
 		for (int i = 2; i < 6; i++) check(f[i].split("|").length() == 4, "question of story " + n);
 		check_line(f[6].split("|")[1]);
 	}
 	check(plain_answer("The Rabbit") == plain_answer("rabbit") && plain_answer("9") == plain_answer("nine") && plain_answer("apple") == plain_answer("apples") && plain_answer("cat") != plain_answer("dog"), "typed story answers");
+	check(story_answer("a grain of sand", "sand") && story_answer("30", "thirty") && !story_answer("a grain of salt", "sand") && !story_answer("", "sand"), "longer story answers");
 	check(difference("The cat sat", "The cat sat.").find("missing at the end") >= 0, "difference 1");
 	check(difference("the cat sat.", "The cat sat.").find("letters are right") >= 0, "difference 2");
 	check(finger_for("f") == "left first finger" && finger_for("P") == "right little finger" && finger_for("?") == "right little finger", "fingers");

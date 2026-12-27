@@ -1,7 +1,7 @@
 // Typing with Sona: lessons, menus and games.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
 
-const string VERSION = "1.1.0";
+const string VERSION = "1.2.0";
 const string APP_NAME = "Typing with Sona";
 
 #include "lesson_data.nvgt"
@@ -468,7 +468,7 @@ void help_menu() {
 		"In a sentence lesson, Marshall reads the sentence. Then he tells every punctuation mark: what it is, where it is, and why it is there. Press Enter to stop listening and start typing.",
 		"Each lesson ends with a quiz of 5 questions. For some, choose an answer with the arrows and Enter, or with its number. For others, type the answer and press Enter. F1 says the question again.",
 		"You can take the lessons in any order. Your best quiz scores are saved.",
-		"Story Time has 40 little stories. Listen to one, and then answer 5 questions about it. " + STORY_KEYS,
+		"Story Time has 100 little stories in 5 levels: very easy, easy, medium, hard and extremely hard. The questions are as hard as the story. Listen to one, and then answer 5 questions about it. " + STORY_KEYS,
 		"Key Explorer tells about any key you press. The speed test and Word Catch are more ways to practice.",
 		"Any key stops the talking. In Settings you can change who reads, how fast they talk, and what is said while you type.",
 		"If your screen reader also says each key, you can turn off its key echo while you use this program, or turn off, say each key, in Settings.",
