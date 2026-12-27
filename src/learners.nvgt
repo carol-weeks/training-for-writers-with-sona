@@ -317,7 +317,23 @@ string pasted_code() {
 // Returns false to quit.
 bool sign_in(bool at_start = false) {
 	load_learners();
-	if (at_start) {
+	string asked = at_start ? g_asked_learner : "";
+	if (asked.length() > 30) asked = asked.substr(0, 30).trim_whitespace();
+	if (safe_name(asked).lower() == GUEST.lower() || safe_name(asked) == "learner") asked = "";
+	if (!asked.empty()) {
+		// Signed in to Story Shelf already: the same person goes on here.
+		Learner@ l = find_learner(partner_name(asked));
+		if (@l == null && g_learners.length() == 0) {
+			@l = add_learner(asked);
+			save_learners();
+		}
+		if (@l != null && right_pin(l)) {
+			use_learner(l);
+			keep_partner(asked, l.name);
+			return true;
+		}
+		if (@l != null) asked = "";
+	} else if (at_start) {
 		Learner@ l = stay_name().empty() ? null : find_learner(stay_name());
 		if (@l != null) {
 			use_learner(l);
@@ -332,6 +348,10 @@ bool sign_in(bool at_start = false) {
 			m.add(g_learners[i].name + (g_learners[i].pin.empty() ? "" : ", with a password"), "" + i);
 			if (g_learners[i].name == last) m.focus = i;
 		}
+		if (!asked.empty() && int(g_learners.length()) < MOST_LEARNERS) {
+			m.add("I am new here: sign in as " + asked + ", my name in Story Shelf", "asked");
+			m.focus = g_learners.length();
+		}
 		m.add("Make a new sign-in", "new");
 		m.add("Play as a guest, without a name", "guest");
 		m.add("Bring back my progress from a backup code", "code");
@@ -342,7 +362,10 @@ bool sign_in(bool at_start = false) {
 			continue;
 		}
 		Learner@ l;
-		if (c == "new") @l = new_learner();
+		if (c == "asked") {
+			@l = add_learner(asked);
+			save_learners();
+		} else if (c == "new") @l = new_learner();
 		else if (c == "guest") {
 			Learner g;
 			g.name = GUEST;
@@ -375,6 +398,7 @@ bool sign_in(bool at_start = false) {
 		}
 		if (@l == null) continue;
 		use_learner(l);
+		if (!asked.empty() && !is_guest()) keep_partner(asked, l.name);
 		return true;
 	}
 	return false;

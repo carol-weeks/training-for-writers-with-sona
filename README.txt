@@ -1,6 +1,8 @@
 Training For Writers
 ====================
 
+The training guide of Story Shelf, for writers.
+
 A talking typing teacher with 1100 lessons in typing, spelling and writing
 sentences. Charlotte and James, the voices from Words with Cristy & Marshall,
 read everything to you: the menus, the lessons, every key you type, and the
@@ -125,6 +127,11 @@ line. If you stop, your place is saved.
 
 Story Shelf
 -----------
+This program is the training guide of Story Shelf. In Story Shelf 1.11 or later,
+Alt 4 shows the Training For Writers tab: 15 steps for a writer, with a short
+guide for each and how much you have finished. Enter on a step opens the right
+lessons here, signed in with your name from Story Shelf.
+
 Story Shelf is our program for writing stories, poems, novels and songs. On
 Linux, the Story Shelf menu shows what was written there. Hear it, answer 5
 questions made from its own words, or type it. You can open Story Shelf from

@@ -259,6 +259,25 @@ void work_menu(Work@ w) {
 
 // Story Shelf can start this program with one of its works.
 string g_asked_work = "";
+string g_asked_page = "";      // or with a part of the program: "spelling"
+string g_asked_learner = "";   // who is signed in to Story Shelf
+
+// Which sign-in here belongs to a name in Story Shelf. Lines: that name, a tab, this name.
+string partner_name(const string&in name) {
+	string[]@ lines = read_safely(g_root + "/storyshelf_names.txt").split("\n");
+	for (uint i = 0; i < lines.length(); i++) {
+		string[]@ f = lines[i].split("\t");
+		if (f.length() == 2 && f[0] == name) return f[1].trim_whitespace();
+	}
+	return name;
+}
+
+void keep_partner(const string&in name, const string&in here) {
+	string all = "";
+	string[]@ lines = read_safely(g_root + "/storyshelf_names.txt").split("\n");
+	for (uint i = 0; i < lines.length(); i++) if (!lines[i].empty() && lines[i].find(name + "\t") != 0) all += lines[i] + "\n";
+	write_safely(g_root + "/storyshelf_names.txt", all + name + "\t" + here + "\n");
+}
 
 void open_asked_work() {
 	string id = g_asked_work;

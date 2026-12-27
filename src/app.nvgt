@@ -1,7 +1,7 @@
 // Training For Writers: lessons, menus and games.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
 
-const string VERSION = "1.8.2";
+const string VERSION = "1.9.0";
 const string APP_NAME = "Training For Writers";
 
 #include "lesson_data.nvgt"
@@ -507,6 +507,7 @@ void help_menu() {
 		"Story Time has 100 little stories in 5 levels: very easy, easy, medium, hard and extremely hard. The questions are as hard as the story. Listen to one, and then answer 5 questions about it. " + STORY_KEYS,
 		"Short stories has 10 longer stories, Poems has 35 famous poems, and Song lyrics has 25 well-known songs, in the same 5 levels. Short novels has 12 novels, at least two at each level, with 5 to 8 chapters each. All of them have 5 questions for each one. The songs are read, not sung.",
 		"After you listen to anything, you can also choose, practice typing it. If you stop, your place is saved.",
+		APP_NAME + " is the training guide of Story Shelf. In Story Shelf, press Alt 4 for the Training For Writers tab. It has 15 steps for a writer, and each step opens the right lessons here, with your name.",
 		"Story Shelf is our program for writing your own stories, poems, novels and songs. What you write there is in the Story Shelf menu here. You can hear it, answer questions about it, and type it. Nothing you wrote is ever changed.",
 		"Key Explorer tells about any key you press. The speed test and Word Catch are more ways to practice.",
 		"Any key stops the talking. In Settings you can change who reads, how fast they talk, and what is said while you type.",
@@ -581,6 +582,24 @@ void welcome_to(Course@ c) {
 	welcome_line(c.sentences() ? MARSHALL : CRISTY, "Welcome to " + what + comma_name() + "! " + (c.id == "keyboard" ? "We start with two keys, and add a few more each time." : (c.id == "spelling" ? "I will say each word, use it in a sentence, and spell it for you." : "I will read each sentence, and tell you about every punctuation mark.")));
 }
 
+// One part of the program, by its name in the main menu or the name of a course.
+void open_page(const string&in x) {
+	if (@course(x) != null) course_menu(course(x));
+	else if (x == "sentences") sentences_menu();
+	else if (x == "stories") shelf_menu(g_stories);
+	else if (x == "shorts") shelf_menu(g_shorts);
+	else if (x == "poems") shelf_menu(g_poems);
+	else if (x == "songs") shelf_menu(g_songs);
+	else if (x == "novels") shelf_menu(g_novels);
+	else if (x == "shelf") storyshelf_menu();
+	else if (x == "explore") key_explorer();
+	else if (x == "speed") speed_test();
+	else if (x == "catch") word_catch();
+	else if (x == "progress") progress_menu();
+	else if (x == "settings") settings_menu();
+	else if (x == "help") help_menu();
+}
+
 // Returns true to quit, false when the learner signed out.
 bool main_menu() {
 	string at = "";
@@ -589,6 +608,11 @@ bool main_menu() {
 		wait_talk();
 		open_asked_work();
 		at = "shelf";
+	} else if (!g_asked_page.empty()) {
+		at = g_asked_page;
+		g_asked_page = "";
+		open_page(at);
+		if (@course(at) != null && course(at).sentences()) at = "sentences";
 	}
 	while (true) {
 		g_title = APP_NAME;
@@ -623,23 +647,9 @@ bool main_menu() {
 		}
 		at = x;
 		if (x == "go") lesson_loop(c, next);
-		else if (x == "keyboard" || x == "spelling") course_menu(course(x));
-		else if (x == "sentences") sentences_menu();
-		else if (x == "stories") shelf_menu(g_stories);
-		else if (x == "shorts") shelf_menu(g_shorts);
-		else if (x == "poems") shelf_menu(g_poems);
-		else if (x == "songs") shelf_menu(g_songs);
-		else if (x == "novels") shelf_menu(g_novels);
-		else if (x == "shelf") storyshelf_menu();
-		else if (x == "explore") key_explorer();
-		else if (x == "speed") speed_test();
-		else if (x == "catch") word_catch();
-		else if (x == "progress") progress_menu();
-		else if (x == "settings") settings_menu();
-		else if (x == "help") help_menu();
 		else if (x == "learner") {
 			if (learner_menu()) return false;
-		}
+		} else open_page(x);
 	}
 	return true;
 }

@@ -13,14 +13,19 @@
 void main() {
 	g_root = get_preferences_path("SonaGroop", "TrainingForWritersWithSona");
 	if (!directory_exists(g_root)) directory_create(g_root);
-	// Story Shelf starts it with: --work, and the id of the work.
-	for (uint i = 0; i + 1 < ARGS.length(); i++) if (ARGS[i] == "--work") g_asked_work = ARGS[i + 1];
+	// Story Shelf starts it with: --work and the id of the work, --open and a
+	// part of the program, and --learner and the name of who is signed in there.
+	for (uint i = 0; i + 1 < ARGS.length(); i++) {
+		if (ARGS[i] == "--work") g_asked_work = ARGS[i + 1];
+		else if (ARGS[i] == "--open") g_asked_page = ARGS[i + 1];
+		else if (ARGS[i] == "--learner") g_asked_learner = ARGS[i + 1].replace("\t", " ", true).replace("\n", " ", true).trim_whitespace();
+	}
 	screen_setup();
 	voice_start();
 	g_title = APP_NAME;
 	draw_typing(APP_NAME, "Getting the voices ready.", "", 0, false);
 	sfx("menu_open");
-	cristy("Welcome to " + APP_NAME + "! I am Charlotte.");
+	cristy("Welcome to " + APP_NAME + ", the training guide of Story Shelf! I am Charlotte.");
 	marshall("And I am James. We will read everything to you.", false);
 	bool first = true;
 	while (sign_in(first)) {
