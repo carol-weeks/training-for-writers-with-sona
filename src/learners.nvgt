@@ -118,6 +118,24 @@ int all_done() {
 	return d;
 }
 
+// The best grade of a finished lesson. Lessons from before there were grades
+// get one from their saved quiz and typing.
+int lesson_grade(const string&in id, int n) {
+	string key = id + "." + n;
+	int g = saved("grade." + key);
+	return g > 0 ? g : make_grade(saved("accuracy." + key), saved("quiz." + key) - 1);
+}
+
+// The average of the finished lessons. Lessons not done yet take nothing away.
+int course_grade(Course@ c) {
+	int d = 0, sum = 0;
+	for (int i = 1; i <= c.lessons; i++) if (lesson_done(c.id, i)) {
+		d++;
+		sum += lesson_grade(c.id, i);
+	}
+	return d == 0 ? 0 : (sum + d / 2) / d;
+}
+
 // The first lesson that is not done, or 0 when the course is finished.
 int next_lesson(Course@ c) {
 	for (int i = 1; i <= c.lessons; i++) if (!lesson_done(c.id, i)) return i;
@@ -135,6 +153,7 @@ void load_settings() {
 	g_next_word = saved("set.nonext") == 0;
 	g_explain = saved("set.noexplain") == 0;
 	g_sounds_on = saved("set.nosounds") == 0;
+	g_timed = saved("set.timed") == 1;
 	g_volume = saved("set.volume");
 	if (g_volume < -30 || g_volume > 0) g_volume = 0;
 	sound_master_volume = float(g_volume);
@@ -148,6 +167,7 @@ void save_settings() {
 	keep("set.nonext", g_next_word ? 0 : 1);
 	keep("set.noexplain", g_explain ? 0 : 1);
 	keep("set.nosounds", g_sounds_on ? 0 : 1);
+	keep("set.timed", g_timed ? 1 : 0);
 	keep("set.volume", g_volume);
 	sound_master_volume = float(g_volume);
 	save_progress();

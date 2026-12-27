@@ -4,7 +4,7 @@ heard "Main menu"; pick "Sentence lessons"; heard "6 kinds"; pick "Compound sent
 heard "Lesson 1"; heard "joins two complete thoughts"; k Return
 heard "Sentence 1. I ran"; sleep 0.2; type_it "I ran, and she walked."
 heard "Sentence 2. The sun set"; sleep 0.2; k F3; heard "Number 1: a comma" 15; type_it "The sun set, and the moon rose."
-heard "time for the quiz"; k Return
+heard "time for the quiz"; sed -n ${FROM}p "$SAID" | grep -q "a minute" && { echo "timed without asking"; fail=1; }; k Return
 answer() { # the right choice for a question
   case "$1" in
     *"What kind"*"and she walked"*) echo "compound sentence";;
@@ -15,5 +15,5 @@ answer() { # the right choice for a question
   esac; }
 for q in 1 2 3 4; do heard "Question $q of 5" || break; line=$(sed -n ${FROM}p "$SAID"); sleep 0.3; [ $q = 4 ] && shot why; pick "$(answer "$line")"; heard "Correct|right!|Yes!|Great|got it|Exactly|Wonderful"; k Return; done
 heard "Question 5 of 5"; sleep 0.3; type_it "i ran and she walked"; k Return; heard "letters are right, but check"; sleep 0.3; type_it "I ran, and she walked."; k Return
-heard "You got 5 of 5 right"
+heard "You got 5 of 5 right.*Your grade for this lesson is 100 percent, an A"
 grep -q "quiz.compound.1=6" "$D"/learners/Tester/progress.txt || { echo "progress not saved"; fail=1; }

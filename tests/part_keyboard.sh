@@ -4,10 +4,13 @@ heard "Line 1 of 8"; sleep 0.3; k space; heard "Key: F"
 k g; heard "Key: F"; k F2; heard "Use your left first finger"; k F4; heard "not typed anything"
 type_it "fff"; shot keyboard; n=1
 for l in jjj fjfj jfjf ffjj "f j f j" "fj jf" "ff fj jj"; do n=$((n+1)); heard "Line $n\."; k Return; heard "Key:"; sleep 0.2; type_it "$l"; done
-heard "9[0-9] percent right"; k Return
+heard "97 percent right\."; k Return
 for q in 1 2 3 4 5; do
   heard "Question $q of 5" || break; sleep 0.3
-  case "$(sed -n ${FROM}p "$SAID")" in
+  line=$(sed -n ${FROM}p "$SAID")
+  # The first question is a key to press: a slip of the finger gets a second try.
+  [ $q = 1 ] && { k g; heard "Almost. That was G. Try once more"; sleep 0.2; }
+  case "$line" in
     *"Press F"*) k f;; *"Press J"*) k j;;
     *"presses F"*) pick "left first";; *"presses J"*) pick "right first";;
   esac

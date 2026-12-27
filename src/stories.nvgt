@@ -278,10 +278,10 @@ void type_piece(Piece@ p) {
 		if (c == LINE_DONE) sfx("right");
 	}
 	keep(key, 0);
-	if (r.good >= 40 && r.speed() <= 200) keep_best("speed.best", r.speed());
+	if (g_timed && r.good >= 40 && r.speed() <= 200) keep_best("speed.best", r.speed());
 	save_progress();
 	sfx("saved");
-	cristy("You typed all of it! Your typing was " + r.accuracy() + " percent right" + (r.speed() > 0 ? ", at " + plural(r.speed(), "word") + " a minute." : "."));
+	cristy((r.skips > 0 ? "You are at the end! " : "You typed all of it! ") + r.words());
 	wait_talk();
 }
 

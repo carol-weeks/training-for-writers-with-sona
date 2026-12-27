@@ -124,6 +124,25 @@ void main() {
 	check(finger_for("f") == "left first finger" && finger_for("P") == "right little finger" && finger_for("?") == "right little finger", "fingers");
 	check(key_help("A").find("right shift") >= 0 && key_help("?").find("left shift") >= 0, "shift side");
 	check(an("apostrophe") == "an apostrophe" && an("comma") == "a comma", "a and an");
+	// Grades: one hard letter counts once, skipped letters are not right, and time does not matter.
+	Result g;
+	check(g.accuracy() == 0, "nothing typed is not 100 percent");
+	g.good = 100; g.wrong = 9; g.slips = 1;
+	check(g.accuracy() == 99, "one hard letter counts once");
+	int fair = g.accuracy();
+	g.time = 3600000;
+	check(g.accuracy() == fair, "time is not part of the grade");
+	g.skip(100);
+	check(g.accuracy() == 49, "skipped letters");
+	check(make_grade(100, 5) == 100 && make_grade(0, 0) == 0 && make_grade(90, 4) == 85, "half and half");
+	check(grade_letter(90) == "A" && grade_letter(89) == "B" && grade_letter(79) == "C" && grade_letter(60) == "D" && grade_letter(59) == "", "grade letters");
+	g_progress.delete_all();
+	Course@ gc = course("simple");
+	keep("quiz.simple.1", 6); keep("accuracy.simple.1", 100);
+	check(lesson_grade("simple", 1) == 100 && course_grade(gc) == 100, "a lesson from before there were grades");
+	keep("quiz.simple.2", 4); keep("grade.simple.2", 80);
+	check(course_grade(gc) == 90, "the average of finished lessons only");
+	check(time_text(59000) == "59 seconds" && time_text(61000) == "1 minute and 1 second" && time_text(120000) == "2 minutes", "time in words");
 	report += checks + " checks, " + bad + " bad\n";
 	file_put_contents(ARGS.length() > 0 ? ARGS[ARGS.length() - 1] : "/tmp/typing_test.txt", report);
 	exit(bad == 0 ? 0 : 1);

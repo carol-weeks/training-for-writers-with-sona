@@ -4,6 +4,7 @@
 bool g_echo_keys = true;     // say each key
 bool g_next_word = true;     // say the next word after a space
 bool g_explain = true;       // explain the punctuation before typing
+bool g_timed = false;        // tell the time and speed; never part of a grade
 
 const string FINGER_KEYS = "qaz1 wsx2 edc3 rfvtgb45 yhnujm67 ik,8 ol.9 p;/0-'";
 string[] FINGERS = {"left little finger", "left ring finger", "left middle finger", "left first finger", "right first finger", "right middle finger", "right ring finger", "right little finger"};
@@ -35,13 +36,56 @@ string key_help(const string&in c) {
 
 class Result {
 	int good = 0;
-	int wrong = 0;
+	int wrong = 0;        // every wrong key
+	int slips = 0;        // letters that were not right the first time
+	int skipped = 0;      // letters in lines, or parts of lines, that were skipped
+	int skips = 0;        // how many lines that was
 	uint64 time = 0;      // milliseconds of typing
-	int accuracy() { return good + wrong == 0 ? 100 : good * 100 / (good + wrong); }
+
+	// How many letters of the lesson were right the first time. One hard letter
+	// counts once, however many tries it took. Time has no part in it.
+	int accuracy() {
+		int all = good + skipped;
+		if (all == 0) return 0;
+		return good > slips ? (good - slips) * 100 / all : 0;
+	}
+
+	void skip(int letters) {
+		skipped += letters;
+		skips++;
+	}
+
+	// What to say after typing. The clock is only told to those who want it.
+	string words() {
+		string s = "Your typing was " + accuracy() + " percent right";
+		if (g_timed && speed() > 0) s += ". It took " + time_text(time) + ", at " + plural(speed(), "word") + " a minute";
+		s += ".";
+		if (skips > 0) s += " You skipped " + plural(skips, "line") + ", and skipped letters do not count as right.";
+		return s;
+	}
+
 	int speed() {         // words a minute; five letters are one word
 		if (time < 1000) return 0;
 		return int(float(good) / 5.0 / (float(time) / 60000.0) + 0.5);
 	}
+}
+
+string time_text(uint64 ms) {
+	int all = int(ms / 1000);
+	if (all < 60) return plural(all, "second");
+	return plural(all / 60, "minute") + (all % 60 == 0 ? "" : " and " + plural(all % 60, "second"));
+}
+
+// ---- Grades: the same for every lesson of every course ----
+
+// Half is the typing, and half is the quiz.
+int make_grade(int accuracy, int right) { return (accuracy + right * 20) / 2; }
+
+string grade_letter(int g) { return g >= 90 ? "A" : (g >= 80 ? "B" : (g >= 70 ? "C" : (g >= 60 ? "D" : ""))); }
+
+string grade_text(int g) {
+	string l = grade_letter(g);
+	return g + " percent" + (l.empty() ? "" : ", " + (l == "A" ? "an " : "a ") + l);
 }
 
 const int LINE_DONE = 0;
@@ -60,11 +104,12 @@ int pause_menu() {
 }
 
 string typing_keys_help() {
-	return "F1 says the line again. F2 tells where the next key is. F3 explains the punctuation. F4 says what you have typed. F5 spells the word. Escape pauses.";
+	return "F1 says the line again. F2 tells where the next key is. F3 explains the punctuation. F4 says what you have typed. F5 spells the word. " + (g_timed ? "F6 tells your time. " : "") + "Escape pauses.";
 }
 
 // The learner types the line. A wrong key buzzes and does not count; the right
-// key goes on. by_key: the voice names each next key, for new keys.
+// key goes on. The clock stops while a help key is answered, until the next letter.
+// by_key: the voice names each next key, for new keys.
 int type_line(const string&in line, Result& r, bool by_key, const string&in say_again, Sentence@ s = null, uint64 stop_at = 0) {
 	int pos = 0;
 	int misses = 0;
@@ -101,13 +146,19 @@ int type_line(const string&in line, Result& r, bool by_key, const string&in say_
 			} else {
 				r.wrong++;
 				misses++;
+				if (misses == 1) r.slips++;
 				hush();
 				sfx("wrong");
 				if (misses >= 3) read_out("Try " + key_help(want), true);
 				else say_key(want);
 			}
 		}
+		if (began > 0 && (key_down(KEY_F1) || key_down(KEY_F2) || key_down(KEY_F3) || key_down(KEY_F4) || key_down(KEY_F5) || key_down(KEY_F6))) {
+			r.time += ticks() - began;
+			began = 0;
+		}
 		if (key_pressed(KEY_F1)) marshall(say_again);
+		if (key_pressed(KEY_F6)) read_out(!g_timed ? "You are not being timed. You can change that in Settings." : (r.speed() == 0 ? "The clock starts when you type." : "Your typing time is " + time_text(r.time) + ", at " + plural(r.speed(), "word") + " a minute. The clock waits until you type again."));
 		if (key_pressed(KEY_F2) && pos < n) read_out(key_help(line.substr(pos, 1)));
 		if (key_pressed(KEY_F3)) {
 			if (@s == null) read_out("This line has no punctuation lesson.");
@@ -125,6 +176,10 @@ int type_line(const string&in line, Result& r, bool by_key, const string&in say_
 			int p = pause_menu();
 			if (p != LINE_DONE) {
 				if (began > 0) r.time += t - began;
+				if (p == LINE_SKIP) {
+					if (misses > 0) r.slips--;  // that letter is counted as skipped
+					r.skip(n - pos);
+				}
 				return p;
 			}
 			if (began > 0) began += ticks() - t;

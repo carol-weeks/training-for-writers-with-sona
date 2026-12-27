@@ -1,7 +1,7 @@
 // Training for Writers with Sona: lessons, menus and games.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
 
-const string VERSION = "1.6.0";
+const string VERSION = "1.7.0";
 const string APP_NAME = "Training for Writers with Sona";
 
 #include "lesson_data.nvgt"
@@ -36,7 +36,14 @@ bool do_keyboard(int n, Result& r, string&out keys, string[]&out drills) {
 		if (by_key) {
 			if (i == 0) marshall("Line 1 of " + lines.length() + ". Type each key when I say it.");
 			else marshall("Line " + (i + 1) + ".");
-			if (!wait_talk(lines[i])) if (pause_menu() == LINE_LEAVE) return false;
+			if (!wait_talk(lines[i])) {
+				int p = pause_menu();
+				if (p == LINE_LEAVE) return false;
+				if (p == LINE_SKIP) {
+					r.skip(lines[i].length());
+					continue;
+				}
+			}
 			say_key(lines[i].substr(0, 1));
 		} else marshall("Line " + (i + 1) + ". " + say + "Type: " + first);
 		int c = type_line(lines[i], r, by_key, by_key ? spell_out(lines[i]) : say_line(lines[i]));
@@ -82,7 +89,10 @@ bool do_sentences(Course@ c, int n, Result& r) {
 			if (!wait_talk(s.text)) {
 				int p = pause_menu();
 				if (p == LINE_LEAVE) return false;
-				if (p == LINE_SKIP) continue;
+				if (p == LINE_SKIP) {
+					r.skip(s.text.length());
+					continue;
+				}
 			}
 		} else marshall("It has " + plural(s.marks.length(), "punctuation mark") + ". Press F3 to hear about " + (s.marks.length() == 1 ? "it." : "them."), false);
 		read_out("Now type it. " + say_word(word_at(s.text, 0)), !voice_busy());
@@ -109,7 +119,7 @@ bool do_lesson(Course@ c, int n) {
 		read_out("You left the lesson.");
 		return false;
 	}
-	marshall("Well done! Your typing was " + r.accuracy() + " percent right" + (r.speed() > 0 ? ", at " + plural(r.speed(), "word") + " a minute" : "") + ". Now it is time for the quiz. There are 5 questions.");
+	marshall("Well done! " + r.words() + " Now it is time for the quiz. There are 5 questions.");
 	g_under = "Quiz time";
 	if (!wait_talk()) if (ask_yes("Leave the lesson without the quiz?")) return false;
 	if (c.id == "keyboard") keyboard_quiz(q, n, keys, a);
@@ -123,12 +133,15 @@ bool do_lesson(Course@ c, int n) {
 	bool first = !lesson_done(c.id, n);
 	keep_best("quiz." + key, q.right + 1);
 	keep_best("accuracy." + key, r.accuracy());
-	keep_best("speed." + key, r.speed());
-	if (r.good >= 40 && r.speed() <= 200) keep_best("speed.best", r.speed());
+	int grade = make_grade(r.accuracy(), q.right);
+	int before = first ? 0 : lesson_grade(c.id, n);
+	keep_best("grade." + key, grade > before ? grade : before);
+	if (g_timed) keep_best("speed." + key, r.speed());
+	if (g_timed && r.good >= 40 && r.speed() <= 200) keep_best("speed.best", r.speed());
 	save_progress();
 	sfx(q.right == QUIZ_SIZE ? "new_best" : "saved");
 	string praise = q.right == QUIZ_SIZE ? "A perfect quiz!" : (q.right >= 3 ? "Good job." : "Keep practicing. You can do this lesson again any time.");
-	cristy("You got " + q.right + " of 5 right. " + praise + " Lesson " + n + " is finished and saved.");
+	cristy("You got " + q.right + " of 5 right. " + praise + " Your grade for this lesson is " + grade_text(grade) + "." + (before > grade ? " Your best grade, " + grade_text(before) + ", is kept." : "") + " Lesson " + n + " is finished and saved.");
 	if (first && next_lesson(c) == 0) marshall("You finished every lesson in " + c.name + "! I am so proud of you!", false);
 	return true;
 }
@@ -157,7 +170,7 @@ int course_number(const string&in id) {
 
 string lesson_line(Course@ c, int n) {
 	int s = saved("quiz." + c.id + "." + n);
-	return n + ". " + lesson_title(c, n) + (s == 0 ? "" : ". Finished, quiz " + (s - 1) + " of 5");
+	return n + ". " + lesson_title(c, n) + (s == 0 ? "" : ". Finished, grade " + grade_text(lesson_grade(c.id, n)) + ", quiz " + (s - 1) + " of 5");
 }
 
 // The lessons come in groups of ten, so no list is too long.
@@ -278,7 +291,7 @@ void speed_test() {
 		save_progress();
 	}
 	clear_keys();
-	cristy("Time is up! You typed " + plural(w, "word") + " a minute, and " + r.accuracy() + " percent of your keys were right." + (best ? " That is your new best!" : ""));
+	cristy("Time is up! You typed " + plural(w, "word") + " a minute, and " + r.accuracy() + " percent of your letters were right the first time." + (best ? " That is your new best!" : ""));
 	if (best) sfx("new_best");
 	wait_talk();
 }
@@ -287,6 +300,8 @@ void speed_test() {
 int type_timed(const string&in line, Result& r, uint64 left) {
 	int pos = 0;
 	uint64 began = 0;
+	uint64 used = 0;
+	bool missed = false;
 	int n = line.length();
 	get_characters();
 	while (pos < n) {
@@ -299,20 +314,28 @@ int type_timed(const string&in line, Result& r, uint64 left) {
 			if (c == line.substr(pos, 1)) {
 				r.good++;
 				pos++;
+				missed = false;
 				hush();
 				if (g_echo_keys) say_key(c);
 			} else {
 				r.wrong++;
+				if (!missed) r.slips++;
+				missed = true;
 				sfx("wrong");
 				say_key(line.substr(pos, 1));
 			}
 		}
-		if (began > 0 && ticks() - began >= left) break;
-		if (key_pressed(KEY_F1)) marshall(line);
+		if (began > 0 && used + ticks() - began >= left) break;
+		if (key_pressed(KEY_F1)) {
+			if (began > 0) used += ticks() - began;
+			began = 0;  // hearing it again does not cost time
+			marshall(line);
+		}
 		if (escape_key()) return LINE_LEAVE;
 		draw_typing(g_title, g_under, line, pos, true);
 	}
-	r.time += ticks() - began;
+	if (missed) r.slips--;  // the time ended before that letter was typed
+	r.time += used + (began > 0 ? ticks() - began : 0);
 	return LINE_DONE;
 }
 
@@ -416,14 +439,14 @@ void progress_menu() {
 			if (s == 6) perfect++;
 			acc += saved("accuracy." + c.id + "." + n);
 		}
-		m.add(c.name + ": " + d + " of " + c.lessons + " finished" + (d == 0 ? "" : ", " + (right * 100 / (d * 5)) + " percent right on quizzes, " + perfect + " perfect, typing " + (acc / d) + " percent right"), "x");
+		m.add(c.name + ": " + d + " of " + c.lessons + " finished" + (d == 0 ? "" : ", course grade " + grade_text(course_grade(c)) + ", " + (right * 100 / (d * 5)) + " percent right on quizzes, " + perfect + " perfect, typing " + (acc / d) + " percent right"), "x");
 	}
 	m.add("Stories: " + g_stories.done() + " of " + g_stories.count() + " finished", "x");
 	m.add("Short stories: " + g_shorts.done() + " of " + g_shorts.count() + " finished", "x");
 	m.add("Poems: " + g_poems.done() + " of " + g_poems.count() + " finished", "x");
 	m.add("Songs: " + g_songs.done() + " of " + g_songs.count() + " finished", "x");
 	m.add("Novel chapters: " + g_novels.done() + " of " + g_novels.count() + " finished", "x");
-	m.add("Best speed in a lesson: " + plural(saved("speed.best"), "word") + " a minute", "x");
+	if (g_timed) m.add("Best speed in a lesson: " + plural(saved("speed.best"), "word") + " a minute", "x");
 	m.add("Best one-minute speed test: " + plural(saved("speed.test"), "word") + " a minute", "x");
 	m.add("Best game of Word Catch: " + plural(saved("catch.best"), "word"), "x");
 	m.add("Go back", "");
@@ -436,6 +459,7 @@ void settings_menu() {
 	string at = "";
 	while (true) {
 		Menu m("Settings", "Settings. Press Enter to change one.");
+		m.add("Time my typing: " + (g_timed ? "on. You hear your time and speed" : "off. No clock, take all the time you need"), "timed");
 		m.add("Who reads to you: " + (g_voices_on ? "Charlotte and James" : "my screen reader"), "reader");
 		m.add("Who reads the menus and the keys: " + (g_reader == CRISTY ? "Charlotte" : "James"), "voice");
 		m.add("How fast they talk: " + (g_voice_speed < 100 ? "slow" : (g_voice_speed == 100 ? "normal" : (g_voice_speed < 140 ? "fast" : "very fast"))), "speed");
@@ -450,7 +474,8 @@ void settings_menu() {
 		string x = m.run();
 		if (x == "") return;
 		at = x;
-		if (x == "reader") {
+		if (x == "timed") g_timed = !g_timed;
+		else if (x == "reader") {
 			g_voices_on = !g_voices_on;
 			g_voice_working = true;
 		} else if (x == "voice") g_reader = other_voice(g_reader);
@@ -474,7 +499,10 @@ void help_menu() {
 		typing_keys_help(),
 		"In a sentence lesson, James reads the sentence. Then he tells every punctuation mark: what it is, where it is, and why it is there. Press Enter to stop listening and start typing.",
 		"Each lesson ends with a quiz of 5 questions. For some, choose an answer with the arrows and Enter, or with its number. For others, type the answer and press Enter. F1 says the question again. A bell that climbs means right. Two low notes going down mean not quite. Two short notes mean try once more.",
-		"You can take the lessons in any order. Your best quiz scores are saved.",
+		"Every lesson of every course is graded the same way. Half of the grade is your typing: how many letters were right the first time. The other half is the quiz. 90 percent or more is an A, 80 is a B, 70 is a C, and 60 is a D. Time is never part of a grade. Help keys do not lower it, and skipped letters do not count as right.",
+		"Your best grade for each lesson is kept, so trying again can only help. A course grade is the average of the lessons you finished. Lessons you have not done yet take nothing away. Your grades are in My progress.",
+		"In Settings, Time my typing can be on or off. When it is on, you hear your time and your speed after you type, and F6 tells your time. There is no time limit. When it is off, there is no clock in the lessons. The speed test and Word Catch always use a clock, and you never have to play them.",
+		"You can take the lessons in any order.",
 		"Sign in and save progress is in the main menu. Sign in with your name, and a password if you like. Your progress is saved by itself, and you can also save it now, stay signed in, or copy a backup code to take your progress to another computer. Your sign-in stays on this computer. It is not an account on the internet.",
 		"Story Time has 100 little stories in 5 levels: very easy, easy, medium, hard and extremely hard. The questions are as hard as the story. Listen to one, and then answer 5 questions about it. " + STORY_KEYS,
 		"Short stories has 10 longer stories, Poems has 25 famous poems, and Song lyrics has 15 well-known songs, in the same 5 levels. Short novels has 10 novels, two at each level, with 5 to 8 chapters each. All of them have 5 questions for each one. The songs are read, not sung.",
@@ -528,7 +556,7 @@ void full_welcome() {
 		if (!welcome_line(MARSHALL, "When it is not quite right, you will hear this.")) return;
 		answer_sound("wrong");
 	}
-	welcome_line(CRISTY, "Mistakes are fine. They are how we learn. Take your time, and have fun. Let's begin!");
+	welcome_line(CRISTY, "Mistakes are fine. They are how we learn. If you would like to be timed, turn it on in Settings. Your grade never depends on time. Have fun. Let's begin!");
 }
 
 // Every time someone signs in.

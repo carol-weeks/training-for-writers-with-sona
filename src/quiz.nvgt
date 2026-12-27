@@ -111,16 +111,24 @@ string difference(const string&in got, const string&in want) {
 
 string[] QUIZ_KEYS = {"f", "j", "d", "k", "s", "l", "a", ";", "g", "h", "e", "i", "r", "u", "t", "y", "w", "o", "q", "p", "v", "m", "b", "n", "c", ",", "x", ".", "z", "/"};
 
-// Press the named key. One try, no hint.
+// Press the named key. Two tries, like everything that is typed.
 void ask_key(Quiz& q, const string&in c) {
 	if (q.left) return;
 	string line = q.number() + "Press " + key_name(c) + ".";
+	bool again = false;
 	clear_keys();
 	cristy(line);
 	while (true) {
 		step();
 		string ch = get_characters();
 		if (!ch.empty() && ch.substr(0, 1) >= " ") {
+			if (!again && ch.substr(0, 1) != c) {
+				again = true;
+				answer_sound("again");
+				clear_keys();
+				cristy("Almost. That was " + key_name(ch.substr(0, 1)) + ". Try once more. Press " + key_name(c) + ".");
+				continue;
+			}
 			q.answer(ch.substr(0, 1) == c, "That was " + key_name(ch.substr(0, 1)) + ". " + key_help(c));
 			return;
 		}

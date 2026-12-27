@@ -37,6 +37,29 @@ that they say welcome back, and how many lessons you have finished. Each course
 also has its own short welcome the first time you open it. Enter skips a
 welcome. To hear the first one again, go to Help, near the end of the list.
 
+Timed or not timed
+------------------
+You choose. In Settings, the first line is "Time my typing". It is off until you
+turn it on, and each student has their own choice.
+- On: after you type, you hear how long it took and your speed. There is no
+  time limit. The clock stops while you listen to a help key.
+- Off: there is no clock in the lessons.
+The one-minute speed test and Word Catch always use a clock. They are extra, and
+have no grade.
+
+Grades
+------
+Every lesson of every course is graded the same way:
+- Half is your typing: how many letters were right the first time. A letter
+  counts as one mistake, however many tries it took.
+- Half is the quiz of 5 questions. When you type an answer, you have two tries.
+  When you choose an answer from a list, you have one.
+90 percent or more is an A, 80 a B, 70 a C and 60 a D.
+Time is never part of a grade. Help keys do not lower it. Letters in a line you
+skip do not count as right.
+Your best grade for each lesson is kept. A course grade is the average of the
+lessons you finished; lessons you have not done take nothing away.
+
 The answer sounds
 -----------------
 In a quiz, the sound comes first, and then the voice.
@@ -54,6 +77,7 @@ F2: where the next key is, and which finger to use.
 F3: explain the punctuation.
 F4: say what you have typed so far.
 F5: spell the word.
+F6: your time and speed, if you chose to be timed.
 Escape: pause, skip the line, or leave the lesson.
 Any key stops the talking.
 
