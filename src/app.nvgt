@@ -1,7 +1,7 @@
 // Training for Writers with Sona: lessons, menus and games.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
 
-const string VERSION = "1.7.0";
+const string VERSION = "1.8.0";
 const string APP_NAME = "Training for Writers with Sona";
 
 #include "lesson_data.nvgt"
@@ -505,7 +505,7 @@ void help_menu() {
 		"You can take the lessons in any order.",
 		"Sign in and save progress is in the main menu. Sign in with your name, and a password if you like. Your progress is saved by itself, and you can also save it now, stay signed in, or copy a backup code to take your progress to another computer. Your sign-in stays on this computer. It is not an account on the internet.",
 		"Story Time has 100 little stories in 5 levels: very easy, easy, medium, hard and extremely hard. The questions are as hard as the story. Listen to one, and then answer 5 questions about it. " + STORY_KEYS,
-		"Short stories has 10 longer stories, Poems has 25 famous poems, and Song lyrics has 15 well-known songs, in the same 5 levels. Short novels has 10 novels, two at each level, with 5 to 8 chapters each. All of them have 5 questions for each one. The songs are read, not sung.",
+		"Short stories has 10 longer stories, Poems has 35 famous poems, and Song lyrics has 25 well-known songs, in the same 5 levels. Short novels has 12 novels, at least two at each level, with 5 to 8 chapters each. All of them have 5 questions for each one. The songs are read, not sung.",
 		"After you listen to anything, you can also choose, practice typing it. If you stop, your place is saved.",
 		"Story Shelf is our program for writing your own stories, poems, novels and songs. What you write there is in the Story Shelf menu here. You can hear it, answer questions about it, and type it. Nothing you wrote is ever changed.",
 		"Key Explorer tells about any key you press. The speed test and Word Catch are more ways to practice.",

@@ -395,10 +395,11 @@ def novel_list(*files):
             assert level in LEVELS, name
             rows.append("\t".join([name, level, about, str(len(re.findall(r"^# ", book, flags=re.M)))]))
     for level in LEVELS:
-        assert sum(r.split("\t")[1] == level for r in rows) == 2, level
+        assert sum(r.split("\t")[1] == level for r in rows) >= 2, level
     return rows
 
 
+NOVELS = ["novels.txt", "novels2.txt", "novels3.txt"]
 LEVELS = ["Very easy", "Easy", "Medium", "Hard", "Extremely hard"]
 
 
@@ -433,6 +434,25 @@ def readings(f, size, poem):
     return out
 
 
+def by_level(*parts):
+    """Puts the files together, level by level. Every row keeps its own number
+    (the order in which it came into the program) after the title and the
+    writer, so the progress of the students stays with the right one."""
+    out, n = [[] for _ in LEVELS], 0
+    for rows in parts:
+        each = len(rows) // len(LEVELS)
+        assert len(rows) == each * len(LEVELS), len(rows)
+        for i, r in enumerate(rows):
+            n += 1
+            title, rest = r.split("\t", 1)
+            assert title.count("|") == 1, title
+            out[i // each].append("%s|%d\t%s" % (title, n, rest))
+    rows = [r for level in out for r in level]
+    titles = [r.split("|")[0] for r in rows]
+    assert len(set(titles)) == len(titles)
+    return rows
+
+
 def main():
     sys.path.insert(0, os.path.join(HERE, "tools"))
     from keyboard_lessons import keyboard
@@ -449,11 +469,13 @@ def main():
     assert len(kb) == 100, len(kb)
     table("KEYBOARD_DATA", ["\t".join([t, intro, keys or "*", "k" if t.startswith(("Meet", "Mix")) or t.endswith("at a time") else "w"] + drills) for t, intro, keys, drills in kb])
     table("STORY_DATA", stories())
-    poems, songs, novels = readings("poems.txt", 5, True), readings("songs.txt", 3, True), readings("novels.txt", 0, False) + readings("novels2.txt", 0, False)
+    poems = by_level(readings("poems.txt", 5, True), readings("poems2.txt", 2, True))
+    songs = by_level(readings("songs.txt", 3, True), readings("songs2.txt", 2, True))
+    novels = [r for f in NOVELS for r in readings(f, 0, False)]
     table("POEM_DATA", poems)
     table("SONG_DATA", songs)
     table("NOVEL_DATA", novels)
-    table("NOVEL_LIST", novel_list("novels.txt", "novels2.txt"))
+    table("NOVEL_LIST", novel_list(*NOVELS))
     shorts = readings("short_stories.txt", 2, False)
     assert len(shorts) == 10
     table("SHORT_DATA", shorts)

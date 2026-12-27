@@ -1,5 +1,5 @@
 # Poems, a song, and typing a poem with a saved place.
-pick "Poems, famous"; heard "Poems. 25 famous poems"; heard "Charlotte: Very easy, short and merry" 15; k Return
+pick "Poems, famous"; heard "Poems. 35 famous poems"; heard "Charlotte: Very easy, short and merry" 15; k Return
 heard "Very easy poems. The questions"; heard "Charlotte: 1\\. Rain" 15; k Return
 heard "Very easy poem 1. Rain. Robert Louis Stevenson, 1885"; heard "Space pauses"; k Return
 heard "The rain is raining all around, It falls on field and tree,"; shot poem; k Return

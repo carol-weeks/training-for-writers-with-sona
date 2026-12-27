@@ -76,7 +76,7 @@ void main() {
 		}
 	}
 	Shelf@[] shelves = {g_stories, g_poems, g_songs, g_novels, g_shorts};
-	int[] sizes = {100, 25, 15, 60, 10};
+	int[] sizes = {100, 35, 25, 71, 10};
 	for (uint x = 0; x < shelves.length(); x++) {
 		Shelf@ h = shelves[x];
 		check(h.count() == sizes[x] && h.before(h.groups.length()) == h.count() && h.sizes.length() == h.groups.length() && h.order.length() == h.groups.length() && h.about.length() == h.groups.length(), "size of " + h.name);
@@ -93,6 +93,13 @@ void main() {
 	check(g_stories.full_name(41) == "Medium story 1. " + g_stories.title(41) + "." && g_stories.group(100) == 4 && g_stories.place(100) == 20, "names of stories");
 	check(g_novels.full_name(9) == "The Last Post to Halden. Chapter 1. Nine Letters.", "names of novels");
 	check(g_novels.group(16) == 1 && g_novels.group(17) == 2 && g_novels.place(17) == 1 && g_novels.place(60) == 6 && g_novels.groups[g_novels.order[0]] == "Dot Comes Home" && g_novels.next_name(8) == "" && g_novels.next_name(7) == "Lantern Night", "order of novels");
+	// New poems and songs came in later: the old ones keep their numbers.
+	for (uint x = 1; x < 3; x++) {
+		Shelf@ h = shelves[x];
+		for (int i = 1; i <= h.count(); i++) check(h.find(i) > 0 && h.number(h.find(i)) == i, h.id + " number " + i);
+	}
+	check(g_poems.title(g_poems.find(6)) == "Bed in Summer" && g_poems.title(g_poems.find(25)) == "A Certain Slant of Light" && g_songs.title(g_songs.find(4)) == "Take Me Out to the Ball Game" && g_songs.key(g_songs.find(15)) == "song.15", "old numbers");
+	check(g_poems.full_name(6) == "Very easy poem 6. Who Has Seen the Wind?" && g_poems.key(6) == "poem.26", "new poem: " + g_poems.full_name(6) + " " + g_poems.key(6));
 	check(story_answer("twenty-two", "22") && story_answer("nineteen", "19") && story_answer("22", "22"), "numbers typed as words");
 	check(spoken("[Chorus]") == "Chorus." && spoken("one / two -- three") == "one two, three", "spoken lines");
 	check(keyboard_text("“It’s café”… 你") == "\"It's cafe\"... ", "keyboard text");

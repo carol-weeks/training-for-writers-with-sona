@@ -12,7 +12,7 @@
 , piper-tts }:
 
 let
-  version = "1.7.0";
+  version = "1.8.0";
   voices = "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US";
   cristyModel = fetchurl { url = "${voices}/kristin/medium/en_US-kristin-medium.onnx"; hash = "sha256-WEmVf5Kcv3IMJY+EWGktYQP/8vDj07GcgllHS7BqGNQ="; };
   cristyConfig = fetchurl { url = "${voices}/kristin/medium/en_US-kristin-medium.onnx.json"; hash = "sha256-VoFCbUrq0iGV3nBTHu7t20ZJPPr/xXZLLqPbc0KLZRw="; };
@@ -26,7 +26,7 @@ in stdenv.mkDerivation {
   inherit version;
   src = if bundle != null then bundle else fetchurl {
     url = "https://github.com/sona-groop/training-for-writers-with-sona/releases/download/v${version}/TrainingForWritersWithSona-Linux.tar.gz";
-    hash = "sha256-mEaKFfgdTU+Ubi1AuAWRF/+vN4/MinRSG0kiPJ5EloY=";
+    hash = "sha256-OitNMaGzZVRx+x+sLq5zL0rwsCkHYezfm3yqhZduFOA=";
   };
   sourceRoot = ".";
   nativeBuildInputs = [ makeWrapper ];

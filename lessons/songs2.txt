@@ -1,0 +1,195 @@
+# Baa, Baa, Black Sheep|A nursery rhyme, first printed about 1744
+Baa, baa, black sheep, have you any wool?
+Yes, sir; yes, sir, three bags full.
+One for my master, one for my dame,
+And one for the little boy that lives in the lane.
+? What animal is in the song?|A sheep|A horse|A duck
+? What color is it?|Black|Pink|Green
+? What does it have?|Wool|Milk|Eggs
+? Who gets the last bag?|A little boy|A king|A dog
+! How many bags are full? Type the word.|three
+# Jack and Jill|A nursery rhyme, from the 1700s
+Jack and Jill went up the hill,
+To fetch a pail of water;
+Jack fell down and broke his crown
+And Jill came tumbling after.
+
+Up Jack got and home did trot
+As fast as he could caper,
+And went to bed to mend his head
+With vinegar and brown paper.
+? Where did Jack and Jill go?|Up the hill|To the shop|To the sea
+? What did they want?|Water|Apples|Bread
+? What did Jack hurt?|His head|His hand|His foot
+? Where did Jack go to get well?|To bed|To school|Up a tree
+! Who came tumbling after Jack?|Jill
+# Little Bo-Peep|A nursery rhyme, printed about 1810
+Little Bo-peep has lost her sheep,
+And can't tell where to find them;
+Leave them alone, and they'll come home,
+And bring their tails behind them.
+
+Little Bo-peep fell fast asleep,
+And dreamed she heard them bleating;
+But when she awoke, she found it a joke,
+For they were still a-fleeting.
+
+Then up she took her little crook,
+Determined for to find them;
+She found them indeed, but it made her heart bleed,
+For they'd left their tails behind them!
+
+It happened one day, as Bo-peep did stray,
+Unto a meadow hard by,
+There she espied their tails side by side,
+All hung on a tree to dry.
+
+She heaved a sigh, and wiped her eye,
+And over the hillocks she raced;
+And tried what she could, as a shepherdess should,
+That each tail should be properly placed.
+? What did Bo-Peep lose?|Her sheep|Her shoes|Her way home
+? What did she hear in her dream?|The sheep bleating|A bell ringing|A dog barking
+? What was wrong when she found them?|They had no tails|They were hungry|They were too small
+? Where were the tails?|Hung on a tree|Under a bed|In the river
+! What did Bo-Peep take to go and find them? Her little what?|crook
+# Daisy Bell|Harry Dacre, 1892
+[Chorus]
+Daisy, Daisy, give me your answer, do!
+I'm half crazy, all for the love of you!
+It won't be a stylish marriage,
+I can't afford a carriage,
+But you'll look sweet upon the seat
+Of a bicycle built for two!
+? What does the singer want from Daisy?|An answer|A new bicycle|A ride home
+? What is the singer asking her to do?|To marry him|To sell her carriage|To teach him to ride
+? Why will there be no carriage?|He does not have enough money|Daisy is afraid of horses|The road is too rough
+? How many people can ride this bicycle?|Two|One|Four
+! Daisy will look sweet upon the what?|seat
+# Home, Sweet Home|John Howard Payne, 1823
+'Mid pleasures and palaces though we may roam,
+Be it ever so humble, there's no place like home;
+A charm from the sky seems to hallow us there,
+Which, seek through the world, is ne'er met with elsewhere.
+
+[Chorus]
+Home! Home! sweet, sweet Home!
+There's no place like Home! there's no place like Home!
+
+An exile from Home, splendour dazzles in vain;
+O, give me my lowly thatched cottage again!
+The birds singing gaily, that came at my call,--
+Give me them,--and the peace of mind, dearer than all!
+? What is the main idea of this song?|Home is better than any grand place|Palaces are the best places to live|Travel is always dangerous
+? What does "humble" mean?|Plain and simple|Far away from everyone|Full of loud noise
+? What kind of house does the singer miss?|A small cottage with a straw roof|A palace with a golden gate|A tall house in a busy city
+? What is an exile?|A person who is kept far from home|A person who builds houses|A bird that comes when it is called
+! What came at the singer's call?|birds
+# Loch Lomond|A traditional Scottish song
+By yon bonnie banks and by yon bonnie braes,
+Where the sun shines bright on Loch Lomond,
+Where me and my true love were ever wont to gae,
+On the bonnie, bonnie banks o' Loch Lomond.
+
+[Chorus]
+Oh! ye'll tak' the high road, and I'll tak' the low road,
+An' I'll be in Scotland afore ye,
+But me an' my true love will never meet again
+On the bonnie, bonnie banks o' Loch Lomond.
+? What is a loch?|A Scottish lake|A lock on a gate|A long road
+? What does "bonnie" mean?|Beautiful|Made of bone|Very cold
+? What did the two friends use to do?|Go to the lake together|Race along the high road|Fish for salmon at night
+? How does the singer feel?|Sad, because they will not meet there again|Proud, because the race was won|Angry about the long road
+! The singer will take the low what?|road
+# When Peace Like a River|Horatio Spafford, 1876
+When peace like a river attendeth my way,
+When sorrows like sea-billows roll;
+Whatever my lot, Thou hast taught me to say:
+"It is well, it is well with my soul!"
+
+[Chorus]
+It is well with my soul!
+It is well, it is well with my soul!
+
+Though Satan should buffet, though trials should come,
+Let this blest assurance control,
+That Christ hath regarded my helpless estate,
+And hath shed His own blood for my soul!
+? What two things does the first verse compare to water?|Peace and sorrow|The soul and the blood of Christ|Trials and helplessness
+? What is a "billow"?|A great wave|A soft pillow for a tired head|A bridge over a river
+? What does "whatever my lot" mean?|Whatever happens in my life|Whatever piece of land I may own by the sea|Whatever I decide to say
+? Where does the singer's calm come from?|From faith, even in times of trouble|From a life in which nothing sad has ever happened|From living beside a quiet river
+! It is well with my what?|soul
+# Abide with Me|Henry Francis Lyte, 1847
+Abide with me! fast falls the eventide;
+The darkness deepens; Lord, with me abide!
+When other helpers fail, and comforts flee,
+Help of the helpless, O abide with me.
+
+Swift to its close ebbs out life's little day;
+Earth's joys grow dim, its glories pass away;
+Change and decay in all around I see:
+O Thou who changest not, abide with me!
+? What does "abide" mean?|Stay|Forgive|Follow at a great distance
+? What is the "eventide"?|The evening|A wave that covers the shore|A church service on Sunday
+? What does the evening stand for?|The end of a life|A long and restful sleep after a day of work|The beginning of a war
+? Why does the singer call on God?|God does not change, and everything else does|All of the other helpers have been unkind and cruel|The singer is lost on a road at night
+! What deepens in the evening?|darkness
+# The Last Rose of Summer|Thomas Moore, 1805
+'Tis the last rose of summer,
+Left blooming alone,
+All her lovely companions
+Are faded and gone;
+No flow'r of her kindred,
+No rose-bud is nigh
+To reflect back her blushes,
+Or give sigh for sigh.
+
+I'll not leave thee, thou lone one!
+To pine on the stem,
+Since the lovely are sleeping,
+Go sleep thou with them;
+Thus kindly I scatter
+Thy leaves o'er the bed,
+Where thy mates of the garden
+Lie scentless and dead.
+
+So soon may I follow,
+When friendships decay,
+And from love's shining circle
+The gems drop away.
+When true hearts lie wither'd,
+And fond ones are flown,
+Oh, who would inhabit
+This bleak world alone?
+? What does the rose come to stand for?|A person who has outlived every friend|A young girl who is about to be married|The hope of another spring
+? What does the singer do to the rose?|Scatters its petals beside the others|Takes it indoors so that the frost will not harm it|Gives it to a friend
+? Why does the singer call this act kind?|It ends the rose's loneliness|It gives the gardener less work to do in the autumn|It makes the garden smell sweet
+? What are "the gems" that drop from the circle?|Dear friends who die|Jewels that were stolen from a broken necklace|Drops of rain on a leaf
+! What kind of world does the singer not want to live in alone?|bleak
+# Lead, Kindly Light|John Henry Newman, 1833
+Lead, kindly Light, amid th' encircling gloom,
+Lead Thou me on,
+The night is dark, and I am far from home,
+Lead Thou me on.
+Keep Thou my feet; I do not ask to see
+The distant scene; one step enough for me.
+
+I was not ever thus, nor prayed that Thou
+Shouldst lead me on;
+I loved to choose and see my path; but now
+Lead Thou me on.
+I loved the garish day; and, spite of fears,
+Pride ruled my will: remember not past years.
+
+So long Thy power hath blest me, sure it still
+Will lead me on
+O'er moor and fen, o'er crag and torrent, till
+The night is gone,
+And with the morn those angel faces smile,
+Which I have loved long since, and lost a while.
+? What is the "kindly Light"?|The guidance of God|A lamp in the window of the singer's distant house|The first star of evening
+? What does "one step enough for me" show?|Trust without needing to see the whole way|A weariness so great that he can hardly walk|Fear of what lies ahead
+? How has the singer changed?|He once insisted on choosing his own way|He once prayed every night, and now he has stopped|He once was poor, and now is proud
+? What does "garish" mean?|Too bright and showy|Covered with gardens and with growing things|Gloomy, and close to evening
+! What ruled the singer's will in the past years?|pride

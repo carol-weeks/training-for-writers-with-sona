@@ -61,7 +61,17 @@ class Shelf {
 		return g;
 	}
 	int place(int n) { return n - before(group(n)); }
-	string key(int n) { return id + "." + n; }
+	// The number a thing had when it came into the program. Progress is kept
+	// under it, so new poems in the middle do not move anything.
+	int number(int n) {
+		string[]@ t = data[n - 1].split("\t")[0].split("|");
+		return t.length() > 2 ? parse_int(t[2]) : n;
+	}
+	int find(int num) {
+		for (int n = 1; n <= count(); n++) if (number(n) == num) return n;
+		return 0;
+	}
+	string key(int n) { return id + "." + number(n); }
 	string title(int n) { return data[n - 1].split("\t")[0].split("|")[0]; }
 	string full_name(int n) {
 		if (novel) return groups[group(n)] + ". Chapter " + place(n) + ". " + title(n) + ".";
@@ -101,8 +111,8 @@ class Shelf {
 }
 
 Shelf@ g_stories = Shelf("story", "Story Time", "story", "little stories", STORY_DATA, 20, LEVEL_NAMES, {"tiny stories with short words", "short stories", "longer stories", "long stories, with questions that make you think", "the longest stories, with rich words and deep questions"});
-Shelf@ g_poems = Shelf("poem", "Poems", "poem", "famous poems", POEM_DATA, 5, LEVEL_NAMES, {"short and merry", "poems about play and dreams", "birds, a lamb, and a farm", "poems with hidden meanings", "deep poems about life"});
-Shelf@ g_songs = Shelf("song", "Song lyrics", "song", "songs that everybody knows", SONG_DATA, 3, LEVEL_NAMES, {"nursery songs", "songs to sing together", "songs of the old days", "songs of faith and country", "songs with history and old words"});
+Shelf@ g_poems = Shelf("poem", "Poems", "poem", "famous poems", POEM_DATA, 7, LEVEL_NAMES, {"short and merry", "poems about play and dreams", "animals, a farm, and snowy woods", "poems with hidden meanings", "deep poems about life"});
+Shelf@ g_songs = Shelf("song", "Song lyrics", "song", "songs that everybody knows", SONG_DATA, 5, LEVEL_NAMES, {"nursery songs", "songs to sing together", "songs of the old days", "songs of faith and country", "songs with history and old words"});
 Shelf@ g_shorts = Shelf("short", "Short stories", "short story", "short stories, longer than the ones in Story Time", SHORT_DATA, 2, LEVEL_NAMES, {"with short words", "for young readers", "about neighbors and friends", "with surprises that make you think", "with rich words and deep questions"});
 Shelf@ g_novels = make_novels();
 
@@ -334,10 +344,10 @@ string done_line(const string&in key) {
 }
 
 void shelf_menu(Shelf@ s) {
-	int last = saved("last." + s.id);
+	int last = s.find(saved("last." + s.id));
 	int at = last > 0 ? s.group(last) : s.order[0];
 	while (true) {
-		Menu m(s.name, s.name + ". " + (s.novel ? s.groups.length() + " short novels, two at each level, with 5 questions after each chapter. Choose a novel." : s.count() + " " + s.many + ", with 5 questions after each one. Choose a level."));
+		Menu m(s.name, s.name + ". " + (s.novel ? s.groups.length() + " short novels, at least two at each level, with 5 questions after each chapter. Choose a novel." : s.count() + " " + s.many + ", with 5 questions after each one. Choose a level."));
 		for (uint o = 0; o < s.order.length(); o++) {
 			int i = s.order[o];
 			m.add(s.groups[i] + ", " + s.about[i] + ". " + s.group_done(i) + " of " + s.sizes[i] + (s.novel ? " chapters" : "") + " finished", "" + i);
@@ -360,13 +370,13 @@ int group_menu(Shelf@ s, int g) {
 		Menu m(s.novel ? s.groups[g] : s.groups[g] + " " + s.plain, s.novel ? s.groups[g] + ". Choose a chapter." : (s.groups[g] + " " + s.plain + ". The questions are " + s.groups[g].lower() + " too."));
 		for (int i = 1; i <= s.sizes[g]; i++) m.add((s.novel ? "Chapter " : "") + i + ". " + s.title(first + i) + done_line(s.key(first + i)), "" + (first + i));
 		m.add("Go back", "");
-		int last = saved("last." + s.id);
+		int last = s.find(saved("last." + s.id));
 		if (last > 0 && s.group(last) == g) m.focus = s.place(last) - 1;
 		string x = m.run();
 		if (x == "") return g;
 		int n = parse_int(x);
 		while (true) {
-			keep("last." + s.id, n);
+			keep("last." + s.id, s.number(n));
 			if (do_piece(s.piece(n), s.next_name(n)) != "next") break;
 			n++;
 		}
