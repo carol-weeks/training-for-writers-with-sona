@@ -70,6 +70,7 @@ class Menu {
 	}
 
 	void focus_id(const string&in id) {
+		if (id.empty()) return;  // the first time: stay on the first item
 		int at = ids.find(id);
 		if (at >= 0) focus = at;
 	}

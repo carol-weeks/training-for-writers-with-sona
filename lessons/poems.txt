@@ -1,0 +1,553 @@
+# Rain|Robert Louis Stevenson, 1885
+The rain is raining all around,
+It falls on field and tree,
+It rains on the umbrellas here,
+And on the ships at sea.
+? What is falling?|Rain|Snow|Leaves
+? Where is the rain?|All around|In one place|Only on the house
+? What keeps people dry here?|Umbrellas|Hats|Boats
+? What is out at sea?|Ships|Fish|Trees
+! The rain falls on field and what?|tree
+# Time to Rise|Robert Louis Stevenson, 1885
+A birdie with a yellow bill
+Hopped upon the window sill,
+Cocked his shining eye and said:
+"Ain't you 'shamed, you sleepy-head!"
+? Who came to the window?|A bird|A cat|A boy
+? How did it get there?|It hopped|It swam|It fell
+? Who is the sleepy-head?|The child in bed|The bird|The moon
+? What does the bird want?|It wants the child to get up|It wants some food|It wants to sleep
+! What color is the bill of the bird?|yellow
+# At the Sea-Side|Robert Louis Stevenson, 1885
+When I was down beside the sea
+A wooden spade they gave to me
+To dig the sandy shore.
+
+My holes were empty like a cup.
+In every hole the sea came up,
+Till it could come no more.
+? Where is the child?|By the sea|In a garden|At school
+? What did they give to the child?|A spade|A boat|A shell
+? What did the child do?|Dig holes|Catch fish|Swim
+? What filled the holes?|The sea|The rain|A cup of milk
+! The empty holes were like a what?|cup
+# The Cow|Robert Louis Stevenson, 1885
+The friendly cow all red and white,
+I love with all my heart:
+She gives me cream with all her might,
+To eat with apple-tart.
+
+She wanders lowing here and there,
+And yet she cannot stray,
+All in the pleasant open air,
+The pleasant light of day;
+
+And blown by all the winds that pass
+And wet with all the showers,
+She walks among the meadow grass
+And eats the meadow flowers.
+? What colors are on the cow?|Red and white|Black and white|Brown and gray
+? What does the cow give?|Cream|Eggs|Wool
+? How does the child feel about the cow?|The child loves her|The child is afraid of her|The child is mad at her
+? Where does the cow walk?|In the meadow grass|On the road|In the barn
+! What meadow things does the cow eat?|flowers
+# The Swing|Robert Louis Stevenson, 1885
+How do you like to go up in a swing,
+Up in the air so blue?
+Oh, I do think it the pleasantest thing
+Ever a child can do!
+
+Up in the air and over the wall,
+Till I can see so wide,
+Rivers and trees and cattle and all
+Over the countryside--
+
+Till I look down on the garden green,
+Down on the roof so brown--
+Up in the air I go flying again,
+Up in the air and down!
+? What is the child doing?|Going up in a swing|Climbing a tree|Flying a kite
+? How does the child feel?|Happy|Scared|Sleepy
+? What can the child see over the wall?|Rivers and trees|A big city|The sea
+? What is green in the poem?|The garden|The roof|The wall
+! What color is the roof?|brown
+# Bed in Summer|Robert Louis Stevenson, 1885
+In winter I get up at night
+And dress by yellow candle-light.
+In summer, quite the other way,
+I have to go to bed by day.
+
+I have to go to bed and see
+The birds still hopping on the tree,
+Or hear the grown-up people's feet
+Still going past me in the street.
+
+And does it not seem hard to you,
+When all the sky is clear and blue,
+And I should like so much to play,
+To have to go to bed by day?
+? Why does the child dress by candle-light in winter?|It is still dark in the morning|The lamp is broken|It is a birthday
+? What is different about bedtime in summer?|It is still light outside|It is very late|The child sleeps outside
+? What can the child hear from bed?|People walking in the street|Music from a party|A barking dog
+? How does the child feel about going to bed by day?|It does not seem fair|It is exciting|It is a relief
+! What does the child see hopping on the tree?|birds
+# My Shadow|Robert Louis Stevenson, 1885
+I have a little shadow that goes in and out with me,
+And what can be the use of him is more than I can see.
+He is very, very like me from the heels up to the head;
+And I see him jump before me, when I jump into my bed.
+
+The funniest thing about him is the way he likes to grow--
+Not at all like proper children, which is always very slow;
+For he sometimes shoots up taller like an india-rubber ball,
+And he sometimes gets so little that there's none of him at all.
+? Who goes in and out with the child?|A shadow|A brother|A dog
+? What does the child think is funniest?|The way the shadow grows|The way the shadow talks|The color of the shadow
+? How do proper children grow, in the poem?|Slowly|All at once|Only at night
+? Why is there sometimes no shadow at all?|The light changes, and the shadow gets very small|The shadow runs away from the child|The child is hiding
+! The shadow shoots up like a rubber what?|ball
+# Where Go the Boats?|Robert Louis Stevenson, 1885
+Dark brown is the river,
+Golden is the sand.
+It flows along for ever,
+With trees on either hand.
+
+Green leaves a-floating,
+Castles of the foam,
+Boats of mine a-boating--
+Where will all come home?
+
+On goes the river
+And out past the mill,
+Away down the valley,
+Away down the hill.
+
+Away down the river,
+A hundred miles or more,
+Other little children
+Shall bring my boats ashore.
+? What does the child put on the river?|Toy boats|Letters|Stones
+? What does the river flow past?|A mill|A castle|A school
+? Who will find the boats?|Other children far away|The child's mother|A fisherman near the mill
+? What does "with trees on either hand" mean?|There are trees on both sides|The child is holding branches|The trees have hands
+! What color is the sand?|golden
+# The Wind|Robert Louis Stevenson, 1885
+I saw you toss the kites on high
+And blow the birds about the sky;
+And all around I heard you pass,
+Like ladies' skirts across the grass--
+O wind, a-blowing all day long,
+O wind, that sings so loud a song!
+
+I saw the different things you did,
+But always you yourself you hid.
+I felt you push, I heard you call,
+I could not see yourself at all--
+O wind, a-blowing all day long,
+O wind, that sings so loud a song!
+? Who is the child talking to?|The wind|A bird|A lady
+? What does the wind toss?|Kites|Balls|Boats
+? What can the child not do?|See the wind|Hear the wind|Feel the wind
+? What does the wind sound like in the grass?|Ladies' skirts|A drum|A lion
+! What does the wind sing? A loud what?|song
+# The Land of Counterpane|Robert Louis Stevenson, 1885
+When I was sick and lay a-bed,
+I had two pillows at my head,
+And all my toys beside me lay
+To keep me happy all the day.
+
+And sometimes for an hour or so
+I watched my leaden soldiers go,
+With different uniforms and drills,
+Among the bed-clothes, through the hills;
+
+And sometimes sent my ships in fleets
+All up and down among the sheets;
+Or brought my trees and houses out,
+And planted cities all about.
+
+I was the giant great and still
+That sits upon the pillow-hill,
+And sees before him, dale and plain,
+The pleasant land of counterpane.
+? Why is the child in bed?|The child is sick|It is midnight|It is snowing
+? What are the hills?|Folds in the blankets|Real mountains|Piles of books
+? What is a counterpane?|A cover for a bed|A kind of window|A far country
+? Why does the child feel like a giant?|The toys are so small beside the child|The child has grown in the night|The bed is too short
+! What does the child send among the sheets?|ships
+# I'm Nobody! Who Are You?|Emily Dickinson, printed 1891
+I'm nobody! Who are you?
+Are you nobody, too?
+Then there's a pair of us -- don't tell!
+They'd banish us, you know.
+
+How dreary to be somebody!
+How public, like a frog
+To tell your name the livelong day
+To an admiring bog!
+? How does the speaker feel about being nobody?|Pleased|Ashamed|Angry
+? Why does the speaker say "don't tell"?|It is a secret that the two of them share|The speaker has done something bad|Someone is asleep
+? What does "dreary" mean?|Dull and sad|Bright and lively|Quick
+? What does the frog stand for?|A person who always wants attention|A person who is quiet and shy|A pet
+! What does the frog tell all day? Your what?|name
+# Hope|Emily Dickinson, printed 1891
+Hope is the thing with feathers
+That perches in the soul,
+And sings the tune without the words,
+And never stops at all,
+
+And sweetest in the gale is heard;
+And sore must be the storm
+That could abash the little bird
+That kept so many warm.
+
+I've heard it in the chillest land,
+And on the strangest sea;
+Yet, never, in extremity,
+It asked a crumb of me.
+? What does the poet compare hope to?|A bird|A storm|A song book
+? When is hope heard most sweetly?|During a storm|On a quiet morning|At a concert
+? What does "never stops at all" tell us about hope?|It is always there|It is too noisy|It moves very quickly
+? What did hope ask for in return?|Nothing, not even a crumb|A warm place to stay|A song from the poet
+! Where does hope perch? In the what?|soul
+# A Bird Came Down the Walk|Emily Dickinson, printed 1891
+A bird came down the walk:
+He did not know I saw;
+He bit an angle-worm in halves
+And ate the fellow, raw.
+
+And then he drank a dew
+From a convenient grass,
+And then hopped sidewise to the wall
+To let a beetle pass.
+
+He glanced with rapid eyes
+That hurried all abroad, --
+They looked like frightened beads, I thought;
+He stirred his velvet head
+
+Like one in danger; cautious,
+I offered him a crumb,
+And he unrolled his feathers
+And rowed him softer home
+
+Than oars divide the ocean,
+Too silver for a seam,
+Or butterflies, off banks of noon,
+Leap, splashless, as they swim.
+? What did the bird not know at first?|That someone was watching|That it was raining|That the worm was poisonous
+? Why did the bird hop to the wall?|To let a beetle go by|To find more worms to eat|To hide from a cat
+? How do the bird's eyes look?|Quick and frightened|Slow and sleepy|Proud and cruel
+? What is the bird's flight compared to?|Rowing on the ocean|Running through a field|Falling leaves in autumn
+! What did the poet offer to the bird?|crumb
+# The Lamb|William Blake, 1789
+Little lamb, who made thee?
+Does thou know who made thee,
+Gave thee life, and bid thee feed
+By the stream and o'er the mead;
+Gave thee clothing of delight,
+Softest clothing, woolly, bright;
+Gave thee such a tender voice,
+Making all the vales rejoice?
+Little lamb, who made thee?
+Does thou know who made thee?
+
+Little lamb, I'll tell thee;
+Little lamb, I'll tell thee:
+He is called by thy name,
+For He calls Himself a Lamb.
+He is meek, and He is mild,
+He became a little child.
+I a child, and thou a lamb,
+We are called by His name.
+Little lamb, God bless thee!
+Little lamb, God bless thee!
+? What question does the child ask?|Who made the lamb|Where the lamb is going|How old the lamb is
+? What is the lamb's "clothing of delight"?|Its soft wool|A little coat that the child made|A ribbon
+? What does "mead" mean here?|A meadow|A stream|A shepherd
+? Who made the lamb, in the poem?|God|The farmer|The child
+! He is meek, and He is what?|mild
+# The Pasture|Robert Frost, 1914
+I'm going out to clean the pasture spring;
+I'll only stop to rake the leaves away
+(And wait to watch the water clear, I may):
+I shan't be gone long. -- You come too.
+
+I'm going out to fetch the little calf
+That's standing by the mother. It's so young,
+It totters when she licks it with her tongue.
+I shan't be gone long. -- You come too.
+? What is the pasture spring?|A place where water comes up|The season after winter|A piece of metal
+? What must be cleared from the spring?|Leaves|Snow|Stones
+? Why does the calf totter?|It is very young|It is hurt|It is angry
+? What is the speaker really offering?|Company in simple work|A job that pays well|A warning about the farm
+! What is the speaker going to fetch? The little what?|calf
+# The Road Not Taken|Robert Frost, 1916
+Two roads diverged in a yellow wood,
+And sorry I could not travel both
+And be one traveler, long I stood
+And looked down one as far as I could
+To where it bent in the undergrowth;
+
+Then took the other, as just as fair,
+And having perhaps the better claim,
+Because it was grassy and wanted wear;
+Though as for that the passing there
+Had worn them really about the same,
+
+And both that morning equally lay
+In leaves no step had trodden black.
+Oh, I kept the first for another day!
+Yet knowing how way leads on to way,
+I doubted if I should ever come back.
+
+I shall be telling this with a sigh
+Somewhere ages and ages hence:
+Two roads diverged in a wood, and I--
+I took the one less traveled by,
+And that has made all the difference.
+? What does "diverged" mean?|Went in different directions|Came together in the middle|Became wider
+? How did the two roads really compare?|They were worn about the same|One was paved, and one was covered with mud|One was much steeper
+? Why does he doubt that he will come back?|One choice leads on to another|The woods are dangerous after dark|He has lost his map
+? What do the roads stand for?|Choices in life|The seasons of the year|Two old friends
+! What color is the wood?|yellow
+# Jabberwocky|Lewis Carroll, 1871
+'Twas brillig, and the slithy toves
+Did gyre and gimble in the wabe;
+All mimsy were the borogoves,
+And the mome raths outgrabe.
+
+"Beware the Jabberwock, my son!
+The jaws that bite, the claws that catch!
+Beware the Jubjub bird, and shun
+The frumious Bandersnatch!"
+
+He took his vorpal sword in hand:
+Long time the manxome foe he sought--
+So rested he by the Tumtum tree,
+And stood awhile in thought.
+
+And as in uffish thought he stood,
+The Jabberwock, with eyes of flame,
+Came whiffling through the tulgey wood,
+And burbled as it came!
+
+One, two! One, two! And through and through
+The vorpal blade went snicker-snack!
+He left it dead, and with its head
+He went galumphing back.
+
+"And hast thou slain the Jabberwock?
+Come to my arms, my beamish boy!
+O frabjous day! Callooh! Callay!"
+He chortled in his joy.
+
+'Twas brillig, and the slithy toves
+Did gyre and gimble in the wabe;
+All mimsy were the borogoves,
+And the mome raths outgrabe.
+? Why are so many of the words strange?|The poet made them up for fun|They are words from an old language|The printer made mistakes
+? What was the Jabberwock?|A fierce monster|A kind of tree|The boy's horse
+? How does the father feel at the end?|Overjoyed|Disappointed that it took so long|Frightened
+? How can you guess what "frabjous" means?|From the joyful words around it|From the sound of the sword|From the title
+! What did the boy use to slay the Jabberwock?|sword
+# The Tiger|William Blake, 1794
+Tiger, tiger, burning bright
+In the forests of the night,
+What immortal hand or eye
+Could frame thy fearful symmetry?
+
+In what distant deeps or skies
+Burnt the fire of thine eyes?
+On what wings dare he aspire?
+What the hand dare seize the fire?
+
+And what shoulder and what art
+Could twist the sinews of thy heart?
+And, when thy heart began to beat,
+What dread hand and what dread feet?
+
+What the hammer? what the chain?
+In what furnace was thy brain?
+What the anvil? what dread grasp
+Dare its deadly terrors clasp?
+
+When the stars threw down their spears,
+And watered heaven with their tears,
+Did He smile His work to see?
+Did He who made the lamb make thee?
+
+Tiger, tiger, burning bright
+In the forests of the night,
+What immortal hand or eye
+Dare frame thy fearful symmetry?
+? What is the main question of the poem?|Who could have made such a creature|How the hunters can catch the tiger|Why tigers live in forests
+? What kind of worker do the hammer, anvil and furnace suggest?|A blacksmith|A farmer|A painter
+? Why does the poet mention the lamb?|To wonder how one maker made both gentle and fierce things|To say that the tiger is hungry and is hunting for its dinner|To describe a farm
+? What is "fearful symmetry"?|A balanced beauty that is frightening|A mistake in the pattern of its stripes|A loud roar
+! The stars threw down their what?|spears
+# A Poison Tree|William Blake, 1794
+I was angry with my friend:
+I told my wrath, my wrath did end.
+I was angry with my foe:
+I told it not, my wrath did grow.
+
+And I watered it in fears
+Night and morning with my tears,
+And I sunned it with smiles
+And with soft deceitful wiles.
+
+And it grew both day and night,
+Till it bore an apple bright,
+And my foe beheld it shine,
+And he knew that it was mine,--
+
+And into my garden stole
+When the night had veiled the pole;
+In the morning, glad, I see
+My foe outstretched beneath the tree.
+? What happened when the speaker told a friend about the anger?|The anger ended|The friend became an enemy|The anger grew stronger
+? What is the tree that grows?|Anger that was kept secret|A real tree in the friend's garden|A gift
+? How did the speaker treat the foe in public?|With false smiles|With honest and open words|With silence
+? What does the poem warn us about?|Hidden anger can become deadly|Apples should be washed before they are eaten|Never trust a friend
+! What fruit did the tree bear?|apple
+# Up-Hill|Christina Rossetti, 1861
+Does the road wind up-hill all the way?
+Yes, to the very end.
+Will the day's journey take the whole long day?
+From morn to night, my friend.
+
+But is there for the night a resting-place?
+A roof for when the slow dark hours begin.
+May not the darkness hide it from my face?
+You cannot miss that inn.
+
+Shall I meet other wayfarers at night?
+Those who have gone before.
+Then must I knock, or call when just in sight?
+They will not keep you standing at that door.
+
+Shall I find comfort, travel-sore and weak?
+Of labour you shall find the sum.
+Will there be beds for me and all who seek?
+Yea, beds for all who come.
+? How is the poem built?|As questions and answers|As a list of rules for travelers|As a letter
+? What does the up-hill road stand for?|The hard journey of life|A mountain that the poet climbed as a girl|A race
+? What does the inn most likely stand for?|Rest after death|A hotel that the poet used to own|A prison
+? Who are "those who have gone before"?|People who have already died|Guides who were paid to go first|Soldiers
+! There are beds for all who what?|come
+# Because I Could Not Stop for Death|Emily Dickinson, printed 1890
+Because I could not stop for Death,
+He kindly stopped for me;
+The carriage held but just ourselves
+And Immortality.
+
+We slowly drove, he knew no haste,
+And I had put away
+My labor, and my leisure too,
+For his civility.
+
+We passed the school where children played,
+Their lessons scarcely done;
+We passed the fields of gazing grain,
+We passed the setting sun.
+
+We paused before a house that seemed
+A swelling of the ground;
+The roof was scarcely visible,
+The cornice but a mound.
+
+Since then 't is centuries; but each
+Feels shorter than the day
+I first surmised the horses' heads
+Were toward eternity.
+? How is Death shown in this poem?|As a courteous gentleman|As a cruel hunter who chases the speaker|As a storm
+? What do the school, the grain and the setting sun suggest together?|The stages of a human life|A tour of the farms where the poet lived as a child|The days of the week
+? What is the house that is "a swelling of the ground"?|A grave|The cellar of the poet's childhood home|A hill where children play
+? From when is the speaker telling the story?|Long after her own death|The morning before the journey|The middle of a dream that she had as a child
+! Who else rode in the carriage besides Death and the speaker?|immortality
+# Success|Emily Dickinson, 1878
+Success is counted sweetest
+By those who ne'er succeed.
+To comprehend a nectar
+Requires sorest need.
+
+Not one of all the purple host
+Who took the flag to-day
+Can tell the definition,
+So clear, of victory,
+
+As he, defeated, dying,
+On whose forbidden ear
+The distant strains of triumph
+Break, agonized and clear!
+? What is the central idea of the poem?|Those who lack a thing understand its value best|Winners deserve every reward that they are given|War is an adventure
+? What does "requires sorest need" mean?|Only great thirst teaches what nectar is worth|A person should drink only when it is absolutely necessary|Nectar cures pain
+? Who is the "purple host"?|The victorious army|A wealthy man who invites guests to a feast|The defeated soldiers
+? Why is the music "agonized" to the dying soldier?|It belongs to a victory that he will never share|It is played so badly that it hurts his ears|It wakes him from a pleasant dream
+! What did the winners take today?|flag
+# Remember|Christina Rossetti, 1862
+Remember me when I am gone away,
+Gone far away into the silent land;
+When you can no more hold me by the hand,
+Nor I half turn to go yet turning stay.
+Remember me when no more day by day
+You tell me of our future that you planned:
+Only remember me; you understand
+It will be late to counsel then or pray.
+Yet if you should forget me for a while
+And afterwards remember, do not grieve:
+For if the darkness and corruption leave
+A vestige of the thoughts that once I had,
+Better by far you should forget and smile
+Than that you should remember and be sad.
+? What is "the silent land"?|Death|A country where the speaker once lived|A library
+? What changes at the word "Yet"?|She gives permission to forget her|She becomes angry that she was forgotten|She decides not to leave after all
+? What does "vestige" mean?|A small trace that remains|A promise that has been broken|A black garment that is worn at a funeral
+? What does the speaker finally value the most?|The happiness of the one who is left behind|Her own fame after her death|The plans that the two of them had made together
+! It is better to forget and do what?|smile
+# The Oven Bird|Robert Frost, 1916
+There is a singer everyone has heard,
+Loud, a mid-summer and a mid-wood bird,
+Who makes the solid tree trunks sound again.
+He says that leaves are old and that for flowers
+Mid-summer is to spring as one to ten.
+He says the early petal-fall is past
+When pear and cherry bloom went down in showers
+On sunny days a moment overcast;
+And comes that other fall we name the fall.
+He says the highway dust is over all.
+The bird would cease and be as other birds
+But that he knows in singing not to sing.
+The question that he frames in all but words
+Is what to make of a diminished thing.
+? When does this bird sing?|In the middle of summer|At the first sign of spring|In the snow
+? What does "as one to ten" tell us about flowers?|There are far fewer in summer than in spring|There are ten kinds of flowers near the highway|They open at ten in the morning
+? What is the bird's question?|How to live with something that has grown less|How to find its way back to the nest in the dark|Where the other birds have gone for the winter
+? What are the two meanings of "fall" in the poem?|Dropping petals, and autumn|A stumble on the highway, and a waterfall|Rain, and defeat
+! What is over all? The highway what?|dust
+# A Certain Slant of Light|Emily Dickinson, printed 1890
+There's a certain slant of light,
+On winter afternoons,
+That oppresses, like the weight
+Of cathedral tunes.
+
+Heavenly hurt it gives us;
+We can find no scar,
+But internal difference
+Where the meanings are.
+
+None may teach it anything,
+'T is the seal, despair, --
+An imperial affliction
+Sent us of the air.
+
+When it comes, the landscape listens,
+Shadows hold their breath;
+When it goes, 't is like the distance
+On the look of death.
+? How does the light make the speaker feel?|Weighed down and solemn|Cheerful, as if spring had come early|Curious about astronomy
+? Why is there no scar?|The hurt is inside, where it cannot be seen|The light has already healed every wound|The speaker is wearing heavy winter clothes
+? What is unusual about "the landscape listens"?|The land is given a human action|It is a fact that scientists have measured|It rhymes with the line before it
+? What does "affliction" mean?|Something that causes suffering|A strong liking for a person or a place|A royal message
+! When does this light come? On what kind of afternoons?|winter

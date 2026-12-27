@@ -1,0 +1,304 @@
+// Training for Writers with Sona: the link to Story Shelf, Carol's and Josh's
+// program for writing and publishing stories, poems, novels and songs. Works
+// written there can be heard here, with questions made from their own words,
+// and typed for practice. Nothing in Story Shelf is ever changed from here.
+// Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
+
+class Work {
+	string id;
+	string title;
+	string author;
+	string kind;
+	bool published = false;
+	string[] names;   // of the chapters
+	string[] texts;
+}
+
+// Story Shelf keeps its works beside this program's own folder.
+string storyshelf_folder() {
+	int at = g_root.find("/SonaGroop/");
+	return system_is_windows || at < 0 ? "" : g_root.substr(0, at) + "/storyshelf/works";
+}
+
+// Curly quotes and long dashes become the marks on the keyboard.
+string keyboard_text(const string&in t) {
+	string[] from = {"‘", "’", "“", "”", "—", "–", "…", " ", "é", "è", "ê", "á", "à", "í", "ó", "ú", "ñ", "ü", "ö", "ä", "ç", "\t", "^", "|"};
+	string[] to = {"'", "'", "\"", "\"", " -- ", "-", "...", " ", "e", "e", "e", "a", "a", "i", "o", "u", "n", "u", "o", "a", "c", " ", " ", " "};
+	string s = t;
+	for (uint i = 0; i < from.length(); i++) s = s.replace(from[i], to[i]);
+	string list = "";
+	for (uint i = 0; i < s.length(); i++) {
+		string c = s.substr(i, 1);
+		if (c == "\n" || (c >= " " && c <= "~")) list += c;
+	}
+	while (list.find("  ") >= 0) list = list.replace("  ", " ");
+	return list;
+}
+
+string json_text(json_object@ o, const string&in key) {
+	if (@o == null || !o.exists(key) || o.is_null(key)) return "";
+	return string(o[key]);
+}
+
+Work@ load_work(const string&in path) {
+	try {
+		json_object@ o = parse_json(file_get_contents(path));
+		if (@o == null) return null;
+		Work w;
+		w.id = json_text(o, "id");
+		w.title = keyboard_text(json_text(o, "title")).trim_whitespace();
+		w.author = keyboard_text(json_text(o, "author")).trim_whitespace();
+		w.kind = json_text(o, "kind");
+		if (o.exists("published") && !o.is_null("published")) w.published = bool(o["published"]);
+		json_array@ c = o["chapters"];
+		for (uint i = 0; i < c.length(); i++) {
+			json_object@ h = c[i];
+			string text = keyboard_text(json_text(h, "text")).trim_whitespace();
+			if (text.empty()) continue;
+			w.names.insert_last(keyboard_text(json_text(h, "title")).trim_whitespace());
+			w.texts.insert_last(text);
+		}
+		if (w.id.empty() || w.texts.length() == 0) return null;
+		if (w.title.empty()) w.title = "No title yet";
+		return w;
+	} catch { }
+	return null;
+}
+
+Work@[]@ load_works() {
+	Work@[] list;
+	string folder = storyshelf_folder();
+	if (folder.empty() || !directory_exists(folder)) return list;
+	string[]@ files = find_files(folder + "/*.json");
+	for (uint i = 0; i < files.length(); i++) {
+		Work@ w = load_work(folder + "/" + files[i]);
+		if (@w == null) continue;
+		uint at = 0;
+		while (at < list.length() && list[at].title.lower() <= w.title.lower()) at++;
+		list.insert_at(at, w);
+	}
+	return list;
+}
+
+// Prose is cut into sentences. Lines of poems and songs stay as they are.
+string[]@ work_lines(Work@ w, int chapter) {
+	string[] list;
+	string[]@ rows = w.texts[chapter].split("\n");
+	for (uint i = 0; i < rows.length(); i++) {
+		string row = rows[i].trim_whitespace();
+		if (row.empty()) continue;
+		if (w.kind == "poem" || w.kind == "song") {
+			list.insert_last(row);
+			continue;
+		}
+		string part = "";
+		for (uint j = 0; j < row.length(); j++) {
+			string c = row.substr(j, 1);
+			part += c;
+			if (c != " " || part.length() < 25) continue;
+			string p = part.trim_whitespace();
+			string e = p.substr(p.length() - 1);
+			if (e == "\"" && p.length() > 1) e = p.substr(p.length() - 2, 1);
+			bool title = p.length() > 3 && (p.substr(p.length() - 3) == "Mr." || p.substr(p.length() - 3) == "Dr." || p.substr(p.length() - 3) == "Ms." || p.substr(p.length() - 4) == "Mrs.");
+			if (!title && (e == "." || e == "!" || e == "?")) {
+				list.insert_last(p);
+				part = "";
+			}
+		}
+		if (!part.trim_whitespace().empty()) list.insert_last(part.trim_whitespace());
+	}
+	return list;
+}
+
+Piece@ work_piece(Work@ w, int chapter) {
+	Piece p;
+	p.title = w.title;
+	if (w.texts.length() > 1) p.title += ", " + (w.names[chapter].empty() ? "chapter " + (chapter + 1) : w.names[chapter]);
+	p.by = w.author;
+	p.key = "shelf." + w.id + "." + chapter;
+	p.say = p.title + (w.author.empty() ? "." : ", by " + w.author + ".");
+	p.who = CRISTY;
+	p.lines = work_lines(w, chapter);
+	return p;
+}
+
+// ---- Questions made from the words of the work itself ----
+
+bool all_letters(const string&in w) {
+	for (uint i = 0; i < w.length(); i++) if (!is_letter(w.substr(i, 1))) return false;
+	return w.length() > 0;
+}
+
+// The words of a line that are good to ask about.
+string[]@ asking_words(const string&in line) {
+	string[] list;
+	string[] small = {"that", "this", "with", "from", "have", "they", "them", "then", "there", "were", "when", "what", "your", "their", "will", "would", "could", "been", "into", "just"};
+	string[]@ w = line.split(" ");
+	for (uint i = 1; i < w.length(); i++) {
+		string b = w[i];
+		while (b.length() > 0 && !is_letter(b.substr(b.length() - 1))) b = b.substr(0, b.length() - 1);
+		if (b.length() >= 4 && all_letters(b) && small.find(b.lower()) < 0) list.insert_last(b);
+	}
+	return list;
+}
+
+// The line with one word taken out.
+string with_blank(const string&in line, const string&in word) {
+	string[]@ w = line.split(" ");
+	bool gone = false;
+	string s = "";
+	for (uint i = 0; i < w.length(); i++) {
+		string b = w[i];
+		if (!gone && i > 0 && b.find(word) == 0 && (b.length() == word.length() || !is_letter(b.substr(word.length(), 1)))) {
+			b = "blank" + b.substr(word.length());
+			gone = true;
+		}
+		s += (i == 0 ? "" : " ") + b;
+	}
+	return s;
+}
+
+// Five questions: which word is missing, which line comes next, and a word to type.
+bool made_quiz(Quiz& q, Piece@ p) {
+	string[]@ all = lines_to_type(p);
+	string[] lines;
+	string[] words;
+	for (uint i = 0; i < all.length(); i++) {
+		string[]@ w = asking_words(all[i]);
+		if (w.length() > 0 && all[i].length() <= 260) lines.insert_last(all[i]);
+		for (uint j = 0; j < w.length(); j++) {
+			bool have = false;
+			for (uint k = 0; k < words.length(); k++) if (words[k].lower() == w[j].lower()) have = true;
+			if (!have) words.insert_last(w[j]);
+		}
+	}
+	if (lines.length() == 0 || words.length() < 5) return false;
+	int[]@ order = mixed(lines.length());
+	for (int n = 0; n < 5; n++) {
+		if (q.left) return true;
+		// What comes next?
+		if ((n == 1 || n == 3) && all.length() >= 5) {
+			int at = -1;
+			string[] choices;
+			for (int turn = 0; turn < 30 && at < 0; turn++) {
+				int t = random(0, all.length() - 2);
+				if (all[t].length() < 8 || all[t] == all[t + 1] || all[t].length() > 200) continue;
+				int twice = 0;
+				for (uint k = 0; k < all.length(); k++) if (all[k] == all[t]) twice++;
+				if (twice == 1) at = t;
+			}
+			if (at >= 0) {
+				choices.insert_last(all[at + 1]);
+				int[]@ others = mixed(all.length());
+				for (uint k = 0; k < others.length() && choices.length() < 3; k++)
+					if (others[k] != at && choices.find(all[others[k]]) < 0) choices.insert_last(all[others[k]]);
+				if (choices.length() == 3) {
+					q.choose("What comes right after this line? " + spoken(all[at]), choices, "What comes next is: " + spoken(all[at + 1]));
+					continue;
+				}
+			}
+		}
+		string line = lines[order[n % order.length()]];
+		string[]@ w = asking_words(line);
+		string word = w[random(0, w.length() - 1)];
+		string asked = "Which word is missing? " + spoken(with_blank(line, word));
+		string truth = "The word is " + word + ". " + spoken(line);
+		if (n == 4) q.typed(asked + " Type the missing word, and press Enter.", word, "", truth + " " + spell_out(word), true);
+		else {
+			string[] choices = {word};
+			int[]@ others = mixed(words.length());
+			for (uint k = 0; k < others.length() && choices.length() < 3; k++) {
+				string o = words[others[k]];
+				if (o.lower() != word.lower() && line.lower().find(o.lower()) < 0) choices.insert_last(o);
+			}
+			for (uint k = 0; k < others.length() && choices.length() < 3; k++) if (choices.find(words[others[k]]) < 0) choices.insert_last(words[others[k]]);
+			q.choose(asked, choices, truth);
+		}
+	}
+	return true;
+}
+
+// ---- The menus ----
+
+// Opens Story Shelf in its own window. Returns false when it is not installed.
+bool open_storyshelf() {
+	if (system_is_windows) return false;
+	string mark = g_root + "/storyshelf_opened";
+	if (file_exists(mark)) file_delete(mark);
+	// It must not get the libraries that were chosen for this program.
+	string[] args = {"/bin/sh", "-c", "unset LD_LIBRARY_PATH; PATH=\"$PATH:$HOME/.nix-profile/bin:/run/current-system/sw/bin\"; command -v storyshelf >/dev/null || exit 1; echo yes > \"$1\"; cd \"$HOME\"; exec setsid -f storyshelf >/dev/null 2>&1", "sh", mark};
+	process@ p = run(args, 0);
+	if (@p == null || !p.valid) return false;
+	p.wait();
+	bool ok = file_exists(mark);
+	if (ok) file_delete(mark);
+	return ok;
+}
+
+void work_menu(Work@ w) {
+	if (w.texts.length() == 1) {
+		do_piece(work_piece(w, 0), "");
+		return;
+	}
+	int at = 0;
+	while (true) {
+		Menu m(w.title, w.title + ". Choose a chapter.");
+		for (uint i = 0; i < w.texts.length(); i++) m.add((w.names[i].empty() ? "Chapter " + (i + 1) : w.names[i]) + done_line("shelf." + w.id + "." + i), "" + i);
+		m.add("Go back", "");
+		m.focus = at;
+		string x = m.run();
+		if (x == "") return;
+		at = parse_int(x);
+		while (true) {
+			int n = at + 1;
+			if (do_piece(work_piece(w, at), n < int(w.texts.length()) ? (w.names[n].empty() ? "chapter " + (n + 1) : w.names[n]) : "") != "next") break;
+			at++;
+		}
+	}
+}
+
+// Story Shelf can start this program with one of its works.
+string g_asked_work = "";
+
+void open_asked_work() {
+	string id = g_asked_work;
+	g_asked_work = "";
+	Work@[]@ works = load_works();
+	for (uint i = 0; i < works.length(); i++) if (works[i].id == id) {
+		work_menu(works[i]);
+		return;
+	}
+	read_out("I could not find that work from Story Shelf.");
+	wait_talk();
+}
+
+void storyshelf_menu() {
+	string at = "";
+	while (true) {
+		Work@[]@ works = load_works();
+		string about = "Hear what was written in Story Shelf, answer questions, or practice typing it.";
+		if (system_is_windows) about = "Story Shelf is a program for Linux, so its works are not on this computer.";
+		else if (works.length() == 0) about = "There are no works in Story Shelf yet. Open Story Shelf to write one. It will be here when you come back.";
+		Menu m("Story Shelf", "Story Shelf. " + about);
+		for (uint i = 0; i < works.length(); i++) {
+			Work@ w = works[i];
+			m.add(w.title + ", " + w.kind + (w.author.empty() ? "" : " by " + w.author) + (w.published ? "" : ", draft") + (w.texts.length() == 1 ? done_line("shelf." + w.id + ".0") : ", " + w.texts.length() + " chapters"), w.id);
+		}
+		if (!system_is_windows) m.add("Open Story Shelf, to write or change something", "open");
+		m.add("Go back", "");
+		m.focus_id(at);
+		string x = m.run();
+		if (x == "") return;
+		at = x;
+		if (x == "open") {
+			if (open_storyshelf()) read_out("Opening Story Shelf in its own window. Sign in there. What you write and save will be in this list.");
+			else read_out("Story Shelf is not installed on this computer.");
+			wait_talk();
+			continue;
+		}
+		for (uint i = 0; i < works.length(); i++) if (works[i].id == x) {
+			work_menu(works[i]);
+			break;
+		}
+	}
+}

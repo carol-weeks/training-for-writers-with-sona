@@ -386,6 +386,37 @@ def stories():
     return out
 
 
+def readings(f, size, poem):
+    """Poems, songs and novel chapters. Rows look like those of the stories.
+    A poem has two printed lines in each spoken piece, joined by " / "."""
+    out = []
+    text = open(os.path.join(HERE, "lessons", f), encoding="ascii").read()
+    assert "\t" not in text and "^" not in text and " / " not in text
+    for block in re.split(r"^# ", text, flags=re.M)[1:]:
+        lines = re.sub(r"^## .*", "", block, flags=re.M).strip().split("\n")
+        title, body, questions = lines[0], [l for l in lines[1:] if l[:2] not in ("? ", "! ")], [l for l in lines[1:] if l[:2] in ("? ", "! ")]
+        assert [q[0] for q in questions] == ["?"] * 4 + ["!"], title
+        for q in questions[:4]:
+            part = q[2:].split("|")
+            assert len(part) == 4 and len({p.lower() for p in part}) == 4, (title, q)
+        said, word = questions[4][2:].split("|")
+        words = " ".join(body)
+        assert re.search(r"\b" + word + r"\b", words, re.I) or word.isdigit() or ", ".join(word.upper()) in words, (title, word)
+        pieces = []
+        if poem:
+            for stanza in "\n".join(body).split("\n\n"):
+                rows = stanza.strip().split("\n")
+                if rows[0][0] == "[":
+                    pieces.append(rows.pop(0))
+                pieces += [" / ".join(rows[i:i + 2]) for i in range(0, len(rows), 2)]
+        else:
+            for paragraph in body:
+                pieces += split_story(paragraph)
+        out.append("\t".join([title, "^".join(pieces)] + [q[2:] for q in questions]))
+    assert len(out) % size == 0, (f, len(out))
+    return out
+
+
 def main():
     sys.path.insert(0, os.path.join(HERE, "tools"))
     from keyboard_lessons import keyboard
@@ -402,6 +433,10 @@ def main():
     assert len(kb) == 100, len(kb)
     table("KEYBOARD_DATA", ["\t".join([t, intro, keys or "*", "k" if t.startswith(("Meet", "Mix")) or t.endswith("at a time") else "w"] + drills) for t, intro, keys, drills in kb])
     table("STORY_DATA", stories())
+    poems, songs, novels = readings("poems.txt", 5, True), readings("songs.txt", 3, True), readings("novels.txt", 8, False)
+    table("POEM_DATA", poems)
+    table("SONG_DATA", songs)
+    table("NOVEL_DATA", novels)
     seen, unsure = set(), 0
     for kind, f in KINDS:
         rows = []
@@ -423,7 +458,7 @@ def main():
         raise SystemExit("%d sentences have a comma that needs a line in lessons/commas.txt" % unsure)
     with open(os.path.join(HERE, "src", "lesson_data.nvgt"), "w") as fh:
         fh.write("\n".join(out) + "\n")
-    print("lessons: %d keyboard, %d spelling, %d sentence; %d sentences" % (len(kb), len(sp), len(seen) // 2, len(seen)) + ", 100 stories")
+    print("lessons: %d keyboard, %d spelling, %d sentence; %d sentences" % (len(kb), len(sp), len(seen) // 2, len(seen)) + ", 100 stories, %d poems, %d songs, %d novel chapters" % (len(poems), len(songs), len(novels)))
 
 
 if __name__ == "__main__":

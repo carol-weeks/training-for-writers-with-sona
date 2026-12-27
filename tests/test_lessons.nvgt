@@ -75,13 +75,31 @@ void main() {
 			for (int way = 0; way < 3; way++) check(misspell(w, way) != w, "wrong spelling of " + w);
 		}
 	}
-	check(STORY_DATA.length() == 100 && STORY_LEVELS.length() * LEVEL_STORIES == 100 && story_name(41) == "Medium story 1. " + story_title(41) + "." && story_level(100) == 4 && story_place(100) == 20, "100 stories in 5 levels");
-	for (int n = 1; n <= int(STORY_DATA.length()); n++) {
-		string[]@ f = STORY_DATA[n - 1].split("\t");
-		check(f.length() == 7 && story_lines(n).length() >= 4, "story " + n);
-		for (int i = 2; i < 6; i++) check(f[i].split("|").length() == 4, "question of story " + n);
-		check_line(f[6].split("|")[1]);
+	Shelf@[] shelves = {g_stories, g_poems, g_songs, g_novels};
+	int[] sizes = {100, 25, 15, 16};
+	for (uint x = 0; x < shelves.length(); x++) {
+		Shelf@ h = shelves[x];
+		check(h.count() == sizes[x] && int(h.groups.length()) * h.size == h.count() && h.about.length() == h.groups.length(), "size of " + h.name);
+		for (int n = 1; n <= h.count(); n++) {
+			Piece@ p = h.piece(n);
+			check(p.questions.length() == 5 && !p.title.empty() && p.lines.length() >= 2, h.id + " " + n);
+			for (int i = 0; i < 4; i++) check(p.questions[i].split("|").length() == 4, "question of " + h.id + " " + n);
+			check_line(p.questions[4].split("|")[1]);
+			string[]@ l = lines_to_type(p);
+			check(l.length() > 0, "typing " + h.id);
+			for (uint i = 0; i < l.length(); i++) check_line(l[i]);
+		}
 	}
+	check(g_stories.full_name(41) == "Medium story 1. " + g_stories.title(41) + "." && g_stories.group(100) == 4 && g_stories.place(100) == 20, "names of stories");
+	check(g_novels.full_name(9) == "The Last Post to Halden. Chapter 1. Nine Letters.", "names of novels");
+	check(spoken("[Chorus]") == "Chorus." && spoken("one / two -- three") == "one two, three", "spoken lines");
+	check(keyboard_text("“It’s café”… 你") == "\"It's cafe\"... ", "keyboard text");
+	check(with_blank("The moon rose, slowly", "rose") == "The moon blank, slowly", "blank");
+	Work w;
+	w.kind = "story";
+	w.texts = {"Mr. Hill walked to the old mill. \"Is anyone here?\" he asked the wind.\n\nNobody answered him that night."};
+	w.names = {""};
+	check(work_lines(w, 0).length() >= 3 && work_lines(w, 0)[0] == "Mr. Hill walked to the old mill.", "sentences of a work: " + work_lines(w, 0)[0]);
 	check(plain_answer("The Rabbit") == plain_answer("rabbit") && plain_answer("9") == plain_answer("nine") && plain_answer("apple") == plain_answer("apples") && plain_answer("cat") != plain_answer("dog"), "typed story answers");
 	check(story_answer("a grain of sand", "sand") && story_answer("30", "thirty") && !story_answer("a grain of salt", "sand") && !story_answer("", "sand"), "longer story answers");
 	check(difference("The cat sat", "The cat sat.").find("missing at the end") >= 0, "difference 1");

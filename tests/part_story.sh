@@ -11,4 +11,4 @@ heard "Question 5 of 5. What was the dog's name"; sleep 0.3; type_it "rex"; k Re
 heard "You got 5 of 5 right"
 grep -q "^story.21=6" "$D"/learners/Tester/progress.txt || { echo "progress not saved"; fail=1; }
 # The story is read to its end by itself.
-pick "Go on to the next story"; heard "Easy story 2. The Hungry Duck"; heard "Marshall: A little duck" 15; for i in 1 2 3 4 5 6 7 8; do k Right; done; heard "Come in for breakfast"; heard "What would you like to do" 15
+pick "Go on to the next one"; heard "Easy story 2. The Hungry Duck"; heard "Marshall: A little duck" 15; for i in 1 2 3 4 5 6 7 8; do k Right; done; heard "Come in for breakfast"; heard "What would you like to do" 15

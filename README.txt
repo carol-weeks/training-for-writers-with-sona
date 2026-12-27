@@ -54,6 +54,25 @@ each: very easy, easy, medium, hard and extremely hard. After each one there are
 While you listen: Space pauses, the left arrow goes back one sentence, the
 right arrow goes ahead, F1 starts again, and Enter goes to the questions.
 
+Poems, Song lyrics and Short novels
+-----------------------------------
+25 famous poems and 15 well-known songs, in the same five levels, and 2 short
+novels with 8 chapters each. Each poem, song and chapter has 5 questions. The
+songs are read, not sung. The poems and songs are old enough to belong to
+everyone (public domain). The novels and the stories were written for this
+program.
+After you listen to anything, choose Practice typing it to type it line by
+line. If you stop, your place is saved.
+
+Story Shelf
+-----------
+Story Shelf is our program for writing stories, poems, novels and songs. On
+Linux, the Story Shelf menu shows what was written there. Hear it, answer 5
+questions made from its own words, or type it. You can open Story Shelf from
+that menu, and in Story Shelf 1.10 or later, Tools, Practice in Training for
+Writers (Control T) brings the chosen work here. This program never changes
+anything in Story Shelf.
+
 More ways to practice
 ---------------------
 Key Explorer: press any key to hear its name, its place and its finger.

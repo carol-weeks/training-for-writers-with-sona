@@ -1,7 +1,7 @@
 // Training for Writers with Sona: lessons, menus and games.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0 or later.
 
-const string VERSION = "1.2.0";
+const string VERSION = "1.3.0";
 const string APP_NAME = "Training for Writers with Sona";
 
 #include "lesson_data.nvgt"
@@ -13,6 +13,7 @@ const string APP_NAME = "Training for Writers with Sona";
 #include "quiz.nvgt"
 #include "learners.nvgt"
 #include "stories.nvgt"
+#include "storyshelf.nvgt"
 
 // ---- Lessons ----
 
@@ -415,7 +416,10 @@ void progress_menu() {
 		}
 		m.add(c.name + ": " + d + " of " + c.lessons + " finished" + (d == 0 ? "" : ", " + (right * 100 / (d * 5)) + " percent right on quizzes, " + perfect + " perfect, typing " + (acc / d) + " percent right"), "x");
 	}
-	m.add("Stories: " + stories_done() + " of " + STORY_DATA.length() + " finished", "x");
+	m.add("Stories: " + g_stories.done() + " of " + g_stories.count() + " finished", "x");
+	m.add("Poems: " + g_poems.done() + " of " + g_poems.count() + " finished", "x");
+	m.add("Songs: " + g_songs.done() + " of " + g_songs.count() + " finished", "x");
+	m.add("Novel chapters: " + g_novels.done() + " of " + g_novels.count() + " finished", "x");
 	m.add("Best speed in a lesson: " + plural(saved("speed.best"), "word") + " a minute", "x");
 	m.add("Best one-minute speed test: " + plural(saved("speed.test"), "word") + " a minute", "x");
 	m.add("Best game of Word Catch: " + plural(saved("catch.best"), "word"), "x");
@@ -469,6 +473,9 @@ void help_menu() {
 		"Each lesson ends with a quiz of 5 questions. For some, choose an answer with the arrows and Enter, or with its number. For others, type the answer and press Enter. F1 says the question again.",
 		"You can take the lessons in any order. Your best quiz scores are saved.",
 		"Story Time has 100 little stories in 5 levels: very easy, easy, medium, hard and extremely hard. The questions are as hard as the story. Listen to one, and then answer 5 questions about it. " + STORY_KEYS,
+		"Poems has 25 famous poems, and Song lyrics has 15 well-known songs, in the same 5 levels. Short novels has 2 novels, with 8 chapters each. All of them have 5 questions for each one. The songs are read, not sung.",
+		"After you listen to anything, you can also choose, practice typing it. If you stop, your place is saved.",
+		"Story Shelf is our program for writing your own stories, poems, novels and songs. What you write there is in the Story Shelf menu here. You can hear it, answer questions about it, and type it. Nothing you wrote is ever changed.",
 		"Key Explorer tells about any key you press. The speed test and Word Catch are more ways to practice.",
 		"Any key stops the talking. In Settings you can change who reads, how fast they talk, and what is said while you type.",
 		"If your screen reader also says each key, you can turn off its key echo while you use this program, or turn off, say each key, in Settings.",
@@ -483,6 +490,11 @@ void help_menu() {
 bool main_menu() {
 	string at = "";
 	cristy("Hello, " + g_learner.name + "! Welcome to " + APP_NAME + ".");
+	if (!g_asked_work.empty()) {
+		wait_talk();
+		open_asked_work();
+		at = "shelf";
+	}
 	while (true) {
 		g_title = APP_NAME;
 		g_under = "";
@@ -495,6 +507,10 @@ bool main_menu() {
 		m.add("Spelling lessons, 100 lessons", "spelling");
 		m.add("Sentence lessons, 900 lessons", "sentences");
 		m.add("Story Time, listen to a story and answer questions", "stories");
+		m.add("Poems, famous poems with questions", "poems");
+		m.add("Song lyrics, well-known songs with questions", "songs");
+		m.add("Short novels, with questions for each chapter", "novels");
+		m.add("Story Shelf, hear and type what you wrote", "shelf");
 		m.add("Key Explorer, learn where the keys are", "explore");
 		m.add("One-minute speed test", "speed");
 		m.add("Word Catch, a typing game", "catch");
@@ -513,7 +529,11 @@ bool main_menu() {
 		if (x == "go") lesson_loop(c, next);
 		else if (x == "keyboard" || x == "spelling") course_menu(course(x));
 		else if (x == "sentences") sentences_menu();
-		else if (x == "stories") stories_menu();
+		else if (x == "stories") shelf_menu(g_stories);
+		else if (x == "poems") shelf_menu(g_poems);
+		else if (x == "songs") shelf_menu(g_songs);
+		else if (x == "novels") shelf_menu(g_novels);
+		else if (x == "shelf") storyshelf_menu();
 		else if (x == "explore") key_explorer();
 		else if (x == "speed") speed_test();
 		else if (x == "catch") word_catch();

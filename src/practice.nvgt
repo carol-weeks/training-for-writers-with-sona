@@ -52,7 +52,7 @@ int pause_menu() {
 	Menu m("Paused", "Paused.");
 	m.add("Go on typing", "on");
 	m.add("Skip this line", "skip");
-	m.add("Leave the lesson", "leave");
+	m.add("Stop and leave", "leave");
 	string c = m.run();
 	if (c == "skip") return LINE_SKIP;
 	if (c == "leave") return LINE_LEAVE;

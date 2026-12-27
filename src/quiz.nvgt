@@ -27,7 +27,10 @@ class Quiz {
 	}
 
 	bool leaving() {
-		if (ask_yes("Leave the quiz? This lesson will not be marked as finished.")) left = true;
+		if (ask_yes("Leave the quiz? It will not be marked as finished.")) {
+			left = true;
+			asked = 0;  // not finished, even on the last question
+		}
 		return left;
 	}
 

@@ -13,6 +13,8 @@
 void main() {
 	g_root = get_preferences_path("SonaGroop", "TrainingForWritersWithSona");
 	if (!directory_exists(g_root)) directory_create(g_root);
+	// Story Shelf starts it with: --work, and the id of the work.
+	for (uint i = 0; i + 1 < ARGS.length(); i++) if (ARGS[i] == "--work") g_asked_work = ARGS[i + 1];
 	screen_setup();
 	voice_start();
 	g_title = APP_NAME;

@@ -7,13 +7,13 @@
 # Run nix-build first, then:
 #   nix-shell -p 'python3.withPackages(p:[p.pygobject3])' dbus xvfb pulseaudio xdotool imagemagick --run 'tests/check.sh'
 # The parts do not depend on each other, so they run side by side.
-# One part only: tests/check.sh sentence   (keyboard spelling sentence quiz story levels hardest more)
+# One part only: tests/check.sh sentence   (keyboard spelling sentence quiz story levels hardest poems novel shelf works more)
 set -u
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 export APP=${APP:-$HERE/result/bin/training-for-writers-with-sona} HERE
 SHOTS=$HERE/tests/shots; mkdir -p "$SHOTS"
 if [ $# = 0 ]; then
-  pids=(); parts=(keyboard spelling sentence quiz story levels hardest more)
+  pids=(); parts=(keyboard spelling sentence quiz story levels hardest poems novel shelf works more)
   for p in "${parts[@]}"; do "$0" "$p" > "$SHOTS/$p.log" 2>&1 & pids+=($!); done
   bad=0; SECONDS=0
   for i in "${!parts[@]}"; do
@@ -51,7 +51,16 @@ D=$XDG_DATA_HOME/SonaGroop/TrainingForWritersWithSona; mkdir -p "$D"; : > "$D/te
 SAID=$D/spoken.txt; : > "$SAID"
 sleep 0.5
 if [ "$PART" = sentence ]; then parec -d null.monitor --file-format=wav "$T/heard.wav" & REC=$!; fi
-"$APP" > "$T/app.log" 2>&1 & G=$!
+OPEN=()
+if [ "$PART" = shelf ] || [ "$PART" = works ]; then
+  # A made-up Story Shelf, and a stand-in for its program.
+  W=$XDG_DATA_HOME/storyshelf/works; mkdir -p "$W"
+  printf '%s' '{"id":"aaa111","title":"The Kite","kind":"poem","author":"Tess Tester","published":true,"chapters":[{"title":"","text":"The yellow kite went climbing high,\nIt tugged against the morning sky.\nI held the string with all my might,\nAnd watched it dance into the light.\nThe river sparkled far below,\nThe wind said \u201cHurry, let it go.\u201d"}]}' > "$W/aaa111.json"
+  printf '%s' '{"id":"bbb222","title":"Two Doors","kind":"novel","author":"Tess Tester","published":false,"chapters":[{"title":"The Green Door","text":"A door stood open. Nobody had opened it."},{"title":"","text":"The second door was locked."}]}' > "$W/bbb222.json"
+  printf '#!/bin/sh\necho "${LD_LIBRARY_PATH:-clean}" > "%s/opened"\n' "$T" > "$T/bin/storyshelf"; chmod +x "$T/bin/storyshelf"
+  SUM=$(cat "$W"/*.json | sha256sum); OPEN=(--work aaa111)
+fi
+"$APP" "${OPEN[@]}" > "$T/app.log" 2>&1 & G=$!
 
 fail=0
 # Waits until a line is said, after the last line that was found; at most N seconds.
@@ -79,7 +88,8 @@ pick() {
 }
 FROM=0; SECONDS=0
 heard "make a learner" 25
-sleep 0.5; k Return; heard "Type your name"; type_it "Tester"; k Return; heard "Would you like a PIN"; k Return; heard "Main menu" 15; heard "Start: Keyboard"
+sleep 0.5; k Return; heard "Type your name"; type_it "Tester"; k Return; heard "Would you like a PIN"; k Return
+[ ${#OPEN[@]} -gt 0 ] || { heard "Main menu" 15; heard "Start: Keyboard"; }
 # Answers the questions of a quiz. $1: a function that prints what to type or press.
 . "$HERE/tests/part_$PART.sh"
 kill -0 $G 2>/dev/null || { echo "THE PROGRAM STOPPED"; tail -5 "$T/app.log"; fail=1; }
